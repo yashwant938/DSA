@@ -1,11 +1,13 @@
 #include <bits/stdc++.h>
 using namespace std;
-void LinearSearch(vector<int>vec,int m,int k){
+void LinearSearch(vector<int>vec,int n,int k){
     for(int i=0;i<n;i++){
         if(vec[i]==k){
             cout<<"found at location "<<i<<"\n";
+            return;
         }
     }
+    cout<<"not found\n";
 }
 int main() {
     ios::sync_with_stdio(false);

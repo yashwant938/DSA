@@ -10,8 +10,8 @@ vector<int> leaderArray(vector<int>vec,int n){
             maxRight=vec[i];
         }
     }
-    reverse(vec.begin(),vec.end());
-    return vec;
+    reverse(ans.begin(),ans.end());
+    return ans;
     
 }
 int main() {

@@ -14,7 +14,7 @@ void bfs(int row,int col, vector<vector<int>> &vis, vector<vector<char>>& grid){
             for(int delcol=-1;delcol<=1;delcol++){
                 int nrow=row+delrow;
                 int ncol=col+delcol;
-                if(nrow>=0;nrow<n && ncol>=0 && ncol<m &&
+                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m &&
                     grid[nrow][ncol]=='1' && !vis[nrow][ncol]){
                         vis[nrow][ncol]=1;
                         q.push({nrow,ncol});

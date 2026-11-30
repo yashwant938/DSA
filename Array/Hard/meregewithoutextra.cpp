@@ -21,24 +21,24 @@ void swapGreater(long long arr1[], long long arr2[], int ind1,int ind2){
     }
 }
 void gapmethod(long long arr1[], long long arr2[],int n,int m){
-    int gap=ceil((n+m)/2)+((n+m)%2);
-    while(gap>0){
-        int left=0;
-        int right=left+gap;
-        while(left<=gap ){
-            if(left<n && right>=n){
-                swapGreater(arr1,arr2,left,right-n);
-            }//arr2
-            else if(left>=n){
-                swapGreater(arr1,arr2,left-n,right-n);
-            }//arr1
-            else{
-            swapGreater(arr1,arr2,left,right);
+    int len = n + m;
+    int gap = (len / 2) + (len % 2);
+    while(gap > 0){
+        int left = 0;
+        int right = left + gap;
+        while(right < len){
+            if(left < n && right >= n){
+                swapGreater(arr1, arr2, left, right - n);
+            } else if(left >= n){
+                swapGreater(arr2, arr2, left - n, right - n);
+            } else {
+                swapGreater(arr1, arr1, left, right);
             }
-            left++, right++;
+            left++;
+            right++;
         }
-if(gap==1)  break;
-gap=(gap/2)+(gap%2);
+        if(gap == 1) break;
+        gap = (gap / 2) + (gap % 2);
     }
 }
 int main() {

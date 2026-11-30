@@ -1,24 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 vector<vector<int>> mergeOverlapping(vector<vector<int>>& arr){
-    int n=arr.size();
-    sort(arr.begin(),arr.end());
-    vector<vector<int>>ans;
-    for(int i=0;i<n;i++){
-        int start=arr[i][0];
-        int end=arr[i][1];
-        if(!ans.empty() && end<=ans.back()[1]){
-            continue;
+    sort(arr.begin(), arr.end());
+    vector<vector<int>> ans;
+    for(const auto& interval : arr){
+        if(ans.empty() || interval[0] > ans.back()[1]){
+            ans.push_back(interval);
+        } else {
+            ans.back()[1] = max(ans.back()[1], interval[1]);
         }
-        for(int j=i+1;j<n;j++){
-            if(arr[j][0]<=end){
-                end=max(end,arr[j][1]);
-            }else{
-                break;
-            }
-        }
-        ans.push_back({start,end});
     }
+    return ans;
 }
 int main() {
     ios::sync_with_stdio(false);
@@ -27,13 +19,16 @@ int main() {
     int n;
     cin >> n;
 
-    vector<int> vec(n);
-
+    vector<vector<int>> intervals(n, vector<int>(2));
     for (int i = 0; i < n; i++) {
-        cin >> vec[i];
+        cin >> intervals[i][0] >> intervals[i][1];
     }
 
-    
+    auto merged = mergeOverlapping(intervals);
+    for (const auto& iv : merged) {
+        cout << "[" << iv[0] << ", " << iv[1] << "] ";
+    }
+    cout << "\n";
 
     return 0;
 }

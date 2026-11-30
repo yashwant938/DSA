@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
+<title id="t">Decimal to Binary Conversion — 3D Animated Recall Visual</title>
+<desc id="d">Repeatedly divide by 2 to peel remainders, then reverse to MSB→LSB. Formula: bit = n &amp; 1; n &gt;&gt;= 1; reverse(bits)</desc>
+<defs>
+  <radialGradient id="bg" cx="68%" cy="46%" r="76%">
+    <stop offset="0%" stop-color="#16323e"/>
+    <stop offset="56%" stop-color="#0d1f28"/>
+    <stop offset="100%" stop-color="#071217"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#6aa0b0" stroke-width="0.6" opacity="0.11"/>
+  </pattern>
+</defs>
+<style>
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.52}}
+.flow{stroke-dasharray:7 6;animation:flow 1.8s linear infinite}
+@keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+.prog-bar{animation:prog 11.2s linear infinite;transform-origin:0 0}
+@keyframes prog{0%{transform:scaleX(0.02)}100%{transform:scaleX(1)}}
+.frame-0{opacity:1;animation:f0 11.2s linear infinite}
+.pip-0{animation:p0 11.2s linear infinite}
+@keyframes f0{0%,21.00%{opacity:1}25.00%,96.00%{opacity:0}100%{opacity:1}}
+@keyframes p0{0%,21.00%{fill:#ffd099;opacity:1}25.00%,99.9%{fill:#345663;opacity:0.6}100%{fill:#ffd099;opacity:1}}
+.frame-1{opacity:0;animation:f1 11.2s linear infinite}
+.pip-1{animation:p1 11.2s linear infinite}
+@keyframes f1{0%,21.00%{opacity:0}25.00%,46.00%{opacity:1}50.00%,100%{opacity:0}}
+@keyframes p1{0%,21.00%{fill:#345663;opacity:0.6}25.00%,46.00%{fill:#ffd099;opacity:1}50.00%,100%{fill:#345663;opacity:0.6}}
+.frame-2{opacity:0;animation:f2 11.2s linear infinite}
+.pip-2{animation:p2 11.2s linear infinite}
+@keyframes f2{0%,46.00%{opacity:0}50.00%,71.00%{opacity:1}75.00%,100%{opacity:0}}
+@keyframes p2{0%,46.00%{fill:#345663;opacity:0.6}50.00%,71.00%{fill:#ffd099;opacity:1}75.00%,100%{fill:#345663;opacity:0.6}}
+.frame-3{opacity:0;animation:f3 11.2s linear infinite}
+.pip-3{animation:p3 11.2s linear infinite}
+@keyframes f3{0%,71.00%{opacity:0}75.00%,96.00%{opacity:1}99.90%,100%{opacity:0}}
+@keyframes p3{0%,71.00%{fill:#345663;opacity:0.6}75.00%,96.00%{fill:#ffd099;opacity:1}99.90%,100%{fill:#345663;opacity:0.6}}
+@media(prefers-reduced-motion:reduce){.bob,.pulse,.flow,.prog-bar{animation:none!important}.frame-0,.frame-1,.frame-2{animation:none!important;opacity:0!important}.frame-3{animation:none!important;opacity:1!important}}
+</style>
+<rect width="920" height="420" rx="18" fill="url(#bg)"/>
+<rect x="330" y="16" width="574" height="356" rx="14" fill="url(#grid)" stroke="#234857" stroke-width="1"/>
+<ellipse cx="614" cy="202" rx="250" ry="150" fill="url(#glow)"/>
+
+<!-- Left Editorial Recall Rail -->
+<rect x="28" y="28" width="204" height="24" rx="12" fill="#122b36" stroke="#2f6678" stroke-width="1"/>
+<text x="40" y="44" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">#065 · BIT MANIPULATION &amp; C+…</text>
+<rect x="240" y="28" width="74" height="24" rx="12" fill="#153d32" stroke="#2f855a" stroke-width="1"/>
+<text x="277" y="44" fill="#68d391" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">EASY</text>
+
+<text x="28" y="94" fill="#f1f8fa" font-family="Georgia,'Times New Roman',serif" font-size="23" font-weight="700">Decimal to Binary</text><text x="28" y="124" fill="#f1f8fa" font-family="Georgia,'Times New Roman',serif" font-size="23" font-weight="700">Conversion</text>
+<text x="28" y="160" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Repeatedly divide by 2 to peel</text><text x="28" y="178" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">remainders, then reverse to MSB→LSB</text>
+
+<!-- Pattern & Complexity Chips -->
+<rect x="28" y="206" width="286" height="28" rx="8" fill="#102530" stroke="#264f5e" stroke-width="1"/>
+<text x="38" y="224" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="10.3" font-weight="700">PATTERN: Repeated Division by 2 + Remai…</text>
+
+<!-- Key Invariant Formula Vault -->
+<rect x="28" y="244" width="286" height="60" rx="10" fill="#0b1a22" stroke="#366b7d" stroke-width="1.2"/>
+<text x="40" y="263" fill="#7aa6b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
+<text x="40" y="288" fill="#e6fbff" font-family="ui-monospace,Consolas,monospace" font-size="11.2" font-weight="700">bit = n &amp; 1; n &gt;&gt;= 1; reverse(bits)</text>
+
+<!-- Animated 3D Frames -->
+<g class="frame-0">
+<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="446.0,240.0 502.0,240.0 502.0,266.0 446.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="502.0,240.0 518.0,230.0 518.0,256.0 502.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="446.0,240.0 462.0,230.0 518.0,230.0 502.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="474.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="474.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^3=8</text>
+<polygon points="538.0,240.0 594.0,240.0 594.0,266.0 538.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="594.0,240.0 610.0,230.0 610.0,256.0 594.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="538.0,240.0 554.0,230.0 610.0,230.0 594.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="566.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="566.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^2=4</text>
+<polygon points="630.0,240.0 686.0,240.0 686.0,266.0 630.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="686.0,240.0 702.0,230.0 702.0,256.0 686.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="630.0,240.0 646.0,230.0 702.0,230.0 686.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="658.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="658.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^1=2</text>
+<ellipse cx="758.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
+<polygon points="722.0,168.0 778.0,168.0 778.0,266.0 722.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="778.0,168.0 794.0,158.0 794.0,256.0 778.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="722.0,168.0 738.0,158.0 794.0,158.0 778.0,168.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.4"/>
+<text x="750.0" y="221.9" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="750.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 1/4 · 13 % 2 = 1 → n=6</text>
+</g><g class="frame-1">
+<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="446.0,240.0 502.0,240.0 502.0,266.0 446.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="502.0,240.0 518.0,230.0 518.0,256.0 502.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="446.0,240.0 462.0,230.0 518.0,230.0 502.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="474.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="474.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^3=8</text>
+<polygon points="538.0,240.0 594.0,240.0 594.0,266.0 538.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="594.0,240.0 610.0,230.0 610.0,256.0 594.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="538.0,240.0 554.0,230.0 610.0,230.0 594.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="566.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="566.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^2=4</text>
+<polygon points="630.0,240.0 686.0,240.0 686.0,266.0 630.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="686.0,240.0 702.0,230.0 702.0,256.0 686.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="630.0,240.0 646.0,230.0 702.0,230.0 686.0,240.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.4"/>
+<text x="658.0" y="254.3" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="658.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^1=2</text>
+<ellipse cx="758.0" cy="163.0" rx="34.7" ry="16" fill="#8be9fd" opacity="0.22" class="pulse"/>
+<polygon points="722.0,168.0 778.0,168.0 778.0,266.0 722.0,266.0" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="778.0,168.0 794.0,158.0 794.0,256.0 778.0,266.0" fill="#1b5570" stroke="#ccf6ff" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="722.0,168.0 738.0,158.0 794.0,158.0 778.0,168.0" fill="#8be9fd" stroke="#ccf6ff" stroke-width="1.4"/>
+<text x="750.0" y="221.9" fill="#09212e" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="750.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 2/4 · 6 % 2 = 0 → n=3</text>
+</g><g class="frame-2">
+<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="446.0,240.0 502.0,240.0 502.0,266.0 446.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="502.0,240.0 518.0,230.0 518.0,256.0 502.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="446.0,240.0 462.0,230.0 518.0,230.0 502.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="474.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="474.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^3=8</text>
+<ellipse cx="574.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
+<polygon points="538.0,168.0 594.0,168.0 594.0,266.0 538.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="594.0,168.0 610.0,158.0 610.0,256.0 594.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="538.0,168.0 554.0,158.0 610.0,158.0 594.0,168.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.4"/>
+<text x="566.0" y="221.9" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="566.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^2=4</text>
+<polygon points="630.0,240.0 686.0,240.0 686.0,266.0 630.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="686.0,240.0 702.0,230.0 702.0,256.0 686.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="630.0,240.0 646.0,230.0 702.0,230.0 686.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="658.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="658.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^1=2</text>
+<ellipse cx="758.0" cy="163.0" rx="34.7" ry="16" fill="#8be9fd" opacity="0.22" class="pulse"/>
+<polygon points="722.0,168.0 778.0,168.0 778.0,266.0 722.0,266.0" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="778.0,168.0 794.0,158.0 794.0,256.0 778.0,266.0" fill="#1b5570" stroke="#ccf6ff" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="722.0,168.0 738.0,158.0 794.0,158.0 778.0,168.0" fill="#8be9fd" stroke="#ccf6ff" stroke-width="1.4"/>
+<text x="750.0" y="221.9" fill="#09212e" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="750.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 3/4 · 3 % 2 = 1 → n=1</text>
+</g><g class="frame-3">
+<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<ellipse cx="482.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
+<polygon points="446.0,168.0 502.0,168.0 502.0,266.0 446.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="502.0,168.0 518.0,158.0 518.0,256.0 502.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="446.0,168.0 462.0,158.0 518.0,158.0 502.0,168.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.4"/>
+<text x="474.0" y="221.9" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="474.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^3=8</text>
+<ellipse cx="574.0" cy="163.0" rx="34.7" ry="16" fill="#8be9fd" opacity="0.22" class="pulse"/>
+<polygon points="538.0,168.0 594.0,168.0 594.0,266.0 538.0,266.0" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="594.0,168.0 610.0,158.0 610.0,256.0 594.0,266.0" fill="#1b5570" stroke="#ccf6ff" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="538.0,168.0 554.0,158.0 610.0,158.0 594.0,168.0" fill="#8be9fd" stroke="#ccf6ff" stroke-width="1.4"/>
+<text x="566.0" y="221.9" fill="#09212e" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="566.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^2=4</text>
+<polygon points="630.0,240.0 686.0,240.0 686.0,266.0 630.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="686.0,240.0 702.0,230.0 702.0,256.0 686.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="630.0,240.0 646.0,230.0 702.0,230.0 686.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
+<text x="658.0" y="254.3" fill="#6d8b96" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="658.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^1=2</text>
+<ellipse cx="758.0" cy="163.0" rx="34.7" ry="16" fill="#8be9fd" opacity="0.22" class="pulse"/>
+<polygon points="722.0,168.0 778.0,168.0 778.0,266.0 722.0,266.0" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.6" stroke-width="1.1"/>
+<polygon points="778.0,168.0 794.0,158.0 794.0,256.0 778.0,266.0" fill="#1b5570" stroke="#ccf6ff" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="722.0,168.0 738.0,158.0 794.0,158.0 778.0,168.0" fill="#8be9fd" stroke="#ccf6ff" stroke-width="1.4"/>
+<text x="750.0" y="221.9" fill="#09212e" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<text x="750.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 4/4 · 1 % 2 = 1 → 1101₂ (13)</text>
+</g>
+
+<!-- Bottom Synchronized Timeline HUD -->
+<line x1="28" y1="376" x2="892" y2="376" stroke="#1e3f4d" stroke-width="1"/>
+<text x="28" y="397" fill="#7ca5b3" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME O(log n) · SPACE O(log n)</text>
+<circle cx="350" cy="393" r="5" class="pip-0" fill="#345663"/><circle cx="374" cy="393" r="5" class="pip-1" fill="#345663"/><circle cx="398" cy="393" r="5" class="pip-2" fill="#345663"/><circle cx="422" cy="393" r="5" class="pip-3" fill="#345663"/>
+<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#132a34"/>
+<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="#8be9fd" class="prog-bar"/></g>
+<text x="892" y="397" fill="#6f9aa8" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · BITS3D</text>
+</svg>

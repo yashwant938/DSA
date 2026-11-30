@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="ht hd">
+<title id="ht">DSA 3D Active Recall Atlas — 100 Visualized C++ Problems</title>
+<desc id="hd">An animated 3D isometric architectural showcase of 100 C++ Data Structures and Algorithms problems with active-recall cards and interactive 3D animations.</desc>
+<defs>
+  <radialGradient id="hbg" cx="64%" cy="46%" r="74%">
+    <stop offset="0%" stop-color="#193b47"/>
+    <stop offset="52%" stop-color="#0e222c"/>
+    <stop offset="100%" stop-color="#071117"/>
+  </radialGradient>
+  <radialGradient id="hhalo" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#8be9fd" stop-opacity="0.22"/>
+    <stop offset="60%" stop-color="#9ef7cb" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#071117" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#8be9fd"/>
+    <stop offset="50%" stop-color="#9ef7cb"/>
+    <stop offset="100%" stop-color="#ffd099"/>
+  </linearGradient>
+  <pattern id="hgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0H0V36" fill="none" stroke="#7fb7c7" stroke-width="0.65" opacity="0.12"/>
+  </pattern>
+</defs>
+<style>
+  .f1{animation:float1 4.2s ease-in-out infinite}
+  .f2{animation:float2 5.0s ease-in-out infinite}
+  .f3{animation:float1 3.6s ease-in-out infinite}
+  .pulse{animation:pulse 2.6s ease-in-out infinite}
+  .flow{stroke-dasharray:8 7;animation:flow 2.2s linear infinite}
+  @keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes flow{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+  @media(prefers-reduced-motion:reduce){.f1,.f2,.f3,.pulse,.flow{animation:none!important}}
+</style>
+
+<rect width="1200" height="440" rx="22" fill="url(#hbg)"/>
+<rect x="20" y="20" width="1160" height="400" rx="16" fill="url(#hgrid)" stroke="#234857" stroke-width="1.2"/>
+<ellipse cx="835" cy="224" rx="340" ry="185" fill="url(#hhalo)"/>
+
+<!-- Left Typography & Mission Block -->
+<rect x="52" y="52" width="268" height="28" rx="14" fill="#122d38" stroke="#3c7d91" stroke-width="1.1"/>
+<circle cx="69" cy="66" r="4.5" fill="#9ef7cb" class="pulse"/>
+<text x="83" y="70" fill="#a8f0da" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">YASHWANT938 · C++20/23 ATLAS</text>
+
+<text x="50" y="142" fill="#f4fbff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">DSA 3D</text>
+<text x="50" y="202" fill="url(#accent)" font-family="Georgia,'Times New Roman',serif" font-size="52" font-style="italic" font-weight="700">Recall Vault</text>
+
+<text x="52" y="246" fill="#b4d0da" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">Every single problem paired with a custom</text>
+<text x="52" y="270" fill="#b4d0da" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">animated 3D structure &amp; hidden active-recall cues.</text>
+
+<!-- Stat Badges Row -->
+<g transform="translate(52 302)">
+  <rect width="106" height="58" rx="12" fill="#0e222b" stroke="#366c7e" stroke-width="1.2"/>
+  <text x="53" y="29" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">100</text>
+  <text x="53" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">PROBLEMS</text>
+
+  <rect x="120" width="114" height="58" rx="12" fill="#0e222b" stroke="#35755e" stroke-width="1.2"/>
+  <text x="177" y="29" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">12</text>
+  <text x="177" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">3D ENGINES</text>
+
+  <rect x="248" width="136" height="58" rx="12" fill="#0e222b" stroke="#85512b" stroke-width="1.2"/>
+  <text x="316" y="29" fill="#ffd099" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="700" text-anchor="middle">RECALL</text>
+  <text x="316" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">3-CUE FLASHCARDS</text>
+</g>
+
+<!-- Right 3D Architectural DSA Citadel -->
+<ellipse cx="825.0" cy="328.0" rx="277.2" ry="73.4" fill="#02070a" opacity="0.62"/>
+<polygon points="510.0,294.0 825.0,396.0 825.0,414.0 510.0,312.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="825.0,396.0 1140.0,294.0 1140.0,312.0 825.0,414.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="825.0,192.0 1140.0,294.0 825.0,396.0 510.0,294.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+
+<!-- Connecting Glowing Data Bridges -->
+<path d="M 672 228 Q 765 162 840 176" fill="none" stroke="#8be9fd" stroke-width="2.6" class="flow"/>
+<path d="M 852 176 Q 924 176 966 226" fill="none" stroke="#ffd099" stroke-width="2.6" class="flow"/>
+<path d="M 702 308 Q 832 346 942 292" fill="none" stroke="#9ef7cb" stroke-width="2.2" class="flow"/>
+
+<!-- Wing 1: 3D Extruded Sorting / Sliding-Window Bars -->
+<g class="f1">
+  <polygon points="590.0,292.0 609.5,301.8 590.0,311.5 570.5,301.8" fill="#040a0e" opacity="0.48"/>
+<polygon points="570.5,261.8 590.0,271.5 590.0,309.5 570.5,299.8" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="590.0,271.5 609.5,261.8 609.5,299.8 590.0,309.5" fill="#17313b" stroke="#76b0be" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="590.0,252.0 609.5,261.8 590.0,271.5 570.5,261.8" fill="#497b87" stroke="#76b0be" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="616.2,305.1 635.8,314.9 616.2,324.6 596.8,314.9" fill="#040a0e" opacity="0.48"/>
+<polygon points="596.8,246.9 616.2,256.6 616.2,322.6 596.8,312.9" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="616.2,256.6 635.8,246.9 635.8,312.9 616.2,322.6" fill="#1b5570" stroke="#ccf6ff" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="616.2,237.1 635.8,246.9 616.2,256.6 596.8,246.9" fill="#8be9fd" stroke="#ccf6ff" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="642.5,318.2 662.0,328.0 642.5,337.8 623.0,328.0" fill="#040a0e" opacity="0.48"/>
+<polygon points="623.0,232.0 642.5,241.8 642.5,335.8 623.0,326.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="642.5,241.8 662.0,232.0 662.0,326.0 642.5,335.8" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="642.5,222.2 662.0,232.0 642.5,241.8 623.0,232.0" fill="#9ef7cb" stroke="#d8ffec" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="668.8,331.4 688.2,341.1 668.8,350.9 649.2,341.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="649.2,285.1 668.8,294.9 668.8,348.9 649.2,339.1" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="668.8,294.9 688.2,285.1 688.2,339.1 668.8,348.9" fill="#17313b" stroke="#76b0be" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="668.8,275.4 688.2,285.1 668.8,294.9 649.2,285.1" fill="#497b87" stroke="#76b0be" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="695.0,344.5 714.5,354.2 695.0,364.0 675.5,354.2" fill="#040a0e" opacity="0.48"/>
+<polygon points="675.5,238.2 695.0,248.0 695.0,362.0 675.5,352.2" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="695.0,248.0 714.5,238.2 714.5,352.2 695.0,362.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="695.0,228.5 714.5,238.2 695.0,248.0 675.5,238.2" fill="#ffd099" stroke="#ffebc9" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="572" y="218" width="146" height="74" rx="8" fill="#8be9fd" fill-opacity="0.09" stroke="#8be9fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+</g>
+
+<!-- Wing 2 (Center Spire): Floating 3D Graph Constellation & Core -->
+<g class="f2">
+  <line x1="828" y1="126" x2="774" y2="178" stroke="#9ef7cb" stroke-width="2.5" class="flow"/>
+  <line x1="828" y1="126" x2="886" y2="174" stroke="#ffd099" stroke-width="2.5" class="flow"/>
+  <line x1="774" y1="178" x2="886" y2="174" stroke="#cfc2ff" stroke-width="2" stroke-dasharray="4 4"/>
+  <ellipse cx="774.0" cy="196.0" rx="25.4" ry="12.7" fill="#040a0e" opacity="0.5"/>
+<path d="M 750.0,170.0 L 750.0,192.0 A 24.0,12.0 0 0 0 798.0,192.0 L 798.0,170.0 Z" fill="#318fb5" stroke="#ccf6ff" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 774.0,182.0 L 774.0,204.0 A 24.0,12.0 0 0 0 798.0,192.0 L 798.0,170.0 A 24.0,12.0 0 0 1 774.0,182.0 Z" fill="#1b5570" opacity="0.65"/>
+<ellipse cx="774.0" cy="170.0" rx="24.0" ry="12.0" fill="#8be9fd" stroke="#ccf6ff" stroke-width="1.3"/>
+<text x="774.0" y="174.6" fill="#09212e" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">L</text>
+  <ellipse cx="886.0" cy="192.0" rx="25.4" ry="12.7" fill="#040a0e" opacity="0.5"/>
+<path d="M 862.0,166.0 L 862.0,188.0 A 24.0,12.0 0 0 0 910.0,188.0 L 910.0,166.0 Z" fill="#7c67b8" stroke="#ede7ff" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 886.0,178.0 L 886.0,200.0 A 24.0,12.0 0 0 0 910.0,188.0 L 910.0,166.0 A 24.0,12.0 0 0 1 886.0,178.0 Z" fill="#48377a" opacity="0.65"/>
+<ellipse cx="886.0" cy="166.0" rx="24.0" ry="12.0" fill="#cfc2ff" stroke="#ede7ff" stroke-width="1.3"/>
+<text x="886.0" y="170.6" fill="#17112b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">R</text>
+  <ellipse cx="828.0" cy="142.0" rx="38.2" ry="17.0" fill="#040a0e" opacity="0.5"/>
+<path d="M 792.0,108.0 L 792.0,138.0 A 36.0,16.0 0 0 0 864.0,138.0 L 864.0,108.0 Z" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 828.0,124.0 L 828.0,154.0 A 36.0,16.0 0 0 0 864.0,138.0 L 864.0,108.0 A 36.0,16.0 0 0 1 828.0,124.0 Z" fill="#1e6146" opacity="0.65"/>
+<ellipse cx="828.0" cy="108.0" rx="36.0" ry="16.0" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.3"/>
+<text x="828.0" y="112.2" fill="#0b2419" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">log N</text>
+  <ellipse cx="828" cy="96" rx="26" ry="10" fill="none" stroke="#9ef7cb" stroke-width="1.8" class="pulse"/>
+</g>
+
+<!-- Wing 3: 3D Spiral Matrix Plinth -->
+<g class="f3">
+  <polygon points="956.0,226.1 978.1,237.1 956.0,248.2 933.9,237.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="933.9,209.1 956.0,220.1 956.0,246.1 933.9,235.1" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,220.1 978.1,209.1 978.1,235.1 956.0,246.1" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,198.0 978.1,209.1 956.0,220.1 933.9,209.1" fill="#ffd099" stroke="#ffebc9" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="982.0,239.1 1004.1,250.1 982.0,261.2 959.9,250.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="959.9,222.1 982.0,233.1 982.0,259.1 959.9,248.1" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="982.0,233.1 1004.1,222.1 1004.1,248.1 982.0,259.1" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="982.0,211.0 1004.1,222.1 982.0,233.1 959.9,222.1" fill="#ffd099" stroke="#ffebc9" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1008.0,252.1 1030.1,263.1 1008.0,274.2 985.9,263.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="985.9,235.1 1008.0,246.1 1008.0,272.1 985.9,261.1" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1008.0,246.1 1030.1,235.1 1030.1,261.1 1008.0,272.1" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1008.0,224.0 1030.1,235.1 1008.0,246.1 985.9,235.1" fill="#ffd099" stroke="#ffebc9" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="930.0,239.1 952.1,250.1 930.0,261.2 907.9,250.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="907.9,234.1 930.0,245.1 930.0,259.1 907.9,248.1" fill="#7c67b8" stroke="#ede7ff" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="930.0,245.1 952.1,234.1 952.1,248.1 930.0,259.1" fill="#48377a" stroke="#ede7ff" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="930.0,223.0 952.1,234.1 930.0,245.1 907.9,234.1" fill="#cfc2ff" stroke="#ede7ff" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="956.0,252.1 978.1,263.1 956.0,274.2 933.9,263.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="933.9,227.1 956.0,238.1 956.0,272.1 933.9,261.1" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,238.1 978.1,227.1 978.1,261.1 956.0,272.1" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,216.0 978.1,227.1 956.0,238.1 933.9,227.1" fill="#9ef7cb" stroke="#d8ffec" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="982.0,265.1 1004.1,276.1 982.0,287.2 959.9,276.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="959.9,248.1 982.0,259.1 982.0,285.1 959.9,274.1" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="982.0,259.1 1004.1,248.1 1004.1,274.1 982.0,285.1" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="982.0,237.0 1004.1,248.1 982.0,259.1 959.9,248.1" fill="#ffd099" stroke="#ffebc9" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="904.0,252.1 926.1,263.1 904.0,274.2 881.9,263.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="881.9,247.1 904.0,258.1 904.0,272.1 881.9,261.1" fill="#7c67b8" stroke="#ede7ff" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="904.0,258.1 926.1,247.1 926.1,261.1 904.0,272.1" fill="#48377a" stroke="#ede7ff" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="904.0,236.0 926.1,247.1 904.0,258.1 881.9,247.1" fill="#cfc2ff" stroke="#ede7ff" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="930.0,265.1 952.1,276.1 930.0,287.2 907.9,276.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="907.9,260.1 930.0,271.1 930.0,285.1 907.9,274.1" fill="#7c67b8" stroke="#ede7ff" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="930.0,271.1 952.1,260.1 952.1,274.1 930.0,285.1" fill="#48377a" stroke="#ede7ff" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="930.0,249.0 952.1,260.1 930.0,271.1 907.9,260.1" fill="#cfc2ff" stroke="#ede7ff" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/><polygon points="956.0,278.1 978.1,289.1 956.0,300.2 933.9,289.1" fill="#040a0e" opacity="0.48"/>
+<polygon points="933.9,273.1 956.0,284.1 956.0,298.1 933.9,287.1" fill="#7c67b8" stroke="#ede7ff" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,284.1 978.1,273.1 978.1,287.1 956.0,298.1" fill="#48377a" stroke="#ede7ff" stroke-opacity="0.32" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="956.0,262.0 978.1,273.1 956.0,284.1 933.9,273.1" fill="#cfc2ff" stroke="#ede7ff" stroke-opacity="0.82" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+
+<!-- Floating Labels -->
+<text x="636" y="398" fill="#9cc2cf" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.3" text-anchor="middle">ARRAYS &amp; WINDOWS</text>
+<text x="828" y="414" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">GRAPHS · HEAPS · DP</text>
+<text x="1014" y="398" fill="#ffd099" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.3" text-anchor="middle">MATRICES &amp; SYSTEMS</text>
+</svg>

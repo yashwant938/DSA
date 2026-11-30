@@ -1,24 +1,20 @@
 #include <bits/stdc++.h>
 using namespace std;
-int fruitBasket(vector<int>&vec, int n){
+int fruitBasket(vector<int>&vec, int k){
     int left=0, right=0, maxLen=0;
-    map<int,int>mpp;
-    while(right<vec.size()){
+    unordered_map<int,int>mpp;
+    while(right<(int)vec.size()){
         mpp[vec[right]]++;
-        if(mpp.size()>k){
-            while(mpp.size()>k){
-                mpp[vec[left]]--;
-                if(mpp[vec[left]]==0)
-                    mpp.erase(vec[left]);
-                left++;
-            }
+        while((int)mpp.size()>k){
+            mpp[vec[left]]--;
+            if(mpp[vec[left]]==0)
+                mpp.erase(vec[left]);
+            left++;
         }
-        if(mpp.size()<=k){
-            maxLen=max(maxLen,right-left+1);
-        }
+        maxLen=max(maxLen,right-left+1);
         right++;
-      }
-      return maxLen;
+    }
+    return maxLen;
 }
 int main() {
     ios::sync_with_stdio(false);

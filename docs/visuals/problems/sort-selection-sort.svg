@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
+<title id="t">Selection Sort — 3D Animated Recall Visual</title>
+<desc id="d">Hunt the shortest pillar in the suffix and lock it into slot i. Formula: minIdx = argmin(a[i..n-1]); swap(a[i], a[minIdx])</desc>
+<defs>
+  <radialGradient id="bg" cx="68%" cy="46%" r="76%">
+    <stop offset="0%" stop-color="#16323e"/>
+    <stop offset="56%" stop-color="#0d1f28"/>
+    <stop offset="100%" stop-color="#071217"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#6aa0b0" stroke-width="0.6" opacity="0.11"/>
+  </pattern>
+</defs>
+<style>
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.52}}
+.flow{stroke-dasharray:7 6;animation:flow 1.8s linear infinite}
+@keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+.prog-bar{animation:prog 8.4s linear infinite;transform-origin:0 0}
+@keyframes prog{0%{transform:scaleX(0.02)}100%{transform:scaleX(1)}}
+.frame-0{opacity:1;animation:f0 8.4s linear infinite}
+.pip-0{animation:p0 8.4s linear infinite}
+@keyframes f0{0%,29.33%{opacity:1}33.33%,96.00%{opacity:0}100%{opacity:1}}
+@keyframes p0{0%,29.33%{fill:#ffd099;opacity:1}33.33%,99.9%{fill:#345663;opacity:0.6}100%{fill:#ffd099;opacity:1}}
+.frame-1{opacity:0;animation:f1 8.4s linear infinite}
+.pip-1{animation:p1 8.4s linear infinite}
+@keyframes f1{0%,29.33%{opacity:0}33.33%,62.67%{opacity:1}66.67%,100%{opacity:0}}
+@keyframes p1{0%,29.33%{fill:#345663;opacity:0.6}33.33%,62.67%{fill:#ffd099;opacity:1}66.67%,100%{fill:#345663;opacity:0.6}}
+.frame-2{opacity:0;animation:f2 8.4s linear infinite}
+.pip-2{animation:p2 8.4s linear infinite}
+@keyframes f2{0%,62.67%{opacity:0}66.67%,96.00%{opacity:1}99.90%,100%{opacity:0}}
+@keyframes p2{0%,62.67%{fill:#345663;opacity:0.6}66.67%,96.00%{fill:#ffd099;opacity:1}99.90%,100%{fill:#345663;opacity:0.6}}
+@media(prefers-reduced-motion:reduce){.bob,.pulse,.flow,.prog-bar{animation:none!important}.frame-0,.frame-1{animation:none!important;opacity:0!important}.frame-2{animation:none!important;opacity:1!important}}
+</style>
+<rect width="920" height="420" rx="18" fill="url(#bg)"/>
+<rect x="330" y="16" width="574" height="356" rx="14" fill="url(#grid)" stroke="#234857" stroke-width="1"/>
+<ellipse cx="614" cy="202" rx="250" ry="150" fill="url(#glow)"/>
+
+<!-- Left Editorial Recall Rail -->
+<rect x="28" y="28" width="204" height="24" rx="12" fill="#122b36" stroke="#2f6678" stroke-width="1"/>
+<text x="40" y="44" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">#049 · SORTING</text>
+<rect x="240" y="28" width="74" height="24" rx="12" fill="#153d32" stroke="#2f855a" stroke-width="1"/>
+<text x="277" y="44" fill="#68d391" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">EASY</text>
+
+<text x="28" y="94" fill="#f1f8fa" font-family="Georgia,'Times New Roman',serif" font-size="23" font-weight="700">Selection Sort</text>
+<text x="28" y="130" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Hunt the shortest pillar in the</text><text x="28" y="148" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">suffix and lock it into slot i</text>
+
+<!-- Pattern & Complexity Chips -->
+<rect x="28" y="206" width="286" height="28" rx="8" fill="#102530" stroke="#264f5e" stroke-width="1"/>
+<text x="38" y="224" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="10.3" font-weight="700">PATTERN: Minimum Extraction Prefix Grow…</text>
+
+<!-- Key Invariant Formula Vault -->
+<rect x="28" y="244" width="286" height="60" rx="10" fill="#0b1a22" stroke="#366b7d" stroke-width="1.2"/>
+<text x="40" y="263" fill="#7aa6b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
+<text x="40" y="288" fill="#e6fbff" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="700">minIdx = argmin(a[i..n-1]); swap(a[i]…</text>
+
+<!-- Animated 3D Frames -->
+<g class="frame-0">
+<ellipse cx="612.0" cy="302.0" rx="215.6" ry="51.8" fill="#02070a" opacity="0.62"/>
+<polygon points="367.0,272.0 612.0,344.0 612.0,358.0 367.0,286.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,344.0 857.0,272.0 857.0,286.0 612.0,358.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,200.0 857.0,272.0 612.0,344.0 367.0,272.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="424.0,283.0 464.0,283.0 478.0,277.0 438.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="420.0,159.6 460.0,159.6 460.0,280.0 420.0,280.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="460.0,159.6 472.0,152.6 472.0,273.0 460.0,280.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="420.0,159.6 432.0,152.6 472.0,152.6 460.0,159.6" fill="#ffd099" stroke="#ffebc9" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="440.0" y="177.6" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="440.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[0]</text>
+<polygon points="510.0,283.0 550.0,283.0 564.0,277.0 524.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="506.0,206.8 546.0,206.8 546.0,280.0 506.0,280.0" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="546.0,206.8 558.0,199.8 558.0,273.0 546.0,280.0" fill="#17313b" stroke="#76b0be" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="506.0,206.8 518.0,199.8 558.0,199.8 546.0,206.8" fill="#497b87" stroke="#76b0be" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="526.0" y="224.8" fill="#eaf6f8" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="526.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[1]</text>
+<polygon points="596.0,283.0 636.0,283.0 650.0,277.0 610.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="592.0,136.0 632.0,136.0 632.0,280.0 592.0,280.0" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="632.0,136.0 644.0,129.0 644.0,273.0 632.0,280.0" fill="#17313b" stroke="#76b0be" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="592.0,136.0 604.0,129.0 644.0,129.0 632.0,136.0" fill="#497b87" stroke="#76b0be" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="612.0" y="154.0" fill="#eaf6f8" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<text x="612.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[2]</text>
+<polygon points="682.0,283.0 722.0,283.0 736.0,277.0 696.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="678.0,230.4 718.0,230.4 718.0,280.0 678.0,280.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="718.0,230.4 730.0,223.4 730.0,273.0 718.0,280.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="678.0,230.4 690.0,223.4 730.0,223.4 718.0,230.4" fill="#ffd099" stroke="#ffebc9" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="698.0" y="248.4" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="698.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[3]</text>
+<polygon points="768.0,283.0 808.0,283.0 822.0,277.0 782.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="764.0,183.2 804.0,183.2 804.0,280.0 764.0,280.0" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="804.0,183.2 816.0,176.2 816.0,273.0 804.0,280.0" fill="#17313b" stroke="#76b0be" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="764.0,183.2 776.0,176.2 816.0,176.2 804.0,183.2" fill="#497b87" stroke="#76b0be" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="784.0" y="201.2" fill="#eaf6f8" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="784.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[4]</text>
+<g class="bob"><line x1="446.0" y1="136.1" x2="446.0" y2="154.1" stroke="#ffd099" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/><polygon points="446.0,156.1 442.0,150.1 450.0,150.1" fill="#ffd099"/><rect x="428.0" y="117.1" width="36.0" height="20" rx="6" fill="#2b190a" stroke="#ffd099" stroke-width="1.3"/><text x="446.0" y="131.1" fill="#ffd099" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">i</text></g>
+<g class="bob"><line x1="704.0" y1="206.9" x2="704.0" y2="224.9" stroke="#ffd099" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/><polygon points="704.0,226.9 700.0,220.9 708.0,220.9" fill="#ffd099"/><rect x="685.8" y="187.9" width="36.5" height="20" rx="6" fill="#2b190a" stroke="#ffd099" stroke-width="1.3"/><text x="704.0" y="201.9" fill="#ffd099" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">min</text></g>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 1/3 · Min is 1 → swap slot 0</text>
+</g><g class="frame-1">
+<ellipse cx="612.0" cy="302.0" rx="215.6" ry="51.8" fill="#02070a" opacity="0.62"/>
+<polygon points="367.0,272.0 612.0,344.0 612.0,358.0 367.0,286.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,344.0 857.0,272.0 857.0,286.0 612.0,358.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,200.0 857.0,272.0 612.0,344.0 367.0,272.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="424.0,283.0 464.0,283.0 478.0,277.0 438.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="420.0,230.4 460.0,230.4 460.0,280.0 420.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="460.0,230.4 472.0,223.4 472.0,273.0 460.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="420.0,230.4 432.0,223.4 472.0,223.4 460.0,230.4" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="440.0" y="248.4" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="440.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[0]</text>
+<polygon points="510.0,283.0 550.0,283.0 564.0,277.0 524.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="506.0,206.8 546.0,206.8 546.0,280.0 506.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="546.0,206.8 558.0,199.8 558.0,273.0 546.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="506.0,206.8 518.0,199.8 558.0,199.8 546.0,206.8" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="526.0" y="224.8" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="526.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[1]</text>
+<polygon points="596.0,283.0 636.0,283.0 650.0,277.0 610.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="592.0,136.0 632.0,136.0 632.0,280.0 592.0,280.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="632.0,136.0 644.0,129.0 644.0,273.0 632.0,280.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="592.0,136.0 604.0,129.0 644.0,129.0 632.0,136.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="612.0" y="154.0" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<text x="612.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[2]</text>
+<polygon points="682.0,283.0 722.0,283.0 736.0,277.0 696.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="678.0,159.6 718.0,159.6 718.0,280.0 678.0,280.0" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="718.0,159.6 730.0,152.6 730.0,273.0 718.0,280.0" fill="#17313b" stroke="#76b0be" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="678.0,159.6 690.0,152.6 730.0,152.6 718.0,159.6" fill="#497b87" stroke="#76b0be" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="698.0" y="177.6" fill="#eaf6f8" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="698.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[3]</text>
+<polygon points="768.0,283.0 808.0,283.0 822.0,277.0 782.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="764.0,183.2 804.0,183.2 804.0,280.0 764.0,280.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="804.0,183.2 816.0,176.2 816.0,273.0 804.0,280.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="764.0,183.2 776.0,176.2 816.0,176.2 804.0,183.2" fill="#ffd099" stroke="#ffebc9" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="784.0" y="201.2" fill="#1b120b" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="784.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[4]</text>
+<g class="bob"><line x1="618.0" y1="112.5" x2="618.0" y2="130.5" stroke="#ffd099" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/><polygon points="618.0,132.5 614.0,126.5 622.0,126.5" fill="#ffd099"/><rect x="600.0" y="93.5" width="36.0" height="20" rx="6" fill="#2b190a" stroke="#ffd099" stroke-width="1.3"/><text x="618.0" y="107.5" fill="#ffd099" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">i</text></g>
+<g class="bob"><line x1="790.0" y1="159.7" x2="790.0" y2="177.7" stroke="#ffd099" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/><polygon points="790.0,179.7 786.0,173.7 794.0,173.7" fill="#ffd099"/><rect x="771.8" y="140.7" width="36.5" height="20" rx="6" fill="#2b190a" stroke="#ffd099" stroke-width="1.3"/><text x="790.0" y="154.7" fill="#ffd099" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">min</text></g>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 2/3 · Min is 3 → swap slot 2</text>
+</g><g class="frame-2">
+<ellipse cx="612.0" cy="302.0" rx="215.6" ry="51.8" fill="#02070a" opacity="0.62"/>
+<polygon points="367.0,272.0 612.0,344.0 612.0,358.0 367.0,286.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,344.0 857.0,272.0 857.0,286.0 612.0,358.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,200.0 857.0,272.0 612.0,344.0 367.0,272.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<polygon points="424.0,283.0 464.0,283.0 478.0,277.0 438.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="420.0,230.4 460.0,230.4 460.0,280.0 420.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="460.0,230.4 472.0,223.4 472.0,273.0 460.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="420.0,230.4 432.0,223.4 472.0,223.4 460.0,230.4" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="440.0" y="248.4" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="440.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[0]</text>
+<polygon points="510.0,283.0 550.0,283.0 564.0,277.0 524.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="506.0,206.8 546.0,206.8 546.0,280.0 506.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="546.0,206.8 558.0,199.8 558.0,273.0 546.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="506.0,206.8 518.0,199.8 558.0,199.8 546.0,206.8" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="526.0" y="224.8" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="526.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[1]</text>
+<polygon points="596.0,283.0 636.0,283.0 650.0,277.0 610.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="592.0,183.2 632.0,183.2 632.0,280.0 592.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="632.0,183.2 644.0,176.2 644.0,273.0 632.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="592.0,183.2 604.0,176.2 644.0,176.2 632.0,183.2" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="612.0" y="201.2" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="612.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[2]</text>
+<polygon points="682.0,283.0 722.0,283.0 736.0,277.0 696.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="678.0,159.6 718.0,159.6 718.0,280.0 678.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="718.0,159.6 730.0,152.6 730.0,273.0 718.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="678.0,159.6 690.0,152.6 730.0,152.6 718.0,159.6" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="698.0" y="177.6" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="698.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[3]</text>
+<polygon points="768.0,283.0 808.0,283.0 822.0,277.0 782.0,277.0" fill="#03090d" opacity="0.45"/>
+<polygon points="764.0,136.0 804.0,136.0 804.0,280.0 764.0,280.0" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.48" stroke-width="1"/>
+<polygon points="804.0,136.0 816.0,129.0 816.0,273.0 804.0,280.0" fill="#1e6146" stroke="#d8ffec" stroke-opacity="0.35" stroke-width="1"/>
+<polygon points="764.0,136.0 776.0,129.0 816.0,129.0 804.0,136.0" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="784.0" y="154.0" fill="#0b2419" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<text x="784.0" y="298.0" fill="#7fa3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" text-anchor="middle">[4]</text>
+<g class="bob"><line x1="790.0" y1="112.5" x2="790.0" y2="130.5" stroke="#9ef7cb" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/><polygon points="790.0,132.5 786.0,126.5 794.0,126.5" fill="#9ef7cb"/><rect x="768.0" y="93.5" width="44.0" height="20" rx="6" fill="#0c2b21" stroke="#9ef7cb" stroke-width="1.3"/><text x="790.0" y="107.5" fill="#9ef7cb" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">DONE</text></g>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 3/3 · Sorted in ≤ n-1 swaps!</text>
+</g>
+
+<!-- Bottom Synchronized Timeline HUD -->
+<line x1="28" y1="376" x2="892" y2="376" stroke="#1e3f4d" stroke-width="1"/>
+<text x="28" y="397" fill="#7ca5b3" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME O(n²) · SPACE O(1)</text>
+<circle cx="350" cy="393" r="5" class="pip-0" fill="#345663"/><circle cx="374" cy="393" r="5" class="pip-1" fill="#345663"/><circle cx="398" cy="393" r="5" class="pip-2" fill="#345663"/>
+<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#132a34"/>
+<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="#8be9fd" class="prog-bar"/></g>
+<text x="892" y="397" fill="#6f9aa8" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · BARS3D</text>
+</svg>

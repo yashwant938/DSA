@@ -4,12 +4,13 @@ void countSubarray(vector<int>vec,int k){
      unordered_map<int,int>mpp;
      mpp[0]=1;
      int preSum=0, cnt=0;
-     for(int i=0;i<vec.size();i++){
+     for(int i=0;i<(int)vec.size();i++){
         preSum+=vec[i];
         int remove=preSum-k;
+        cnt+=mpp[remove];
         mpp[preSum]+=1;
      }
-     cout<<cnt;
+     cout<<cnt<<"\n";
 
 }
 int main() {
@@ -27,7 +28,7 @@ int main() {
     int k;
     cin>>k;
 
-    countSubarray(vec.k);
+    countSubarray(vec,k);
 
     return 0;
 }

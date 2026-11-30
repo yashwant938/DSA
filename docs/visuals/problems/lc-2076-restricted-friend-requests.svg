@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
+<title id="t">LC 2076 · Process Restricted Friend Requests — 3D Animated Recall Visual</title>
+<desc id="d">DSU merges 3D cliques iff (friends[u] &amp; banned[v]) has zero colliding bits. Formula: ok = (friends[u] &amp; banned[v]).none(); merge |= both</desc>
+<defs>
+  <radialGradient id="bg" cx="68%" cy="46%" r="76%">
+    <stop offset="0%" stop-color="#16323e"/>
+    <stop offset="56%" stop-color="#0d1f28"/>
+    <stop offset="100%" stop-color="#071217"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#6aa0b0" stroke-width="0.6" opacity="0.11"/>
+  </pattern>
+</defs>
+<style>
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.52}}
+.flow{stroke-dasharray:7 6;animation:flow 1.8s linear infinite}
+@keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+.prog-bar{animation:prog 8.4s linear infinite;transform-origin:0 0}
+@keyframes prog{0%{transform:scaleX(0.02)}100%{transform:scaleX(1)}}
+.frame-0{opacity:1;animation:f0 8.4s linear infinite}
+.pip-0{animation:p0 8.4s linear infinite}
+@keyframes f0{0%,29.33%{opacity:1}33.33%,96.00%{opacity:0}100%{opacity:1}}
+@keyframes p0{0%,29.33%{fill:#ffd099;opacity:1}33.33%,99.9%{fill:#345663;opacity:0.6}100%{fill:#ffd099;opacity:1}}
+.frame-1{opacity:0;animation:f1 8.4s linear infinite}
+.pip-1{animation:p1 8.4s linear infinite}
+@keyframes f1{0%,29.33%{opacity:0}33.33%,62.67%{opacity:1}66.67%,100%{opacity:0}}
+@keyframes p1{0%,29.33%{fill:#345663;opacity:0.6}33.33%,62.67%{fill:#ffd099;opacity:1}66.67%,100%{fill:#345663;opacity:0.6}}
+.frame-2{opacity:0;animation:f2 8.4s linear infinite}
+.pip-2{animation:p2 8.4s linear infinite}
+@keyframes f2{0%,62.67%{opacity:0}66.67%,96.00%{opacity:1}99.90%,100%{opacity:0}}
+@keyframes p2{0%,62.67%{fill:#345663;opacity:0.6}66.67%,96.00%{fill:#ffd099;opacity:1}99.90%,100%{fill:#345663;opacity:0.6}}
+@media(prefers-reduced-motion:reduce){.bob,.pulse,.flow,.prog-bar{animation:none!important}.frame-0,.frame-1{animation:none!important;opacity:0!important}.frame-2{animation:none!important;opacity:1!important}}
+</style>
+<rect width="920" height="420" rx="18" fill="url(#bg)"/>
+<rect x="330" y="16" width="574" height="356" rx="14" fill="url(#grid)" stroke="#234857" stroke-width="1"/>
+<ellipse cx="614" cy="202" rx="250" ry="150" fill="url(#glow)"/>
+
+<!-- Left Editorial Recall Rail -->
+<rect x="28" y="28" width="204" height="24" rx="12" fill="#122b36" stroke="#2f6678" stroke-width="1"/>
+<text x="40" y="44" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">#076 · DAILY LEETCODE</text>
+<rect x="240" y="28" width="74" height="24" rx="12" fill="#421821" stroke="#c53030" stroke-width="1"/>
+<text x="277" y="44" fill="#fc8181" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">HARD</text>
+
+<text x="28" y="94" fill="#f1f8fa" font-family="Georgia,'Times New Roman',serif" font-size="23" font-weight="700">LC 2076 · Process</text><text x="28" y="124" fill="#f1f8fa" font-family="Georgia,'Times New Roman',serif" font-size="23" font-weight="700">Restricted Friend…</text>
+<text x="28" y="160" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">DSU merges 3D cliques iff</text><text x="28" y="178" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">(friends[u] &amp; banned[v]) has zero…</text>
+
+<!-- Pattern & Complexity Chips -->
+<rect x="28" y="206" width="286" height="28" rx="8" fill="#102530" stroke="#264f5e" stroke-width="1"/>
+<text x="38" y="224" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="10.3" font-weight="700">PATTERN: Disjoint Set Union (DSU) + Bit…</text>
+
+<!-- Key Invariant Formula Vault -->
+<rect x="28" y="244" width="286" height="60" rx="10" fill="#0b1a22" stroke="#366b7d" stroke-width="1.2"/>
+<text x="40" y="263" fill="#7aa6b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
+<text x="40" y="288" fill="#e6fbff" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="700">ok = (friends[u] &amp; banned[v]).none();…</text>
+
+<!-- Animated 3D Frames -->
+<g class="frame-0">
+<ellipse cx="612.0" cy="272.0" rx="207.7" ry="70.6" fill="#02070a" opacity="0.62"/>
+<polygon points="376.0,240.0 612.0,338.0 612.0,354.0 376.0,256.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,338.0 848.0,240.0 848.0,256.0 612.0,354.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,142.0 848.0,240.0 612.0,338.0 376.0,240.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<line x1="485.0" y1="210.0" x2="735.0" y2="210.0" stroke="#ffd099" stroke-width="3.2" stroke-linecap="round" class="flow"/>
+<ellipse cx="612.0" cy="142.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 584.0,124.0 L 584.0,138.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,124.0 Z" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 612.0,139.0 L 612.0,153.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,124.0 A 28.0,15.0 0 0 1 612.0,139.0 Z" fill="#17313b" opacity="0.65"/>
+<ellipse cx="612.0" cy="124.0" rx="28.0" ry="15.0" fill="#497b87" stroke="#76b0be" stroke-width="1.3"/>
+<text x="612.0" y="129.2" fill="#e6f4f7" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<ellipse cx="485.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 457.0,192.0 L 457.0,222.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,192.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 485.0,207.0 L 485.0,237.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,192.0 A 28.0,15.0 0 0 1 485.0,207.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="485.0" cy="192.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="485.0" y="197.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">0</text>
+<ellipse cx="735.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 707.0,192.0 L 707.0,222.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,192.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 735.0,207.0 L 735.0,237.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,192.0 A 28.0,15.0 0 0 1 735.0,207.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="735.0" cy="192.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="735.0" y="197.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<rect x="542.0" y="42" width="140.0" height="28" rx="9" fill="#0f2530" stroke="#9ef7cb" stroke-width="1.3"/><text x="612" y="60" fill="#d8ffec" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">BAN: 0 ✕ 1</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 1/3 · Restriction: 0 cannot j…</text>
+</g><g class="frame-1">
+<ellipse cx="612.0" cy="272.0" rx="207.7" ry="70.6" fill="#02070a" opacity="0.62"/>
+<polygon points="376.0,240.0 612.0,338.0 612.0,354.0 376.0,256.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,338.0 848.0,240.0 848.0,256.0 612.0,354.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,142.0 848.0,240.0 612.0,338.0 376.0,240.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<line x1="485.0" y1="210.0" x2="612.0" y2="126.0" stroke="#9ef7cb" stroke-width="3.2" stroke-linecap="round" class="flow"/>
+<ellipse cx="612.0" cy="142.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 584.0,108.0 L 584.0,138.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,108.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 612.0,123.0 L 612.0,153.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,108.0 A 28.0,15.0 0 0 1 612.0,123.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="612.0" cy="108.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="612.0" y="113.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<ellipse cx="485.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 457.0,192.0 L 457.0,222.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,192.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 485.0,207.0 L 485.0,237.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,192.0 A 28.0,15.0 0 0 1 485.0,207.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="485.0" cy="192.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="485.0" y="197.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">0</text>
+<ellipse cx="735.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 707.0,208.0 L 707.0,222.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,208.0 Z" fill="#294f5c" stroke="#76b0be" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 735.0,223.0 L 735.0,237.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,208.0 A 28.0,15.0 0 0 1 735.0,223.0 Z" fill="#17313b" opacity="0.65"/>
+<ellipse cx="735.0" cy="208.0" rx="28.0" ry="15.0" fill="#497b87" stroke="#76b0be" stroke-width="1.3"/>
+<text x="735.0" y="213.2" fill="#e6f4f7" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<rect x="542.0" y="42" width="140.0" height="28" rx="9" fill="#0f2530" stroke="#9ef7cb" stroke-width="1.3"/><text x="612" y="60" fill="#d8ffec" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">{0,2} OK ✓</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 2/3 · Req [0,2]: no conflict …</text>
+</g><g class="frame-2">
+<ellipse cx="612.0" cy="272.0" rx="207.7" ry="70.6" fill="#02070a" opacity="0.62"/>
+<polygon points="376.0,240.0 612.0,338.0 612.0,354.0 376.0,256.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
+<polygon points="612.0,338.0 848.0,240.0 848.0,256.0 612.0,354.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
+<polygon points="612.0,142.0 848.0,240.0 612.0,338.0 376.0,240.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<line x1="485.0" y1="210.0" x2="612.0" y2="126.0" stroke="#9ef7cb" stroke-width="3.2" stroke-linecap="round" class="flow"/>
+<line x1="612.0" y1="126.0" x2="735.0" y2="210.0" stroke="#ffd099" stroke-width="3.2" stroke-linecap="round" class="flow"/>
+<ellipse cx="612.0" cy="142.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 584.0,108.0 L 584.0,138.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,108.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 612.0,123.0 L 612.0,153.0 A 28.0,15.0 0 0 0 640.0,138.0 L 640.0,108.0 A 28.0,15.0 0 0 1 612.0,123.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="612.0" cy="108.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="612.0" y="113.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<ellipse cx="485.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 457.0,200.0 L 457.0,222.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,200.0 Z" fill="#39a374" stroke="#d8ffec" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 485.0,215.0 L 485.0,237.0 A 28.0,15.0 0 0 0 513.0,222.0 L 513.0,200.0 A 28.0,15.0 0 0 1 485.0,215.0 Z" fill="#1e6146" opacity="0.65"/>
+<ellipse cx="485.0" cy="200.0" rx="28.0" ry="15.0" fill="#9ef7cb" stroke="#d8ffec" stroke-width="1.3"/>
+<text x="485.0" y="205.2" fill="#0b2419" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">0</text>
+<ellipse cx="735.0" cy="226.0" rx="29.7" ry="15.9" fill="#040a0e" opacity="0.5"/>
+<path d="M 707.0,192.0 L 707.0,222.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,192.0 Z" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M 735.0,207.0 L 735.0,237.0 A 28.0,15.0 0 0 0 763.0,222.0 L 763.0,192.0 A 28.0,15.0 0 0 1 735.0,207.0 Z" fill="#9a3f1d" opacity="0.65"/>
+<ellipse cx="735.0" cy="192.0" rx="28.0" ry="15.0" fill="#ffd099" stroke="#ffebc9" stroke-width="1.3"/>
+<text x="735.0" y="197.2" fill="#1b120b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<rect x="542.0" y="42" width="140.0" height="28" rx="9" fill="#0f2530" stroke="#9ef7cb" stroke-width="1.3"/><text x="612" y="60" fill="#d8ffec" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle">CLASH ✕</text>
+<rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 3/3 · Req [2,1]: {0,2} clashe…</text>
+</g>
+
+<!-- Bottom Synchronized Timeline HUD -->
+<line x1="28" y1="376" x2="892" y2="376" stroke="#1e3f4d" stroke-width="1"/>
+<text x="28" y="397" fill="#7ca5b3" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME O(Q · (n / 64)) · SPACE O(n² / 64)</text>
+<circle cx="350" cy="393" r="5" class="pip-0" fill="#345663"/><circle cx="374" cy="393" r="5" class="pip-1" fill="#345663"/><circle cx="398" cy="393" r="5" class="pip-2" fill="#345663"/>
+<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#132a34"/>
+<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="#8be9fd" class="prog-bar"/></g>
+<text x="892" y="397" fill="#6f9aa8" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · GRAPH3D</text>
+</svg>

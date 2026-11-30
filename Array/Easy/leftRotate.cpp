@@ -1,6 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 void rotationArray(vector<int>&vec,int n,int k){
+    if(n == 0) return;
+    k = ((k % n) + n) % n;
     reverse(vec.begin(),vec.begin()+k);
     reverse(vec.begin()+k,vec.end());
     reverse(vec.begin(),vec.end());

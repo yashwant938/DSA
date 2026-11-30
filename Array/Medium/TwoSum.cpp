@@ -17,15 +17,16 @@ using namespace std;
 //     }
 // }
 bool twoSum(vector<int>vec,int k){
-    map<int,int>mpp;
-    for(int i=0;i<vec.size();i++){
+    unordered_map<int,int>mpp;
+    for(int i=0;i<(int)vec.size();i++){
         int a=vec[i];
         int more=k-a;
         if(mpp.find(more)!=mpp.end()){
-            return  true;
+            return true;
         }
         mpp[a]=i;
     }
+    return false;
 }
 int main() {
     ios::sync_with_stdio(false);
@@ -43,7 +44,7 @@ int main() {
     int k;
     cin>>k;
     
-    (cout << (twoSum(vec,k) == true)) ? true : false;
+    cout << (twoSum(vec,k) ? "true" : "false") << "\n";
 
     return 0;
 }

@@ -2,11 +2,14 @@
 using namespace std;
 void bubblesort(vector<int>& vec,int n){
     for(int i=0;i<n-1;i++){
-        for( int j=i;j<n-i;j++){
+        bool swapped = false;
+        for(int j=0;j<n-1-i;j++){
             if(vec[j]>vec[j+1]){
                 swap(vec[j],vec[j+1]);
+                swapped = true;
             }
         }
+        if(!swapped) break;
     }
 }
 int main(){

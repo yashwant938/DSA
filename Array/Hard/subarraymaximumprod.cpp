@@ -29,6 +29,7 @@ void maximjumsubarrya(vector<int>vec){
         suf=suf*vec[n-i-1];
         maxi=max(maxi,max(pre,suf));
     }
+    cout<<maxi<<"\n";
 }
 int main() {
     ios::sync_with_stdio(false);

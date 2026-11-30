@@ -27,22 +27,23 @@ using namespace std;
 
 
 int longestSubarraySumk(vector<int>&vec,long long k){
-int left=0, right=0;
-long long sum=vec[0];
-int maxLen=0;
-int n=vec.size();
-while(right<n){
-    while(left<=right && sum>k){
-        sum-=vec[left];
-        left++;
+    if(vec.empty()) return 0;
+    int left=0, right=0;
+    long long sum=vec[0];
+    int maxLen=0;
+    int n=vec.size();
+    while(right<n){
+        while(left<=right && sum>k){
+            sum-=vec[left];
+            left++;
+        }
+        if(sum==k) {
+            maxLen=max(maxLen,right-left+1);
+        }
+        right++;
+        if(right<n) sum+=vec[right];
     }
-    if(sum==k) {
-        maxLen=max(maxLen,right-left+1);
-
-    }
-    right++;
-    if(right<n) sum+=vec[right];
-}
+    return maxLen;
 }
 
 int main() {
