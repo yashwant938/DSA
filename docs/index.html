@@ -7,193 +7,201 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" id="btnHome" title="Return to 3D Knowledge Galaxy">
-      <div class="brand-cube">3D</div>
-      <div>
-        <h1>DSA 3D Active Recall Studio</h1>
-        <small>YASHWANT938 · 100 VISUALIZED C++ MODULES</small>
+  <!-- Live Full-Viewport Animated Cosmic 3D Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="app-chrome">
+    <header class="topbar">
+      <div class="brand" id="btnHome" title="Return to 3D Knowledge Architecture">
+        <div class="brand-cube">3D</div>
+        <div>
+          <h1>DSA 3D Active Recall Studio</h1>
+          <small>YASHWANT938 · 100 OPTIMAL C++ MODULES · COSMIC 3D ENGINE</small>
+        </div>
       </div>
+
+      <div class="top-actions">
+        <div class="mastery-pill" title="Mastery progress persisted in browser storage">
+          <span id="masteryLabel">0 / 100 Mastered</span>
+          <div class="mastery-bar"><div class="mastery-fill" id="masteryFill"></div></div>
+        </div>
+        <button class="btn violet" id="btnTheme" title="Switch live 3D cosmic background theme">Theme: Cosmic Aurora</button>
+        <button class="btn primary active" id="btnGalaxy">3D Explorer</button>
+        <button class="btn amber" id="btnDrill" title="Shortcut: R">Random Drill</button>
+        <button class="btn active" id="btnRecallMode">Recall: ON</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Navigation Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-controls">
+          <input class="search-input" id="searchInput" type="search" placeholder="Search problems, patterns, formulas..." />
+          <div class="filter-row">
+            <select class="select-box" id="catFilter">
+              <option value="ALL">All Categories (100)</option>
+            </select>
+            <select class="select-box" id="statusFilter">
+              <option value="ALL">All Mastery</option>
+              <option value="unseen">Unseen</option>
+              <option value="forgot">Forgot</option>
+              <option value="shaky">Shaky</option>
+              <option value="mastered">Mastered</option>
+            </select>
+          </div>
+        </div>
+        <div class="problem-list" id="problemList"></div>
+      </aside>
+
+      <!-- Right Main Stage -->
+      <main class="stage">
+        <!-- VIEW 1: Interactive 3D Knowledge Galaxy / Crystal Architecture -->
+        <section class="galaxy-view" id="galaxyView">
+          <canvas id="galaxy3d"></canvas>
+
+          <div class="galaxy-hud-top">
+            <div class="galaxy-card">
+              <h2>3D DSA Crystal Architecture</h2>
+              <p>Drag to orbit 360° · Scroll to zoom · Click any glowing 3D crystal to launch its Active Recall Lab</p>
+            </div>
+            <div class="galaxy-controls">
+              <button class="btn active" id="btnLayoutHelix">Crystal Helix</button>
+              <button class="btn" id="btnLayoutCitadel">Domain Citadel</button>
+              <button class="btn" id="btnLayoutSphere">Geodesic Globe</button>
+              <button class="btn" id="btnLayoutRing">Orbital Ring</button>
+              <button class="btn" id="btnColorMode">Color: Topic</button>
+              <button class="btn active" id="btnAutoSpin">Spin: ON</button>
+            </div>
+          </div>
+
+          <div class="galaxy-tooltip" id="galaxyTooltip">
+            <div class="tt-cat" id="ttCat"></div>
+            <div class="tt-title" id="ttTitle"></div>
+            <div class="tt-pat" id="ttPat"></div>
+          </div>
+
+          <div class="galaxy-legend">
+            <div class="legend-strip" id="legendStrip"></div>
+            <div class="legend-strip">
+              <span><i class="dot dot-mastered"></i> Mastered</span>
+              <span><i class="dot dot-shaky"></i> Shaky</span>
+              <span><i class="dot dot-forgot"></i> Forgot</span>
+              <span><i class="dot dot-unseen"></i> Unseen</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Per-Problem 3D Active Recall Lab -->
+        <section class="lab-view hidden" id="labView">
+          <div class="lab-header">
+            <div class="lab-title-block">
+              <div class="chip-row" id="labChips"></div>
+              <h2 id="labTitle"></h2>
+            </div>
+            <div class="chip-row">
+              <button class="btn" id="btnPrevProb">← Prev</button>
+              <button class="btn" id="btnNextProb">Next →</button>
+              <a class="btn" id="btnOpenCard" target="_blank" rel="noopener">Markdown Card ↗</a>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Left: Real-Time Smooth-Lerped 3D Algorithm Visualizer -->
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title" id="vizTitle">Live 3D Stage (Drag to Orbit)</span>
+                <div class="chip-row">
+                  <button class="btn active" id="btnView3D">Interactive 3D</button>
+                  <button class="btn" id="btnViewSVG">Animated SVG</button>
+                </div>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas id="algo3d"></canvas>
+                <div class="svg-preview-box" id="svgPreviewBox">
+                  <img id="svgPreviewImg" alt="Animated 3D SVG visual" />
+                </div>
+              </div>
+
+              <div class="step-banner">
+                <span class="step-msg" id="stepMsg">Step 1</span>
+                <span class="step-formula" id="stepFormula"></span>
+              </div>
+
+              <div class="playback-bar">
+                <div class="chip-row">
+                  <button class="btn primary" id="btnPlayPause">Pause</button>
+                  <button class="btn" id="btnStepBack">◀ Step</button>
+                  <button class="btn" id="btnStepFwd">Step ▶</button>
+                  <button class="btn" id="btnSpeed">1.0×</button>
+                  <button class="btn" id="btnResetCam">Reset 3D</button>
+                </div>
+                <div class="step-pips" id="stepPips"></div>
+              </div>
+
+              <!-- Question & Example Prompt -->
+              <div class="question-box">
+                <div class="panel-title" style="margin-bottom:6px">Stop &amp; Recall — The Problem</div>
+                <div id="probStatement"></div>
+                <div class="io-box" id="probIO"></div>
+              </div>
+            </div>
+
+            <!-- Right: Progressive Active-Recall Flashcard Stack -->
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Active-Recall Flashcard Stack</span>
+                <div class="chip-row">
+                  <button class="btn" id="btnRevealAll">Reveal All</button>
+                  <button class="btn" id="btnHideAll">Hide All</button>
+                </div>
+              </div>
+
+              <div class="cue-card" id="cue1Card">
+                <button class="cue-trigger" data-cue="cue1Card">
+                  <span>1 · Pattern &amp; Data Structure Trigger</span>
+                  <span class="cue-badge">Click to Recall</span>
+                </button>
+                <div class="cue-body" id="cue1Body"></div>
+              </div>
+
+              <div class="cue-card" id="cue2Card">
+                <button class="cue-trigger" data-cue="cue2Card">
+                  <span>2 · Core Invariant &amp; "Aha!" Formula</span>
+                  <span class="cue-badge">Click to Recall</span>
+                </button>
+                <div class="cue-body" id="cue2Body"></div>
+              </div>
+
+              <div class="cue-card" id="cue3Card">
+                <button class="cue-trigger" data-cue="cue3Card">
+                  <span>3 · Edge Cases &amp; Classic Bug Traps</span>
+                  <span class="cue-badge">Click to Recall</span>
+                </button>
+                <div class="cue-body" id="cue3Body"></div>
+              </div>
+
+              <div class="cue-card" id="cue4Card">
+                <button class="cue-trigger" data-cue="cue4Card">
+                  <span>4 · Brute → Optimal Ladder, Dry Run &amp; C++</span>
+                  <span class="cue-badge">Verify Answer</span>
+                </button>
+                <div class="cue-body" id="cue4Body"></div>
+              </div>
+
+              <div>
+                <div class="panel-title" style="margin-bottom:6px">Rate Your Recall (Saves Locally)</div>
+                <div class="rating-bar">
+                  <button class="rate-btn forgot" data-rate="forgot">Forgot · Drill Again</button>
+                  <button class="rate-btn shaky" data-rate="shaky">Shaky · Review Soon</button>
+                  <button class="rate-btn mastered" data-rate="mastered">Recalled · Mastered</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <div class="top-actions">
-      <div class="mastery-pill" title="Mastery progress persisted in browser storage">
-        <span id="masteryLabel">0 / 100 Mastered</span>
-        <div class="mastery-bar"><div class="mastery-fill" id="masteryFill"></div></div>
-      </div>
-      <button class="btn primary" id="btnGalaxy">3D Helix Map</button>
-      <button class="btn amber" id="btnDrill" title="Shortcut: R">Random Recall Drill</button>
-      <button class="btn active" id="btnRecallMode">Recall Mode: ON</button>
-    </div>
-  </header>
-
-  <div class="workspace">
-    <!-- Left Navigation Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-controls">
-        <input class="search-input" id="searchInput" type="search" placeholder="Search problems, patterns, formulas..." />
-        <div class="filter-row">
-          <select class="select-box" id="catFilter">
-            <option value="ALL">All Categories (100)</option>
-          </select>
-          <select class="select-box" id="statusFilter">
-            <option value="ALL">All Mastery</option>
-            <option value="unseen">Unseen</option>
-            <option value="forgot">Forgot</option>
-            <option value="shaky">Shaky</option>
-            <option value="mastered">Mastered</option>
-          </select>
-        </div>
-      </div>
-      <div class="problem-list" id="problemList"></div>
-    </aside>
-
-    <!-- Right Main Stage -->
-    <main class="stage">
-      <!-- VIEW 1: Interactive 3D Knowledge Galaxy / Crystal Helix -->
-      <section class="galaxy-view" id="galaxyView">
-        <canvas id="galaxy3d"></canvas>
-
-        <div class="galaxy-hud-top">
-          <div class="galaxy-card">
-            <h2>3D DSA Crystal Architecture</h2>
-            <p>Drag to orbit 360° · Scroll to zoom · Click any glowing 3D node to launch its Active Recall Lab</p>
-          </div>
-          <div class="galaxy-controls">
-            <button class="btn active" id="btnLayoutHelix">Crystal Helix</button>
-            <button class="btn" id="btnLayoutCitadel">Domain Citadel</button>
-            <button class="btn" id="btnLayoutRing">Orbital Ring</button>
-            <button class="btn" id="btnColorMode">Color: Topic</button>
-            <button class="btn active" id="btnAutoSpin">Spin: ON</button>
-          </div>
-        </div>
-
-        <div class="galaxy-tooltip" id="galaxyTooltip">
-          <div class="tt-cat" id="ttCat"></div>
-          <div class="tt-title" id="ttTitle"></div>
-          <div class="tt-pat" id="ttPat"></div>
-        </div>
-
-        <div class="galaxy-legend">
-          <div class="legend-strip" id="legendStrip"></div>
-          <div class="legend-strip">
-            <span><i class="dot dot-mastered"></i> Mastered</span>
-            <span><i class="dot dot-shaky"></i> Shaky</span>
-            <span><i class="dot dot-forgot"></i> Forgot</span>
-            <span><i class="dot dot-unseen"></i> Unseen</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 2: Per-Problem 3D Active Recall Lab -->
-      <section class="lab-view hidden" id="labView">
-        <div class="lab-header">
-          <div class="lab-title-block">
-            <div class="chip-row" id="labChips"></div>
-            <h2 id="labTitle"></h2>
-          </div>
-          <div class="chip-row">
-            <button class="btn" id="btnPrevProb">← Prev</button>
-            <button class="btn" id="btnNextProb">Next →</button>
-            <a class="btn" id="btnOpenCard" target="_blank" rel="noopener">Markdown Card ↗</a>
-          </div>
-        </div>
-
-        <div class="lab-grid">
-          <!-- Left: Real-Time 3D Algorithm Visualizer -->
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title" id="vizTitle">Live 3D Algorithm Stage (Drag to Orbit)</span>
-              <div class="chip-row">
-                <button class="btn active" id="btnView3D">Interactive 3D</button>
-                <button class="btn" id="btnViewSVG">Animated SVG</button>
-              </div>
-            </div>
-
-            <div class="canvas-wrap">
-              <canvas id="algo3d"></canvas>
-              <div class="svg-preview-box" id="svgPreviewBox">
-                <img id="svgPreviewImg" alt="Animated 3D SVG visual" />
-              </div>
-            </div>
-
-            <div class="step-banner">
-              <span class="step-msg" id="stepMsg">Step 1</span>
-              <span class="step-formula" id="stepFormula"></span>
-            </div>
-
-            <div class="playback-bar">
-              <div class="chip-row">
-                <button class="btn primary" id="btnPlayPause">Pause</button>
-                <button class="btn" id="btnStepBack">◀ Step</button>
-                <button class="btn" id="btnStepFwd">Step ▶</button>
-                <button class="btn" id="btnResetCam">Reset 3D View</button>
-              </div>
-              <div class="step-pips" id="stepPips"></div>
-            </div>
-
-            <!-- Question & Example Prompt -->
-            <div class="question-box">
-              <div class="panel-title" style="margin-bottom:6px">Stop &amp; Recall — The Problem</div>
-              <div id="probStatement"></div>
-              <div class="io-box" id="probIO"></div>
-            </div>
-          </div>
-
-          <!-- Right: Progressive Active-Recall Flashcard Stack -->
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Active-Recall Flashcard Stack</span>
-              <div class="chip-row">
-                <button class="btn" id="btnRevealAll">Reveal All</button>
-                <button class="btn" id="btnHideAll">Hide All</button>
-              </div>
-            </div>
-
-            <div class="cue-card" id="cue1Card">
-              <button class="cue-trigger" data-cue="cue1Card">
-                <span>1 · Pattern &amp; Data Structure Trigger</span>
-                <span class="cue-badge">Click to Recall</span>
-              </button>
-              <div class="cue-body" id="cue1Body"></div>
-            </div>
-
-            <div class="cue-card" id="cue2Card">
-              <button class="cue-trigger" data-cue="cue2Card">
-                <span>2 · Core Invariant &amp; "Aha!" Formula</span>
-                <span class="cue-badge">Click to Recall</span>
-              </button>
-              <div class="cue-body" id="cue2Body"></div>
-            </div>
-
-            <div class="cue-card" id="cue3Card">
-              <button class="cue-trigger" data-cue="cue3Card">
-                <span>3 · Edge Cases &amp; Classic Bug Traps</span>
-                <span class="cue-badge">Click to Recall</span>
-              </button>
-              <div class="cue-body" id="cue3Body"></div>
-            </div>
-
-            <div class="cue-card" id="cue4Card">
-              <button class="cue-trigger" data-cue="cue4Card">
-                <span>4 · Full Answer: Intuition, Dry Run &amp; Verified C++</span>
-                <span class="cue-badge">Verify Answer</span>
-              </button>
-              <div class="cue-body" id="cue4Body"></div>
-            </div>
-
-            <div>
-              <div class="panel-title" style="margin-bottom:6px">Rate Your Recall (Saves Locally)</div>
-              <div class="rating-bar">
-                <button class="rate-btn forgot" data-rate="forgot">Forgot · Drill Again</button>
-                <button class="rate-btn shaky" data-rate="shaky">Shaky · Review Soon</button>
-                <button class="rate-btn mastered" data-rate="mastered">Recalled · Mastered</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
   </div>
 
   <script src="data/problems.js"></script>

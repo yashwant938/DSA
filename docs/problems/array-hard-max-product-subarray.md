@@ -67,6 +67,14 @@ Reset `if (pre == 0) pre = 1;` **BEFORE** multiplying `nums[i]` so a single-elem
 
 Zeroes split the array into independent islands. On any zero-free island, the optimal product is anchored to either the left edge or the right edge.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Test all subarrays `[i..j]` → `O(n²)` |
+| **2. Key Leap** | Zeroes split islands; optimal product is always a prefix or suffix of an island |
+| **3. Optimal** | **Bidirectional prefix & suffix → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ In Pascal's Triangle, compute `val = val * (i - j) / (j + 1)` (multiply BEFORE d
 
 Thinking geometrically in terms of distance-to-boundary turns ugly nested conditionals into a single crisp formula.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Separate `if/else` walls for every quadrant of concentric grid |
+| **2. Key Leap** | Compute cell height directly from `min(top, left, bottom, right)` border distance |
+| **3. Optimal** | **Distance-to-wall formula → `O(n²)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

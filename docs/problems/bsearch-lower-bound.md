@@ -67,6 +67,14 @@ Original file initialized `ans = 0` and returned `nums[mid]` instead of index `m
 
 Unlike exact search, hitting a valid value doesn't stop the search — you record it as a candidate and keep hunting leftward for the first boundary.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan for first `>= target` → `O(n)` |
+| **2. Key Leap** | Snapshot `ans = mid` on valid hit and keep pushing `R = mid - 1` |
+| **3. Optimal** | **Leftmost boundary search → `O(log n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

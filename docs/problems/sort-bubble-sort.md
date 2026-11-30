@@ -67,6 +67,14 @@ Original code had `for (int j = i; j < n - i; j++)` which skipped indices `< i` 
 
 Heavy bubbles float rightward one neighbor at a time; adding a `swapped` flag gives O(n) best-case performance on already-sorted arrays.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Always run full `n²` nested comparisons |
+| **2. Key Leap** | Shrink inner bound `n - 1 - i` + break immediately on a 0-swap pass |
+| **3. Optimal** | **Early-exit Bubble Sort → `O(n)` best / `O(n²)` worst** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ Original file named the function `lowerBound` and returned value instead of inde
 
 By treating `== target` as 'still too small', the search glides right past all duplicates of `target` to land on the first strictly larger neighbor.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan for first `> target` → `O(n)` |
+| **2. Key Leap** | Same boundary template with strict `>` gliding past all duplicates |
+| **3. Optimal** | **Strict-greater boundary → `O(log n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

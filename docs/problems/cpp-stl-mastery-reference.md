@@ -67,6 +67,14 @@ Choose container by dominant operation: Contiguous O(1) index → `vector`; Both
 
 Mastering which STL container matches each algorithmic invariant saves 40 lines of bug-prone boilerplate in interviews.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hand-rolling linked lists, heaps, & trees from scratch |
+| **2. Key Leap** | Pick the exact STL backing structure matching your dominant op |
+| **3. Optimal** | **35 STL primitives → `O(1)` / `O(log n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

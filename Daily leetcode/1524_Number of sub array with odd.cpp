@@ -1,59 +1,28 @@
-// class Solution {
-// public:
-// int mod=1000000007;
-//     int numOfSubarrays(vector<int>& arr) {
-//         // vector<int>vec;
-//         // for(int i=0;i<arr.size();i++){
-//         //    int sum=0;
-//         //     for(int j=i;j<=arr.size();j++){
-//         //         sum+=arr[j];
-//         //     }
-//         //     vec.push_back(sum);
-//         // }
-//         // int cnt=0;
-//         // for(auto it:vec){
-//         //     if(it%2!=0){
-//         //         cnt++;
-//         //     }
-//         // }
-//         // return cnt;
-//         long long sum=0;
-//         int odd=0;
-//         int even=0;
-//         long long ans=0;
-//         for(int i=0;i<arr.size();i++){
-//             sum+arr[i];
+#include <bits/stdc++.h>
+using namespace std;
 
-//         if(sum%2==1){
-//             odd++;
-//             ans+=even+1;
-//         }else{
-//             even++;
-//             ans+=odd;
-//         }
-//         }
-//         return ans%mod;
-//     }
-// };
+// LeetCode 1524: Number of Sub-arrays With Odd Sum
+// Optimal O(n) time, O(1) space via prefix-sum parity buckets.
+// Subarray sum is odd iff prefix[r] and prefix[l-1] have opposite parity.
 class Solution {
 public:
-    int numOfSubarrays(vector<int>& arr) {
-        int sum=0;
-        int ans=0;
-         int e=1;
-         int o=0;
-        for(auto it:arr){
-          sum+=it;
-          if(sum%2){
-            o++;
-            ans+=e;
-          }else{
-            e++;
-            ans+=o;
-          }
-         ans=ans%1000000007;
-        }
+    int numOfSubarrays(const vector<int>& arr) {
+        constexpr int MOD = 1000000007;
+        long long ans = 0;
+        int prefixParity = 0;
+        int evenCount = 1; // Empty prefix sum 0 is even
+        int oddCount = 0;
 
-        return ans;
+        for (int x : arr) {
+            prefixParity ^= (x & 1);
+            if (prefixParity) {
+                ans += evenCount;
+                oddCount++;
+            } else {
+                ans += oddCount;
+                evenCount++;
+            }
+        }
+        return static_cast<int>(ans % MOD);
     }
 };

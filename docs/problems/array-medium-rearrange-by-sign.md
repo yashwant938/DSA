@@ -67,6 +67,14 @@ Only works directly when `#pos == #neg`! If counts differ, split into two vector
 
 Because every positive's exact final index is deterministic (`0, 2, 4...`), you place everything in one clean O(n) pass.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Split into `pos[]` & `neg[]` then merge (2 passes) |
+| **2. Key Leap** | Directly route positives to `0,2,4...` and negatives to `1,3,5...` |
+| **3. Optimal** | **1-pass dual-stride placement → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -85,35 +93,38 @@ Because every positive's exact final index is deterministic (`0, 2, 4...`), you 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-vector<int> rearrange(vector<int>vec,int n){
-    vector<int>ans(n,0);
-    int posIndex=0,negIndex=1;
-    for(int i=0;i<n;i++){
-        if(vec[i]<0){
-            ans[negIndex]=vec[i];
-            negIndex+=2;
 
-        }else{
-            ans[posIndex]=vec[i];
-            posIndex+=2;
-        }    
-    }return ans;
+// Rearrange Array Elements by Sign (LC 2149): O(n) time, O(n) space.
+// Positives go to even slots (0, 2, 4...), negatives to odd slots (1, 3, 5...).
+vector<int> rearrangeBySign(const vector<int>& nums) {
+    int n = static_cast<int>(nums.size());
+    vector<int> ans(n, 0);
+    int posIdx = 0, negIdx = 1;
+    for (int x : nums) {
+        if (x >= 0) {
+            ans[posIdx] = x;
+            posIdx += 2;
+        } else {
+            ans[negIdx] = x;
+            negIdx += 2;
+        }
+    }
+    return ans;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
 
-    vector<int> vec(n);
-
+    auto ans = rearrangeBySign(nums);
     for (int i = 0; i < n; i++) {
-        cin >> vec[i];
+        cout << ans[i] << (i + 1 == n ? '\n' : ' ');
     }
-
-    vector<int>ans=rearrange(vec,n);
-
     return 0;
 }
 ```

@@ -67,6 +67,14 @@ Original `graph/dfs.cpp` accidentally contained a copy-paste of `bfs()`! Fixed w
 
 DFS plunges as deep as possible along the first unvisited edge, only rewinding when no unvisited exits remain — the backbone of cycle detection, topo sort, and Tarjan's SCC.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Adjacency-matrix full row scans → `O(V²)` |
+| **2. Key Leap** | Adjacency list + recursive deep dive marking visited once per node |
+| **3. Optimal** | **Recursive DFS traversal → `O(V + E)` / `O(V)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

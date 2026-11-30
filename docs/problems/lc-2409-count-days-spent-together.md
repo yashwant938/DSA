@@ -67,6 +67,14 @@ Original file had corrupted UTF-8 non-breaking spaces (`Â `) that broke compila
 
 Mapping calendar dates onto a 1..365 number line turns messy month-boundary conditionals into one line of interval arithmetic.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Messy multi-month calendar if/else branches |
+| **2. Key Leap** | Project `MM-DD` to scalar day `1..365` and take `max(0, min(b,d) - max(a,c) + 1)` |
+| **3. Optimal** | **1D day projection + overlap → `O(1)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

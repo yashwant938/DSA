@@ -1,58 +1,58 @@
 #include <bits/stdc++.h>
 using namespace std;
-void bfs(int row,int col, vector<vector<int>> &vis, vector<vector<char>>& grid){
-    vis[row][col]=1;
-    queue<pair<int,int>>q;
-    q.push({row,col});
-    int n=grid.size();
-    int m=grid[0].size();
-    while(!q.empty()){
-        int row=q.front().first;
-        int col=q.front().second;
-        q.pop();
-        for(int delrow=-1;delrow<=1;delrow++){
-            for(int delcol=-1;delcol<=1;delcol++){
-                int nrow=row+delrow;
-                int ncol=col+delcol;
-                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m &&
-                    grid[nrow][ncol]=='1' && !vis[nrow][ncol]){
-                        vis[nrow][ncol]=1;
-                        q.push({nrow,ncol});
-                    }
-            }
-        }
 
-    }
-}
-int numIsland(vector<vector<char>>&  grid){
-    int n=grid.size();
-    int m=grid[0].size();
-    vector<vector<int>> vis(n,vector<int>(m,0));
-    int cnt=0;
-    for(int row=0;row<n;row++){
-        for(int col=0;col<m;col++){
-            if(!vis[row][col] && grid[row][col]=='1'){
-                cnt++;
-                bfs(row,col,vis,grid);
+// Number of Islands (Grid BFS Flood): O(R * C) time, O(R * C) space.
+void bfsFlood(int sr, int sc, vector<vector<int>>& vis, const vector<vector<char>>& grid) {
+    int n = static_cast<int>(grid.size());
+    int m = static_cast<int>(grid[0].size());
+    queue<pair<int, int>> q;
+    vis[sr][sc] = 1;
+    q.push({sr, sc});
+
+    while (!q.empty()) {
+        int r = q.front().first;
+        int c = q.front().second;
+        q.pop();
+        for (int dr = -1; dr <= 1; dr++) {
+            for (int dc = -1; dc <= 1; dc++) {
+                int nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < n && nc >= 0 && nc < m &&
+                    grid[nr][nc] == '1' && !vis[nr][nc]) {
+                    vis[nr][nc] = 1;
+                    q.push({nr, nc});
+                }
             }
         }
     }
-    return cnt;
 }
+
+int numIslands(const vector<vector<char>>& grid) {
+    if (grid.empty() || grid[0].empty()) return 0;
+    int n = static_cast<int>(grid.size()), m = static_cast<int>(grid[0].size());
+    vector<vector<int>> vis(n, vector<int>(m, 0));
+    int count = 0;
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            if (!vis[r][c] && grid[r][c] == '1') {
+                count++;
+                bfsFlood(r, c, vis, grid);
+            }
+        }
+    }
+    return count;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
-    cin >> n;
+    int n, m;
+    cin >> n >> m;
+    vector<vector<char>> grid(n, vector<char>(m));
+    for (int r = 0; r < n; r++)
+        for (int c = 0; c < m; c++)
+            cin >> grid[r][c];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-
-    
-
+    cout << numIslands(grid) << '\n';
     return 0;
 }

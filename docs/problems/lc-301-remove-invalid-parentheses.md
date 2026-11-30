@@ -67,6 +67,14 @@ Removing the second `)` from `'))'` produces the identical string as removing th
 
 Scanning left-to-right catches every prefix where `')'` outnumbers `'('`. Once all unmatched `')'` are fixed, scanning right-to-left symmetrically fixes every unmatched `'('`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | BFS deleting every char with huge `unordered_set<string>` dedup |
+| **2. Key Leap** | 2-pass DFS (forward `)`, backward `(`) skipping consecutive identical deletions |
+| **3. Optimal** | **Zero-set 2-pass pruned DFS → optimal minimal tree** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

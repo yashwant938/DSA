@@ -67,6 +67,14 @@ Original `gapmethod` had `while(left <= gap)` (wrong bound — must be `while(ri
 
 Large gaps teleport wildly out-of-place numbers across the boundary in O(1) swaps; halving `gap` down to `1` finishes in O((n+m) log(n+m)) with true O(1) space.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Allocate `n+m` merge array then copy back → `O(n+m)` space |
+| **2. Key Leap** | Treat `arr1+arr2` as 1 virtual array & Shell-sort with halving `gap` |
+| **3. Optimal** | **Gap-Method in-place merge → `O((n+m)log(n+m))` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -85,62 +93,52 @@ Large gaps teleport wildly out-of-place numbers across the boundary in O(1) swap
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-void merge(long long arr1[], long long arr2[],int n,int m){
-    int left=n-1;
-    int right=0;
-    while(left>=0 && right<m){
-        if(arr1[left]>arr2[right]){
-            swap(arr1[left],arr2[right]);
-            left--;
-            right++;
-        }else{
-            break;
-        }
-    }
-    sort(arr1,arr1 +n);
-    sort(arr2,arr2+m);
+
+// Merge Two Sorted Arrays Without Extra Space — Shell-Sort Gap Method
+// Time: O((n + m) log(n + m)), Auxiliary Space: O(1)
+static inline void swapIfGreater(vector<long long>& a, vector<long long>& b, int i, int j) {
+    if (a[i] > b[j]) swap(a[i], b[j]);
 }
-void swapGreater(long long arr1[], long long arr2[], int ind1,int ind2){
-    if(arr1[ind1]>arr2[ind2]){
-        swap(arr1[ind1],arr2[ind2]);
-    }
-}
-void gapmethod(long long arr1[], long long arr2[],int n,int m){
+
+void mergeWithoutExtraSpace(vector<long long>& arr1, vector<long long>& arr2) {
+    int n = static_cast<int>(arr1.size());
+    int m = static_cast<int>(arr2.size());
     int len = n + m;
     int gap = (len / 2) + (len % 2);
-    while(gap > 0){
-        int left = 0;
-        int right = left + gap;
-        while(right < len){
-            if(left < n && right >= n){
-                swapGreater(arr1, arr2, left, right - n);
-            } else if(left >= n){
-                swapGreater(arr2, arr2, left - n, right - n);
+
+    while (gap > 0) {
+        int left = 0, right = gap;
+        while (right < len) {
+            if (left < n && right >= n) {
+                swapIfGreater(arr1, arr2, left, right - n);
+            } else if (left >= n) {
+                swapIfGreater(arr2, arr2, left - n, right - n);
             } else {
-                swapGreater(arr1, arr1, left, right);
+                swapIfGreater(arr1, arr1, left, right);
             }
             left++;
             right++;
         }
-        if(gap == 1) break;
+        if (gap == 1) break;
         gap = (gap / 2) + (gap % 2);
     }
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
-    cin >> n;
+    int n, m;
+    cin >> n >> m;
+    vector<long long> arr1(n), arr2(m);
+    for (int i = 0; i < n; i++) cin >> arr1[i];
+    for (int j = 0; j < m; j++) cin >> arr2[j];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-
-    
-
+    mergeWithoutExtraSpace(arr1, arr2);
+    for (long long x : arr1) cout << x << ' ';
+    cout << "| ";
+    for (long long x : arr2) cout << x << ' ';
+    cout << '\n';
     return 0;
 }
 ```

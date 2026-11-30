@@ -67,6 +67,14 @@ Must use `<=` in `nums[low] <= nums[mid]` to handle 2-element slices where `low 
 
 A single rotation cliff can sit in at most one side of `mid`, guaranteeing the opposite side is a normal sorted ramp you can trust.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan → `O(n)` |
+| **2. Key Leap** | At least one side of `mid` is strictly sorted; test containment on it |
+| **3. Optimal** | **Half-sorted elimination → `O(log n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

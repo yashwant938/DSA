@@ -67,6 +67,14 @@ Swapping the `if/else if` order lets `c1 == c2` when `cnt2 == 0` and breaks canc
 
 Every triple of three distinct numbers can be deleted without changing which elements hold > 1/3 of the remainder. Only ≤ 2 survivors remain.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hash map frequency counts → `O(n)` space |
+| **2. Key Leap** | At most 2 elements exceed `n/3`; cancel triples of 3 distinct elements |
+| **3. Optimal** | **2-slot Boyer-Moore + verify → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

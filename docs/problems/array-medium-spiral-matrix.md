@@ -67,6 +67,14 @@ Omitting the `if (top <= bottom)` and `if (left <= right)` guards causes single-
 
 Every pass completely consumes one outer perimeter and pulls all four walls one cell inward until they cross.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Visited matrix + direction-turn simulation → `O(m · n)` space |
+| **2. Key Leap** | Maintain 4 shrinking wall indices (`top, right, bottom, left`) |
+| **3. Optimal** | **4-boundary inward peel → `O(m · n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -85,59 +93,49 @@ Every pass completely consumes one outer perimeter and pulls all four walls one 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-vector<int> spiralmatrix(vector<vector<int>> &mat){
-    int n=mat.size();
-    int m=mat[0].size();
-    int left=0, right=m-1;
-    int top=0, bottom=n-1;
-    vector<int>ans;
-    while(top<=bottom && left <=right){
-        for(int i=left;i<=right;i++){
-            ans.push_back(mat[top][i]);
 
-        }
+// Spiral Matrix Traversal (LC 54): Four shrinking walls — O(m * n) time, O(1) extra space.
+vector<int> spiralOrder(const vector<vector<int>>& mat) {
+    if (mat.empty() || mat[0].empty()) return {};
+    int top = 0, bottom = static_cast<int>(mat.size()) - 1;
+    int left = 0, right = static_cast<int>(mat[0].size()) - 1;
+    vector<int> ans;
+    ans.reserve(mat.size() * mat[0].size());
+
+    while (top <= bottom && left <= right) {
+        for (int c = left; c <= right; c++) ans.push_back(mat[top][c]);
         top++;
-        for(int i=top;i<=bottom;i++){
-            ans.push_back(mat[i][right]);
-        }
+
+        for (int r = top; r <= bottom; r++) ans.push_back(mat[r][right]);
         right--;
 
-        if(top<=bottom){
-            for(int i=right;i>=left;i--){
-                ans.push_back(mat[bottom][i]);
-            }
+        if (top <= bottom) {
+            for (int c = right; c >= left; c--) ans.push_back(mat[bottom][c]);
             bottom--;
         }
-    
-    if(left<=right){
-        for(int i=bottom;i>=top;i--){
-            ans.push_back(mat[i][left]);
+        if (left <= right) {
+            for (int r = bottom; r >= top; r--) ans.push_back(mat[r][left]);
+            left++;
         }
-        left++;
     }
-}
     return ans;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
-    cin >> n;
+    int n, m;
+    cin >> n >> m;
+    vector<vector<int>> mat(n, vector<int>(m));
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            cin >> mat[i][j];
 
-    vector<int> vec(n);
-
-    // for (int i = 0; i < n; i++) {
-    //     cin >> vec[i];
-    // }
-    vector<vector<int>>matrix(n,vector<int>(n,0));
-    for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-            cin >> matrix[i][j];
-        }
+    auto res = spiralOrder(mat);
+    for (size_t i = 0; i < res.size(); i++) {
+        cout << res[i] << (i + 1 == res.size() ? '\n' : ' ');
     }
-    vector<int>ans=spiralmatrix(matrix);
-
     return 0;
 }
 ```

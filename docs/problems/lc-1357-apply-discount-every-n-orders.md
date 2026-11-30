@@ -67,6 +67,14 @@ Integer division trap: dividing by `100` instead of `100.0` truncates decimals! 
 
 Pre-indexing product prices in the constructor makes every checkout strictly O(|order|) instead of O(|order| · |catalog|).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan `products[]` on every item in `getBill` → `O(M · P)` |
+| **2. Key Leap** | Pre-index `price[id] = cost` in `unordered_map` + `customers % n == 0` check |
+| **3. Optimal** | **Hash-indexed `Cashier` → `O(M)` per bill** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

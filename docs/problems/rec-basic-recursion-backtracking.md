@@ -67,6 +67,14 @@ Printing BEFORE recursing `f(n-1)` outputs `N..1`; moving `cout << n` ONE line A
 
 The call stack is an implicit LIFO memory tower: deferring work until after the recursive call automatically reverses execution order.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Manual loop + reverse buffer |
+| **2. Key Leap** | Place work BEFORE call for top-down (`N..1`) or AFTER call for unwind (`1..N`) |
+| **3. Optimal** | **Pre/Post-call recursion → `O(n)` / `O(n)` stack** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

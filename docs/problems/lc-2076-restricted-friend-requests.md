@@ -67,6 +67,14 @@ When approving a merge (`parent[v] = u`), remember to OR **BOTH** `friends[u] |=
 
 Because `n <= 1000`, bit-level parallelism lets you intersect entire social cliques against enemy lists in nanoseconds!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Re-scan all `R` restrictions per request after tentative DSU union → `O(Q · R)` |
+| **2. Key Leap** | Maintain `bitset<1000>` `friends` & `banned` per leader; test `(F[u] & B[v]).none()`! |
+| **3. Optimal** | **DSU + 64-bit word Bitset → `O(Q · n/64)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

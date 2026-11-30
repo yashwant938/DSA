@@ -67,6 +67,14 @@ ALWAYS guard `if (goal < 0) return 0;` inside `atMost` so `atMost(0 - 1)` return
 
 Converting an 'exact' equality into the difference of two monotonic 'at most' inequalities gives O(n) time and O(1) space (beating O(n) prefix hash maps).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Prefix sum hash map → `O(n)` space, or nested loops → `O(n²)` |
+| **2. Key Leap** | Rewrite `exact(G) = atMost(G) - atMost(G - 1)` for O(1) space! |
+| **3. Optimal** | **Dual atMost subtraction → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

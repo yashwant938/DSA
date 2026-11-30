@@ -67,6 +67,14 @@ Don't actually mutate the array to flip bits — simply count how many zeroes si
 
 Reframing an edit operation into a window constraint (`zeroes <= k`) collapses a complex choice problem into a textbook O(n) two-pointer sweep.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Try flipping every `k`-subset of zeroes → exponential / `O(n²)` |
+| **2. Key Leap** | Reframe as longest window containing `<= k` zeroes |
+| **3. Optimal** | **At-most-K-zeroes window → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ No tail-drain loops! Once either array finishes, no further common elements can 
 
 Sorted order lets you permanently discard the smaller candidate at every comparison, avoiding nested loops or hash maps.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Nested loop checking every pair → `O(n · m)` |
+| **2. Key Leap** | Advance whichever pointer holds the smaller value; stop on either end |
+| **3. Optimal** | **Lockstep two-pointer scan → `O(n + m)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

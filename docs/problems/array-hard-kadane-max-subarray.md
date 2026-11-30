@@ -67,6 +67,14 @@ Resetting `sum = 0` before updating `maxi` returns `0` on `[-5, -2, -8]` instead
 
 A negative prefix is dead weight. Starting fresh at the next index is always strictly better than extending a negative sum.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Evaluate all `n(n+1)/2` subarray sums → `O(n²)` |
+| **2. Key Leap** | Negative prefix sum is pure debt — drop it (`sum = 0`) immediately |
+| **3. Optimal** | **Kadane's greedy reset → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

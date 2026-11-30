@@ -67,6 +67,14 @@ Watch the copy-back offset: `vec[i] = temp[i - left]` (forgetting `- left` cause
 
 Halving creates a balanced recursion tree of depth `log₂ n`, and each level merges `n` elements total — guaranteeing O(n log n) regardless of input order.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Quadratic comparison sorts → `O(n²)` worst case |
+| **2. Key Leap** | Halve recursively (`log n` depth) + linear O(n) stable zipper merge |
+| **3. Optimal** | **Divide-and-Conquer Merge Sort → `O(n log n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

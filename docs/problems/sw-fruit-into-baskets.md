@@ -67,6 +67,14 @@ Original file declared param `int n` while checking `mpp.size() > k` (compile bu
 
 Every fruit enters the map once and leaves once — giving strict O(n) time and O(k) = O(1) map space.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Check distinct count of every subarray → `O(n²)` |
+| **2. Key Leap** | Track live counts in frequency map; shrink when `mpp.size() > 2` |
+| **3. Optimal** | **At-most-2-distinct window → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

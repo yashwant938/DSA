@@ -67,6 +67,14 @@ Original file had uninitialized `sum`/`maxSum` inside a nested loop (fixed!). Gu
 
 Adjacent windows overlap in `k - 1` elements — recomputing them wastes O(k) work; swapping just 1 incoming for 1 outgoing element makes it O(n).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Re-sum all `k` elements at every start → `O(n · k)` |
+| **2. Key Leap** | Subtract leaving `a[r-k]` and add entering `a[r]` in O(1) |
+| **3. Optimal** | **Fixed-frame incremental slide → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

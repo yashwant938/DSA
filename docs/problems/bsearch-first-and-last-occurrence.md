@@ -67,6 +67,14 @@ Forgetting to check `first == n || nums[first] != x` returns garbage indices whe
 
 Instead of writing ad-hoc edge logic, reuse the two rock-solid boundary primitives — zero off-by-one bugs.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan or binary search then linear expand → `O(n)` worst |
+| **2. Key Leap** | Compose `first = lowerBound(x)` and `last = upperBound(x) - 1` |
+| **3. Optimal** | **Dual boundary search → `O(log n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

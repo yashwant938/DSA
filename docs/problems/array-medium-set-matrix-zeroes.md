@@ -67,6 +67,14 @@ Original file was 0 bytes — now filled! Never zero row 0 or col 0 BEFORE updat
 
 Instead of allocating `row[m]` and `col[n]`, borrow the top border and left border of the matrix as free storage; only `mat[0][0]` collides, so `col0` separates column-0's flag.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Allocate extra `row[m]` & `col[n]` arrays → `O(m + n)` space |
+| **2. Key Leap** | Repurpose row 0 & col 0 in-place as marker strips + `col0` scalar |
+| **3. Optimal** | **In-place border markers → `O(m · n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

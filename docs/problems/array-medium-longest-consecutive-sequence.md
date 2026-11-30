@@ -67,6 +67,14 @@ Iterate over the `unordered_set` (not the original `nums`) so duplicate values d
 
 Skipping any `x` whose predecessor `x - 1` exists guarantees you never re-walk the middle of a chain — amortizing total work across all chains to O(n).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Sort then scan runs → `O(n log n)` |
+| **2. Key Leap** | Hash set + launch chain count ONLY from heads (`x - 1 ∉ set`) |
+| **3. Optimal** | **Set chain-head expansion → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

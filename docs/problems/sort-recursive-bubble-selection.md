@@ -67,6 +67,14 @@ Base case for Selection Sort is `if (i >= n - 1) return;` — guard empty vector
 
 Every single-index outer loop maps 1-to-1 to a tail recursion: do 1 pass of work, then delegate the smaller slice to the next stack frame.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Iterative nested loops |
+| **2. Key Leap** | Replace outer pass loop with recursive call shrinking range by 1 |
+| **3. Optimal** | **Tail-recursive passes → `O(n²)` / `O(n)` stack** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

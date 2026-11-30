@@ -67,6 +67,14 @@ Remember `10 + 9 + ... + 1 = 55`: if `n >= 55`, all 10 moves complete (`moves = 
 
 Because neither player has any strategic choice, the game is a pure countdown of at most 10 loop iterations — O(1) time!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Full game-tree minimax recursion (unnecessary — 0 choices!) |
+| **2. Key Leap** | Moves are forced (`10,9,8,...`); Alice wins iff total moves is ODD |
+| **3. Optimal** | **Forced-move parity loop → `O(1)` (≤10 steps)** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

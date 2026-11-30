@@ -67,6 +67,14 @@ Forgetting `x != maxi` makes duplicate maximums (`[9, 9, 8]`) overwrite `smaxi` 
 
 Every new global maximum automatically pushes the previous maximum into second place. Elements strictly between `smaxi` and `maxi` only update `smaxi`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Sort & scan backward for first `< max` → `O(n log n)` |
+| **2. Key Leap** | Cascade old gold into silver whenever a new max arrives |
+| **3. Optimal** | **Single-pass `(maxi, smaxi)` → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

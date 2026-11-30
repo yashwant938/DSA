@@ -67,6 +67,14 @@ The `if`-instead-of-`while` optimization ONLY works when asked for the **maximum
 
 Once you've found a valid window of size `L`, you never care about smaller windows — just slide the `L`-sized frame forward until a valid `L+1` frame opens up.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Nested loop over all `[i..j]` → `O(n²)` |
+| **2. Key Leap** | Non-negative monotonicity lets `L` & `R` only march forward |
+| **3. Optimal** | **Elastic sliding window → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -86,34 +94,34 @@ Once you've found a valid window of size `L`, you never care about smaller windo
 #include <bits/stdc++.h>
 using namespace std;
 
+// Longest Subarray with Sum <= K (non-negative elements): O(n) time, O(1) space.
+int longestSubarraySumLeqK(const vector<int>& nums, long long k) {
+    int left = 0, best = 0;
+    long long sum = 0;
+    for (int right = 0; right < static_cast<int>(nums.size()); right++) {
+        sum += nums[right];
+        while (left <= right && sum > k) {
+            sum -= nums[left++];
+        }
+        if (sum <= k) {
+            best = max(best, right - left + 1);
+        }
+    }
+    return best;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
+    long long k;
     cin >> n;
-
     vector<int> vec(n);
+    for (int i = 0; i < n; i++) cin >> vec[i];
+    cin >> k;
 
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-    int k;
-    cin>>k;
-    int left=0;
-    int maxi=0;
-    long long sum=0;
-    
-    for(int right=0;right<n;right++){
-        sum+=vec[right];
-        if(left<=right && sum>k){
-            sum-=vec[left];
-            left++;
-        }
-        maxi=max(maxi,right-left+1);
-    }
-
-    cout << "Maximum length is " << maxi << '\n';
+    cout << longestSubarraySumLeqK(vec, k) << '\n';
     return 0;
 }
 ```

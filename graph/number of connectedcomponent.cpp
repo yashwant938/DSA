@@ -1,73 +1,31 @@
-// class Solution {
-//   public:
-//     int countConnected(int V, vector<vector<int>>& edges) {
-//         // code here
-//         vector<vector<int>> adj(V);
+#include <bits/stdc++.h>
+using namespace std;
 
-//         for (auto &e : edges) {
-//             int u = e[0], v = e[1];
-//             adj[u].push_back(v);
-//             adj[v].push_back(u);
-//         }
-//         vector<int>vis(V,0);
-//         int ans=0;
-//         queue<int>q;
-        
-//         for(int i=0;i<V;i++){
-//         if(vis[i]==0){
-//             q.push(i);
-//         ans++;
-//         }
-//         while(!q.empty()){
-//             int temp=q.front();
-//             q.pop();
-//             for(auto it: adj[temp]){
-//                 if(!vis[it]){
-//                     q.push(it);
-//                 }
-//             }
-//         }
-//         }        
-//         return ans;
-//     }
-// };
-
+// Connected Components in an Undirected Graph: O(V + E) time, O(V + E) space.
 class Solution {
-public:
-void dfss(int temp,vector<vector<int>> &adj,vector<int>& vis){
-    vis[temp] = 1;
-    for (auto it : adj[temp]){
-        if(vis[it]==0){
-            dfss(it,adj,vis);
+    void dfs(int node, const vector<vector<int>>& adj, vector<int>& vis) {
+        vis[node] = 1;
+        for (int nei : adj[node]) {
+            if (!vis[nei]) dfs(nei, adj, vis);
         }
     }
-            
-    
-}
-    int countConnected(int V, vector<vector<int>>& edges) {
-        vector<vector<int>> adj(V);
 
-        for (auto &e : edges) {
-            int u = e[0], v = e[1];
-            adj[u].push_back(v);
-            adj[v].push_back(u);
+public:
+    int countConnected(int V, const vector<vector<int>>& edges) {
+        vector<vector<int>> adj(V);
+        for (const auto& e : edges) {
+            adj[e[0]].push_back(e[1]);
+            adj[e[1]].push_back(e[0]);
         }
 
         vector<int> vis(V, 0);
-        int ans = 0;
-    
-        
+        int components = 0;
         for (int i = 0; i < V; i++) {
-            if (vis[i] == 0) {
-                int temp=i;
-                ans++;
-            
-    
-            dfss(temp,adj,vis);
+            if (!vis[i]) {
+                components++;
+                dfs(i, adj, vis);
             }
         }
-
-        return ans;
-       
+        return components;
     }
 };

@@ -67,6 +67,14 @@ Remember `-1` means **SUCCESS** for `std::try_lock(a, b)` (counterintuitive — 
 
 Every concurrency requirement (timeouts, read-heavy sharing, multi-resource locking, re-entrancy) has a purpose-built standard mutex — knowing which one prevents subtle deadlocks.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Locking `a.lock(); b.lock();` in opposing orders risks deadlock |
+| **2. Key Leap** | Use atomic rollback `std::try_lock(a,b)`, `timed_mutex`, & `shared_mutex` RW gates |
+| **3. Optimal** | **C++17 lock taxonomy → deadlock-free concurrency** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

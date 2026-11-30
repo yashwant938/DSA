@@ -1,36 +1,33 @@
-
 #include <bits/stdc++.h>
 using namespace std;
 
-int distinct(string str, int k) {
-    int maxLen = 0, l = 0, r = 0;
-    unordered_map<char, int> mpp;
-    while (r < str.size()) {
-        mpp[str[r]]++;
-        if (mpp.size() > k) {
-            mpp[str[l]]--;
-            if (mpp[str[l]] == 0) {
-                mpp.erase(str[l]);
-            }
-           
+// LeetCode 340: Longest Substring with At Most K Distinct Characters
+// Optimal O(n) time, O(k) space.
+int lengthOfLongestSubstringKDistinct(const string& str, int k) {
+    if (k <= 0) return 0;
+    unordered_map<char, int> freq;
+    int left = 0, maxLen = 0;
 
-            l++;
+    for (int right = 0; right < static_cast<int>(str.size()); right++) {
+        freq[str[right]]++;
+        if (static_cast<int>(freq.size()) > k) {
+            if (--freq[str[left]] == 0) freq.erase(str[left]);
+            left++;
         }
-
-        maxLen = max(maxLen, r - l + 1);
-        r++;
+        if (static_cast<int>(freq.size()) <= k) {
+            maxLen = max(maxLen, right - left + 1);
+        }
     }
-
     return maxLen;
 }
 
 int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     string str;
-    cin >> str;
-
     int k;
-    cin >> k;
-
-    cout << distinct(str, k);
+    cin >> str >> k;
+    cout << lengthOfLongestSubstringKDistinct(str, k) << '\n';
     return 0;
 }

@@ -67,6 +67,14 @@ When finding ALL unique triplets, skip duplicates on `i`, `left`, AND `right` (`
 
 Sorting eliminates the innermost loop: turning O(n³) brute force into O(n²) with zero hash-table overhead.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Triple nested loop + set dedup → `O(n³ log n)` |
+| **2. Key Leap** | Sort, anchor `i`, squeeze sorted `L`/`R` pointers while skipping dups |
+| **3. Optimal** | **Sort + anchor + 2 pointers → `O(n²)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -85,44 +93,54 @@ Sorting eliminates the innermost loop: turning O(n³) brute force into O(n²) wi
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-void threeSum(vector<int>vec,int k){
-    sort(vec.begin(),vec.end());
 
-    int sum=0;
-    for(int i=0;i<vec.size()-2;i++){
-            int left=i+1, right=vec.size()-1;
-    while(left<right){
-        sum=vec[left]+vec[right]+vec[i];
-        if(sum>k){
-            right--;
-        }else if(sum<k){
-            left++;
-        }else{
-            cout<<vec[left]<<","<<vec[right]<<","<<vec[i]<<endl;
-            return;
+// 3Sum (LC 15): Find all unique triplets summing to target k in O(n^2) time, O(1) extra space.
+vector<vector<int>> threeSum(vector<int>& nums, int target) {
+    sort(nums.begin(), nums.end());
+    int n = static_cast<int>(nums.size());
+    vector<vector<int>> ans;
+
+    for (int i = 0; i < n - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue; // Skip duplicate anchors
+
+        int left = i + 1, right = n - 1;
+        while (left < right) {
+            long long sum = (long long)nums[i] + nums[left] + nums[right];
+            if (sum < target) {
+                left++;
+            } else if (sum > target) {
+                right--;
+            } else {
+                ans.push_back({nums[i], nums[left], nums[right]});
+                left++;
+                right--;
+                while (left < right && nums[left] == nums[left - 1]) left++;
+                while (left < right && nums[right] == nums[right + 1]) right--;
+            }
         }
     }
+    return ans;
 }
-cout << "No triplet found";
-}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
+    int target;
+    cin >> target;
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
+    auto triplets = threeSum(nums, target);
+    if (triplets.empty()) {
+        cout << "No triplet found\n";
+    } else {
+        for (const auto& t : triplets) {
+            cout << t[0] << ", " << t[1] << ", " << t[2] << '\n';
+        }
     }
-
-    int k;
-    cin>>k;
-    
-    threeSum(vec,k);
-
     return 0;
 }
 ```

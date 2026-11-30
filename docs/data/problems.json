@@ -123,6 +123,11 @@
       ]
     },
     "id": 1,
+    "ladder": {
+      "brute": "Sort array & read `a[n-1]` → `O(n log n)`",
+      "leap": "Only rank-1 matters; skip full ordering via 1 running scalar",
+      "optimal": "Single-pass `maxi` scan → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid largestElement(vector<int>vec,int n){\n    int maxi=INT_MIN;\n    for(int i=0;i<n;i++){\n       if(maxi<vec[i]){\n        maxi=vec[i];\n       }\n    }\n    cout<<\"Max elemetn is =\"<<maxi;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n  \n    largestElement(vec,n);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-largest-element.svg",
     "card": "problems/array-easy-largest-element.md"
@@ -258,6 +263,11 @@
       ]
     },
     "id": 2,
+    "ladder": {
+      "brute": "Sort & scan backward for first `< max` → `O(n log n)`",
+      "leap": "Cascade old gold into silver whenever a new max arrives",
+      "optimal": "Single-pass `(maxi, smaxi)` → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid secondlargestElement(vector<int>vec,int n){\n    int maxi=INT_MIN;\n    int smaxi=INT_MIN;\n    // for(int i=0;i<n;i++){\n    //    if(maxi<vec[i]){\n        \n    //     maxi=vec[i];\n    //    }\n    // }\n    // for(int i=0;i<n;i++){\n    //     if(smaxi<vec[i] && vec[i]!=maxi){\n    //         smaxi=vec[i];\n    //     }\n    // }\n      for (int x : vec) {\n\n        if (x > maxi) {\n            smaxi = maxi;\n            maxi = x;\n        }\n        else if (x > smaxi && x != maxi) {\n            smaxi = x;\n        }\n    }\n    cout<<\"Second Max elemetn is =\"<<smaxi;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n  \n    secondlargestElement(vec,n);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-second-largest.svg",
     "card": "problems/array-easy-second-largest.md"
@@ -380,6 +390,11 @@
       ]
     },
     "id": 3,
+    "ladder": {
+      "brute": "Check every index without early exit → `O(n)`",
+      "leap": "Short-circuit immediately upon hitting `nums[i] == k`",
+      "optimal": "Early-exit linear scan → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid LinearSearch(vector<int>vec,int n,int k){\n    for(int i=0;i<n;i++){\n        if(vec[i]==k){\n            cout<<\"found at location \"<<i<<\"\\n\";\n            return;\n        }\n    }\n    cout<<\"not found\\n\";\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    int k;\n    cin>>k;\n    LinearSearch(vec,n,k);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-linear-search.svg",
     "card": "problems/array-easy-linear-search.md"
@@ -515,6 +530,11 @@
       ]
     },
     "id": 4,
+    "ladder": {
+      "brute": "Rotate by 1 step `k` times → `O(n·k)`, or temp array → `O(n)` space",
+      "leap": "Apply reversal identity `(A^R B^R)^R = BA` in-place",
+      "optimal": "3 in-place `reverse()` calls → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid rotationArray(vector<int>&vec,int n,int k){\n    if(n == 0) return;\n    k = ((k % n) + n) % n;\n    reverse(vec.begin(),vec.begin()+k);\n    reverse(vec.begin()+k,vec.end());\n    reverse(vec.begin(),vec.end());\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    int k;\n    cin>>k;\n    rotationArray(vec,n,k);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-left-rotate.svg",
     "card": "problems/array-easy-left-rotate.md"
@@ -654,7 +674,12 @@
       ]
     },
     "id": 5,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nint removeDuplicate(vector<int>&vec,int n){\n    sort(vec.begin(),vec.end());\n   int i=0;\n   for(int j=1;j<n;j++){\n    if(vec[j]!=vec[i]){\n        vec[i+1]=vec[j];\n        i++;\n    }\n}\nreturn i+1;\n\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    n=removeDuplicate(vec,n);\n    for(int i=0;i<n;i++){\n        cout<<vec[i];\n    }\n    return 0;\n}",
+    "ladder": {
+      "brute": "Insert into `std::set` then copy back → `O(n log n)` / `O(n)`",
+      "leap": "Duplicates are adjacent once sorted; write head overwrites in-place",
+      "optimal": "Slow/fast read-write pointers → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Remove Duplicates from Sorted Array (LC 26): O(n) time (sorted), O(1) space.\nint removeDuplicates(vector<int>& nums) {\n    if (nums.empty()) return 0;\n    sort(nums.begin(), nums.end()); // Ensures correctness even on unsorted input\n    int write = 0;\n    for (int read = 1; read < static_cast<int>(nums.size()); read++) {\n        if (nums[read] != nums[write]) {\n            nums[++write] = nums[read];\n        }\n    }\n    return write + 1;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    int k = removeDuplicates(nums);\n    for (int i = 0; i < k; i++) {\n        cout << nums[i] << (i + 1 == k ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-remove-duplicates.svg",
     "card": "problems/array-easy-remove-duplicates.md"
   },
@@ -668,33 +693,33 @@
     "pattern": "Two-Pointer Partition / Snowball Compaction",
     "problem": "Move all `0`s in `nums` to the end of the array in-place while keeping non-zero elements at the front.",
     "example_in": "nums = [1, 0, 3, 0, 5, 2]",
-    "example_out": "[1, 2, 3, 5, 0, 0] (order-preserving: [1, 3, 5, 2, 0, 0])",
-    "cue_pattern": "Partition into non-zero vs zero in-place → either opposite-ends swap (minimum swaps, doesn't preserve relative order) or slow-fast swap (preserves relative order).",
-    "cue_invariant": "Opposite-ends (in source): everything `< left` is non-zero and everything `> right` is zero. Order-preserving: `nums[0..write-1]` are all non-zero in original order.",
-    "cue_traps": "Know which variant the interviewer asks! LeetCode 283 requires **preserving relative order** of non-zeros (use slow/fast pointers `write` and `i`).",
-    "intuition": "Swapping a zero at `left` with a non-zero at `right` minimizes writes; sweeping a `write` pointer forward preserves exact non-zero ordering in O(n) time.",
+    "example_out": "[1, 3, 5, 2, 0, 0] (order-preserving)",
+    "cue_pattern": "Partition into non-zero vs zero in-place while preserving order → slow `write` pointer marks the next non-zero slot; fast `read` pointer scans ahead and swaps non-zeros into `write++`.",
+    "cue_invariant": "`nums[0..write-1]` holds all non-zero elements seen so far in their exact original relative order; `[write..read-1]` are all zeroes.",
+    "cue_traps": "Swapping from opposite ends (`left`/`right`) breaks relative order and fails LC 283! Guard `if (read != write)` to avoid redundant self-swaps.",
+    "intuition": "Every non-zero leaps leftward over the accumulated block of zeroes in O(1) per element, achieving minimal writes and strict relative-order preservation.",
     "time": "O(n)",
     "space": "O(1)",
     "dry_run": [
       {
-        "step": "Start",
-        "state": "[1, 0, 3, 0, 5, 2]",
-        "note": "L=0(1), R=5(2)"
+        "step": "read=0 (1)",
+        "state": "write=0→1, [1,0,3,0,5,2]",
+        "note": "1 stays in place"
       },
       {
-        "step": "Swap L=1,R=5",
-        "state": "[1, 2, 3, 0, 5, 0]",
-        "note": "0 at L=1 swaps with 2 at R=5"
+        "step": "read=2 (3)",
+        "state": "swap(2,1) → [1,3,0,0,5,2]",
+        "note": "3 leaps over 0"
       },
       {
-        "step": "Advance",
-        "state": "L=3(0), R=4(5)",
-        "note": "Skip non-zeros at L, zeros at R"
+        "step": "read=4 (5)",
+        "state": "swap(4,2) → [1,3,5,0,0,2]",
+        "note": "5 leaps over two 0s"
       },
       {
-        "step": "Swap L=3,R=4",
-        "state": "[1, 2, 3, 5, 0, 0]",
-        "note": "All zeroes packed at tail"
+        "step": "read=5 (2)",
+        "state": "swap(5,3) → [1,3,5,2,0,0]",
+        "note": "Order preserved, zeroes at tail!"
       }
     ],
     "self_check": "Write the 4-line order-preserving version from memory: `int j = 0; for (int i = 0; i < n; i++) if (a[i] != 0) swap(a[i], a[j++]);`.",
@@ -795,7 +820,12 @@
       ]
     },
     "id": 6,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid movesZeroesToEnd(vector<int>& vec,int n){\n    int left=0, right=n-1;\n    while(left<=right){\n        if(vec[left]==0 &&vec[right]==0){\n            right--;\n        }else if(vec[left]==0&&vec[right]!=0){\n            swap(vec[left],vec[right]);\n            left++;\n        }else if(vec[left]!=0 && vec[right]==0){\n            right--;\n        }else{\n            left++;\n        }\n    }\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    movesZeroesToEnd(vec,n);\n    \n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n    return 0;\n}",
+    "ladder": {
+      "brute": "Copy non-zeros into temp vector + pad zeroes → `O(n)` space",
+      "leap": "Swap each non-zero directly into the next `write` slot",
+      "optimal": "Order-preserving slow/fast swap → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Move Zeroes to End (LC 283): Order-preserving in-place O(n) time, O(1) space.\n// Slow pointer `write` tracks where the next non-zero element belongs.\nvoid moveZeroesToEnd(vector<int>& nums) {\n    int write = 0;\n    for (int read = 0; read < static_cast<int>(nums.size()); read++) {\n        if (nums[read] != 0) {\n            if (read != write) swap(nums[read], nums[write]);\n            write++;\n        }\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    moveZeroesToEnd(nums);\n    for (int i = 0; i < n; i++) {\n        cout << nums[i] << (i + 1 == n ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-move-zeroes.svg",
     "card": "problems/array-easy-move-zeroes.md"
   },
@@ -903,6 +933,11 @@
       ]
     },
     "id": 7,
+    "ladder": {
+      "brute": "Test every subarray `[i..j]` for all-1s → `O(n²)`",
+      "leap": "Any `0` severs earlier streaks; reset running counter to 0",
+      "optimal": "Single-pass streak tracker → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint findMaxConsecutiveOnes(const vector<int>& nums) {\n    int current = 0, best = 0;\n    for (int x : nums) {\n        if (x == 1) {\n            current++;\n            best = max(best, current);\n        } else {\n            current = 0;\n        }\n    }\n    return best;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    cout << findMaxConsecutiveOnes(nums) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-max-consecutive-ones.svg",
     "card": "problems/array-easy-max-consecutive-ones.md"
@@ -1044,7 +1079,12 @@
       ]
     },
     "id": 8,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid unionArray(vector<int>vec, vector<int>vec2){\n    int n=vec.size(),m=vec2.size();\n    int left=0;\n    int right=0;\n    \n    vector<int>ans;\n    while(left<n && right<m){\n        if(vec[left]>vec2[right]){\n            ans.push_back(vec2[right]);\n            right++;\n        }else if(vec[left]<vec2[right]){\n            ans.push_back(vec[left]);\n            left++;\n        }else{\n            ans.push_back(vec[left]);\n            right++;\n            left++;\n        }\n    }\n    while(left<n){\n        ans.push_back(vec[left]);\n        left++;\n    }\n    while(right<m){\n        ans.push_back(vec2[right]);\n        right++;\n    }\n    \n    for(auto it: ans){\n        cout<<it<<\",\";\n    }\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int m;\n    cin>>m;\n    vector<int>vec2(m);\n    for(int i=0;i<m;i++)\n    {\n        cin>>vec2[i];\n    }\n\n\n    unionArray(vec,vec2);\n    return 0;\n}",
+    "ladder": {
+      "brute": "Push both arrays into `std::set` → `O((n+m) log(n+m))`",
+      "leap": "Exploit sorted order with two pointers + `ans.back()` dedup",
+      "optimal": "Two-pointer zipper merge → `O(n + m)` / `O(n + m)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Union of Two Sorted Arrays (deduplicated): O(n + m) time, O(n + m) output.\nvector<int> unionOfSortedArrays(const vector<int>& a, const vector<int>& b) {\n    int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());\n    int i = 0, j = 0;\n    vector<int> ans;\n    auto pushUnique = [&](int val) {\n        if (ans.empty() || ans.back() != val) ans.push_back(val);\n    };\n\n    while (i < n && j < m) {\n        if (a[i] <= b[j]) pushUnique(a[i++]);\n        else pushUnique(b[j++]);\n    }\n    while (i < n) pushUnique(a[i++]);\n    while (j < m) pushUnique(b[j++]);\n    return ans;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    cin >> m;\n    vector<int> b(m);\n    for (int i = 0; i < m; i++) cin >> b[i];\n\n    auto res = unionOfSortedArrays(a, b);\n    for (size_t k = 0; k < res.size(); k++) {\n        cout << res[k] << (k + 1 == res.size() ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-union-sorted-arrays.svg",
     "card": "problems/array-easy-union-sorted-arrays.md"
   },
@@ -1196,6 +1236,11 @@
       ]
     },
     "id": 9,
+    "ladder": {
+      "brute": "Nested loop checking every pair → `O(n · m)`",
+      "leap": "Advance whichever pointer holds the smaller value; stop on either end",
+      "optimal": "Lockstep two-pointer scan → `O(n + m)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid intersection(vector<int>vec, vector<int>vec2){\n    int n=vec.size(),m=vec2.size();\n    int left=0;\n    int right=0;\n    \n    vector<int>ans;\n    while(left<n && right<m){\n        if(vec[left]>vec2[right]){\n            // ans.push_back(vec2[right]);\n            right++;\n        }else if(vec[left]<vec2[right]){\n            // ans.push_back(vec[left]);\n            left++;\n        }else{\n            ans.push_back(vec[left]);\n            right++;\n            left++;\n        }\n    }\n    // while(left<n){\n    //     ans.push_back(vec[left]);\n    //     left++;\n    // }\n    // while(right<m){\n    //     ans.push_back(vec2[right]);\n    //     right++;\n    // }\n    \n    for(auto it: ans){\n        cout<<it<<\",\";\n    }\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int m;\n    cin>>m;\n    vector<int>vec2(m);\n    for(int i=0;i<m;i++)\n    {\n        cin>>vec2[i];\n    }\n\n\n    intersection(vec,vec2);\n    return 0;\n}",
     "svg": "visuals/problems/array-easy-intersection-sorted-arrays.svg",
     "card": "problems/array-easy-intersection-sorted-arrays.md"
@@ -1340,6 +1385,11 @@
       ]
     },
     "id": 10,
+    "ladder": {
+      "brute": "Library sort `O(n log n)` or 2-pass count & rewrite",
+      "leap": "Partition into 3 live zones `[0s | 1s | unknown | 2s]` in 1 pass",
+      "optimal": "Dutch National Flag (`L, M, R`) → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid sortedArray(vector<int>&vec){\n    int left=0, mid=0, right=vec.size()-1;\n    while(left<=right && mid<=right){\n        if(vec[mid]==0){\n            swap(vec[left],vec[mid]);\n            left++;\n            mid++;\n        }else if(vec[mid]==1){\n            mid++;\n        }else{\n            swap(vec[mid],vec[right]);\n            right--;\n            // mid++;\n        }\n    }\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    sortedArray(vec);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-sort-012.svg",
     "card": "problems/array-medium-sort-012.md"
@@ -1437,6 +1487,11 @@
       ]
     },
     "id": 11,
+    "ladder": {
+      "brute": "Test every pair `(i, j)` → `O(n²)`",
+      "leap": "Store visited elements in hash map and probe `k - nums[i]`",
+      "optimal": "1-pass complement hash map → `O(n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n// void twoSum(vector<int>vec,int k){\n//     sort(vec.begin(),vec.end());\n//     int left=0, right=vec.size();\n//     int sum=0;\n//     while(left<right){\n//         sum=vec[left]+vec[right];\n//         if(sum>k){\n//             right--;\n//         }else if(sum<k){\n//             left++;\n//         }else{\n//             cout<<vec[left]<<\",\"<<vec[right]<<endl;\n//             return;\n//         }\n//     }\n// }\nbool twoSum(vector<int>vec,int k){\n    unordered_map<int,int>mpp;\n    for(int i=0;i<(int)vec.size();i++){\n        int a=vec[i];\n        int more=k-a;\n        if(mpp.find(more)!=mpp.end()){\n            return true;\n        }\n        mpp[a]=i;\n    }\n    return false;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int k;\n    cin>>k;\n    \n    cout << (twoSum(vec,k) ? \"true\" : \"false\") << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-two-sum.svg",
     "card": "problems/array-medium-two-sum.md"
@@ -1576,6 +1631,11 @@
       ]
     },
     "id": 12,
+    "ladder": {
+      "brute": "Hash map frequency count → `O(n)` space, or sort → `O(n log n)`",
+      "leap": "Cancel pairs of differing elements 1-for-1; >50% majority must survive",
+      "optimal": "Boyer-Moore Voting + verify → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint majorityElement(vector<int>vec,int n){\n    int candidate=0;\n    int cnt=0;\n    for(auto it: vec){\n        if(cnt==0){\n            candidate=it;\n            \n        }\n        if(it==candidate){\n            cnt++;\n        }else{\n            cnt--;\n        }\n        }\n\n        cnt=0;\n        for(auto it:vec){\n            if(it==candidate){\n                cnt++;\n            }\n        }\n        if (cnt > vec.size() / 2)\n            return candidate;\n        return -1;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n   cout<< majorityElement(vec,n)<<',';\n    \n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-majority-element.svg",
     "card": "problems/array-medium-majority-element.md"
@@ -1592,11 +1652,11 @@
     "example_in": "prices = [7, 1, 5, 3, 6, 4]",
     "example_out": "5 (buy at 1, sell at 6)",
     "cue_pattern": "Maximize `a[j] - a[i]` with `i < j` → track the cheapest valley (`minPrice`) seen before day `j`, and test selling on day `j`.",
-    "cue_invariant": "Best profit ending on day `j` is always `prices[j] - min(prices[0..j])`. (Source uses prefix-min + suffix-max arrays; O(1)-space single pass is even leaner!)",
+    "cue_invariant": "Best profit ending on day `j` is always `prices[j] - min(prices[0..j])`, needing only two scalars (`minPrice`, `bestProfit`) in one pass.",
     "cue_traps": "Cannot sell before buying — you can't just do `max(arr) - min(arr)`. Return `0` (not negative) when prices strictly decrease.",
     "intuition": "If you decide to sell today, the optimal buy day in the past is unequivocally the lowest price seen so far.",
     "time": "O(n)",
-    "space": "O(n) prefix/suffix (or O(1) rolling min)",
+    "space": "O(1)",
     "dry_run": [
       {
         "step": "day 0 (7)",
@@ -1708,7 +1768,12 @@
       ]
     },
     "id": 13,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid stockBuySell(vector<int> vec) {\n    vector<int> mini;\n    vector<int> maxi;\n    mini.push_back(vec[0]);\n    for(int i=1; i<vec.size(); i++) {\n\n        mini.push_back(min(mini.back(), vec[i]));\n    }\n    maxi.push_back(vec[vec.size() - 1]);\n    for(int i = vec.size() - 2; i >= 0; i--) {\n\n        maxi.push_back(max(maxi.back(), vec[i]));\n    }\n    reverse(maxi.begin(), maxi.end());\n    int temp=INT_MIN;\n    for(int i=0;i<vec.size();i++){\n        temp=max(temp,maxi[i]-mini[i]);\n    }\n    cout<<\"maximum value is \"<<\"=\"<<temp;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n stockBuySell(vec);\n    \n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Test every `(buy, sell)` pair → `O(n²)` or prefix/suffix arrays `O(n)` space",
+      "leap": "Only the cheapest past valley matters when selling today",
+      "optimal": "Single-pass `minPrice` tracker → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Best Time to Buy and Sell Stock (LC 121): Optimal O(n) time, O(1) space.\n// Track the cheapest valley seen so far and test selling on every day.\nint maxProfit(const vector<int>& prices) {\n    if (prices.empty()) return 0;\n    int minPrice = prices[0];\n    int bestProfit = 0;\n    for (int price : prices) {\n        minPrice = min(minPrice, price);\n        bestProfit = max(bestProfit, price - minPrice);\n    }\n    return bestProfit;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> prices(n);\n    for (int i = 0; i < n; i++) cin >> prices[i];\n\n    cout << maxProfit(prices) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-stock-buy-sell.svg",
     "card": "problems/array-medium-stock-buy-sell.md"
   },
@@ -1827,7 +1892,12 @@
       ]
     },
     "id": 14,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> rearrange(vector<int>vec,int n){\n    vector<int>ans(n,0);\n    int posIndex=0,negIndex=1;\n    for(int i=0;i<n;i++){\n        if(vec[i]<0){\n            ans[negIndex]=vec[i];\n            negIndex+=2;\n\n        }else{\n            ans[posIndex]=vec[i];\n            posIndex+=2;\n        }    \n    }return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    vector<int>ans=rearrange(vec,n);\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Split into `pos[]` & `neg[]` then merge (2 passes)",
+      "leap": "Directly route positives to `0,2,4...` and negatives to `1,3,5...`",
+      "optimal": "1-pass dual-stride placement → `O(n)` / `O(n)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Rearrange Array Elements by Sign (LC 2149): O(n) time, O(n) space.\n// Positives go to even slots (0, 2, 4...), negatives to odd slots (1, 3, 5...).\nvector<int> rearrangeBySign(const vector<int>& nums) {\n    int n = static_cast<int>(nums.size());\n    vector<int> ans(n, 0);\n    int posIdx = 0, negIdx = 1;\n    for (int x : nums) {\n        if (x >= 0) {\n            ans[posIdx] = x;\n            posIdx += 2;\n        } else {\n            ans[negIdx] = x;\n            negIdx += 2;\n        }\n    }\n    return ans;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    auto ans = rearrangeBySign(nums);\n    for (int i = 0; i < n; i++) {\n        cout << ans[i] << (i + 1 == n ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-rearrange-by-sign.svg",
     "card": "problems/array-medium-rearrange-by-sign.md"
   },
@@ -1956,6 +2026,11 @@
       ]
     },
     "id": 15,
+    "ladder": {
+      "brute": "Generate all `n!` permutations & sort → `O(n · n!)`",
+      "leap": "Find rightmost dip, swap smallest ceiling on right, reverse descending tail",
+      "optimal": "3-step in-place dip+reverse → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid nextPermutation(vector<int>& vec, int n) {\n    // 1. Find the rightmost dip: vec[i] < vec[i+1]\n    int pivot = -1;\n    for (int i = n - 2; i >= 0; i--) {\n        if (vec[i] < vec[i + 1]) {\n            pivot = i;\n            break;\n        }\n    }\n    if (pivot == -1) {\n        reverse(vec.begin(), vec.end());\n        return;\n    }\n    // 2. Swap with the rightmost element strictly greater than vec[pivot]\n    for (int i = n - 1; i > pivot; i--) {\n        if (vec[i] > vec[pivot]) {\n            swap(vec[pivot], vec[i]);\n            break;\n        }\n    }\n    // 3. Reverse the descending suffix into ascending order\n    reverse(vec.begin() + pivot + 1, vec.end());\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    nextPermutation(vec,n);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-next-permutation.svg",
     "card": "problems/array-medium-next-permutation.md"
@@ -2093,6 +2168,11 @@
       ]
     },
     "id": 16,
+    "ladder": {
+      "brute": "For each `i`, scan `[i+1..n-1]` → `O(n²)`",
+      "leap": "Walk right-to-left carrying one `maxRight` skyline scalar",
+      "optimal": "Right-to-left suffix max → `O(n)` / `O(1)` extra"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> leaderArray(vector<int>vec,int n){\n    vector<int>ans;\n    int maxRight=vec[n-1];\n    ans.push_back(vec[n-1]);\n    for(int i=n-2;i>=0;i--){\n        if(vec[i]>maxRight){\n            ans.push_back(vec[i]);\n            maxRight=vec[i];\n        }\n    }\n    reverse(ans.begin(),ans.end());\n    return ans;\n    \n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    vector<int>ans=leaderArray(vec,n);\n    for(auto it:ans){\n        cout<<it<<\",\";\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-leaders-in-array.svg",
     "card": "problems/array-medium-leaders-in-array.md"
@@ -2211,6 +2291,11 @@
       ]
     },
     "id": 17,
+    "ladder": {
+      "brute": "Sort then scan runs → `O(n log n)`",
+      "leap": "Hash set + launch chain count ONLY from heads (`x - 1 ∉ set`)",
+      "optimal": "Set chain-head expansion → `O(n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint LongestsuccesiveElement(vector<int>&vec ){\n    int n=vec.size();\n    if(n==0)    return 0;\n    int longest=1;\n    unordered_set<int>st;\n    for(int i=0;i<n;i++){\n        st.insert(vec[i]);\n\n    }\n\n    for(auto it:st){\n        if(st.find(it-1)==st.end()){\n           int cnt=1;\n           int x=it;\n           while(st.find(x+1)!=st.end()){\n            x=x+1;\n            cnt=cnt+1;\n           }\n           longest=max(longest,cnt);\n        }\n    }\n    return longest;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    cout<<LongestsuccesiveElement(vec);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-longest-consecutive-sequence.svg",
     "card": "problems/array-medium-longest-consecutive-sequence.md"
@@ -2228,10 +2313,10 @@
     "example_out": "4",
     "cue_pattern": "Every item paired except one → XOR all elements! `a ^ a = 0` and `a ^ 0 = a` cancels every twin in O(1) space.",
     "cue_invariant": "XOR is commutative and associative: `(1^1) ^ (2^2) ^ 4 = 0 ^ 0 ^ 4 = 4`.",
-    "cue_traps": "The original frequency-array approach (`mpp[maxElement+1]`) breaks on negative numbers or huge values (`10^9`). Prefer `int xr = 0; for (int x : nums) xr ^= x;`!",
+    "cue_traps": "Frequency arrays fail on negative numbers or `10^9` values, and hash maps cost O(n) space. XOR works for ALL signed 32-bit integers in O(1) extra space!",
     "intuition": "Every bit contributed by a duplicate pair toggles ON then OFF; only the solo element's bits remain lit.",
     "time": "O(n)",
-    "space": "O(1) with XOR (O(max) with freq array)",
+    "space": "O(1)",
     "dry_run": [
       {
         "step": "xr = 0 ^ 4",
@@ -2302,7 +2387,12 @@
       ]
     },
     "id": 18,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int maxElement=*max_element(vec.begin(),vec.end());\n    vector<int>mpp(maxElement+1,0);\n    for(int it:vec){\n        mpp[it]++;\n    }\n    for (int i = 0; i < mpp.size(); i++) {\n        if (mpp[i] == 1) {\n            cout << i;\n            return 0;\n        }\n    }\n    cout<<-1;\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Hash map or frequency array → `O(n)` / `O(max)` space",
+      "leap": "XOR cancels every twin (`a ^ a = 0`) leaving only the unique value",
+      "optimal": "Single-pass bitwise XOR → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Single Number (LC 136): Optimal O(n) time, O(1) space using XOR self-cancellation.\n// Properties: a ^ a = 0, a ^ 0 = a, and XOR is commutative & associative.\nint findSingleNumber(const vector<int>& nums) {\n    int xr = 0;\n    for (int x : nums) {\n        xr ^= x;\n    }\n    return xr;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    cout << findSingleNumber(nums) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-single-number.svg",
     "card": "problems/array-medium-single-number.md"
   },
@@ -2391,6 +2481,11 @@
       ]
     },
     "id": 19,
+    "ladder": {
+      "brute": "Check all subarrays `[i..j]` → `O(n²)`",
+      "leap": "Monotonic positives shrink with 2 pointers; arbitrary ints use earliest prefix map",
+      "optimal": "Sliding window / Prefix map → `O(n)` / `O(1)` or `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n// int longestSubarraySumk(vector<int>&vec,long long k){\n//     map<long long, int> preSumMap;\n//     int maxLen=0;\n//     long long sum=0;\n//     for(int i=0;i<vec.size();i++){\n//         sum+=vec[i];\n//         if(sum==k){\n//             maxLen=max(maxLen,i+1);\n//         }\n//         long long rem=sum-k;\n//         if(preSumMap.find(rem)!=preSumMap.end()){\n//             int len=i-preSumMap[rem];\n//             maxLen=max(maxLen,len);\n//         }\n//        if( preSumMap.find(sum)==preSumMap.end()){\n//         preSumMap[sum]=i;\n//        }\n\n\n//     }\n//     return maxLen;\n// }\n\n/*Optimal solutiojn using two pointer approach*/\n\n\nint longestSubarraySumk(vector<int>&vec,long long k){\n    if(vec.empty()) return 0;\n    int left=0, right=0;\n    long long sum=vec[0];\n    int maxLen=0;\n    int n=vec.size();\n    while(right<n){\n        while(left<=right && sum>k){\n            sum-=vec[left];\n            left++;\n        }\n        if(sum==k) {\n            maxLen=max(maxLen,right-left+1);\n        }\n        right++;\n        if(right<n) sum+=vec[right];\n    }\n    return maxLen;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int k;\n    cin>>k;\n\n    cout<<longestSubarraySumk(vec,k);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-longest-subarray-sum-k.svg",
     "card": "problems/array-medium-longest-subarray-sum-k.md"
@@ -2534,6 +2629,11 @@
       ]
     },
     "id": 20,
+    "ladder": {
+      "brute": "Compute every subarray sum `[i..j]` → `O(n²)`",
+      "leap": "Count earlier prefixes equal to `preSum - k` via frequency map (`mpp[0]=1`)",
+      "optimal": "Prefix sum + freq hash map → `O(n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid countSubarray(vector<int>vec,int k){\n     unordered_map<int,int>mpp;\n     mpp[0]=1;\n     int preSum=0, cnt=0;\n     for(int i=0;i<(int)vec.size();i++){\n        preSum+=vec[i];\n        int remove=preSum-k;\n        cnt+=mpp[remove];\n        mpp[preSum]+=1;\n     }\n     cout<<cnt<<\"\\n\";\n\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int k;\n    cin>>k;\n\n    countSubarray(vec,k);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-count-subarrays-sum-k.svg",
     "card": "problems/array-medium-count-subarrays-sum-k.md"
@@ -2687,6 +2787,11 @@
       ]
     },
     "id": 21,
+    "ladder": {
+      "brute": "Allocate extra `row[m]` & `col[n]` arrays → `O(m + n)` space",
+      "leap": "Repurpose row 0 & col 0 in-place as marker strips + `col0` scalar",
+      "optimal": "In-place border markers → `O(m · n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Set Matrix Zeroes in O(1) auxiliary space using first row & first col as markers\nvoid setMatrixZeroes(vector<vector<int>>& mat) {\n    int n = static_cast<int>(mat.size());\n    int m = static_cast<int>(mat[0].size());\n    int col0 = 1;\n\n    // Pass 1: Record zero rows in mat[i][0] and zero cols in mat[0][j] (and col0)\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (mat[i][j] == 0) {\n                mat[i][0] = 0;\n                if (j != 0) mat[0][j] = 0;\n                else col0 = 0;\n            }\n        }\n    }\n\n    // Pass 2: Zero interior cells (1..n-1, 1..m-1) using markers\n    for (int i = 1; i < n; i++) {\n        for (int j = 1; j < m; j++) {\n            if (mat[i][0] == 0 || mat[0][j] == 0) {\n                mat[i][j] = 0;\n            }\n        }\n    }\n\n    // Pass 3: Zero first row, then first column\n    if (mat[0][0] == 0) {\n        for (int j = 0; j < m; j++) mat[0][j] = 0;\n    }\n    if (col0 == 0) {\n        for (int i = 0; i < n; i++) mat[i][0] = 0;\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> mat(n, vector<int>(m));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            cin >> mat[i][j];\n\n    setMatrixZeroes(mat);\n    for (const auto& row : mat) {\n        for (int j = 0; j < m; j++)\n            cout << row[j] << (j + 1 == m ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-set-matrix-zeroes.svg",
     "card": "problems/array-medium-set-matrix-zeroes.md"
@@ -2897,6 +3002,11 @@
       ]
     },
     "id": 22,
+    "ladder": {
+      "brute": "Copy into new `n × n` matrix at `res[c][n-1-r]` → `O(n²)` space",
+      "leap": "Decompose 90° CW into two in-place reflections: Transpose + Reverse rows",
+      "optimal": "Transpose + row reverse → `O(n²)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Rotate an n x n matrix 90 degrees clockwise in-place:\n// Step 1: Transpose across main diagonal (mat[i][j] <-> mat[j][i])\n// Step 2: Reverse every row\nvoid rotateMatrix90(vector<vector<int>>& mat) {\n    int n = static_cast<int>(mat.size());\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            swap(mat[i][j], mat[j][i]);\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        reverse(mat[i].begin(), mat[i].end());\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<vector<int>> mat(n, vector<int>(n));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            cin >> mat[i][j];\n\n    rotateMatrix90(mat);\n    for (const auto& row : mat) {\n        for (int j = 0; j < n; j++)\n            cout << row[j] << (j + 1 == n ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-rotate-matrix-90.svg",
     "card": "problems/array-medium-rotate-matrix-90.md"
@@ -3139,7 +3249,12 @@
       ]
     },
     "id": 23,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> spiralmatrix(vector<vector<int>> &mat){\n    int n=mat.size();\n    int m=mat[0].size();\n    int left=0, right=m-1;\n    int top=0, bottom=n-1;\n    vector<int>ans;\n    while(top<=bottom && left <=right){\n        for(int i=left;i<=right;i++){\n            ans.push_back(mat[top][i]);\n\n        }\n        top++;\n        for(int i=top;i<=bottom;i++){\n            ans.push_back(mat[i][right]);\n        }\n        right--;\n\n        if(top<=bottom){\n            for(int i=right;i>=left;i--){\n                ans.push_back(mat[bottom][i]);\n            }\n            bottom--;\n        }\n    \n    if(left<=right){\n        for(int i=bottom;i>=top;i--){\n            ans.push_back(mat[i][left]);\n        }\n        left++;\n    }\n}\n    return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    // for (int i = 0; i < n; i++) {\n    //     cin >> vec[i];\n    // }\n    vector<vector<int>>matrix(n,vector<int>(n,0));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<n;j++){\n            cin >> matrix[i][j];\n        }\n    }\n    vector<int>ans=spiralmatrix(matrix);\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Visited matrix + direction-turn simulation → `O(m · n)` space",
+      "leap": "Maintain 4 shrinking wall indices (`top, right, bottom, left`)",
+      "optimal": "4-boundary inward peel → `O(m · n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Spiral Matrix Traversal (LC 54): Four shrinking walls — O(m * n) time, O(1) extra space.\nvector<int> spiralOrder(const vector<vector<int>>& mat) {\n    if (mat.empty() || mat[0].empty()) return {};\n    int top = 0, bottom = static_cast<int>(mat.size()) - 1;\n    int left = 0, right = static_cast<int>(mat[0].size()) - 1;\n    vector<int> ans;\n    ans.reserve(mat.size() * mat[0].size());\n\n    while (top <= bottom && left <= right) {\n        for (int c = left; c <= right; c++) ans.push_back(mat[top][c]);\n        top++;\n\n        for (int r = top; r <= bottom; r++) ans.push_back(mat[r][right]);\n        right--;\n\n        if (top <= bottom) {\n            for (int c = right; c >= left; c--) ans.push_back(mat[bottom][c]);\n            bottom--;\n        }\n        if (left <= right) {\n            for (int r = bottom; r >= top; r--) ans.push_back(mat[r][left]);\n            left++;\n        }\n    }\n    return ans;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> mat(n, vector<int>(m));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            cin >> mat[i][j];\n\n    auto res = spiralOrder(mat);\n    for (size_t i = 0; i < res.size(); i++) {\n        cout << res[i] << (i + 1 == res.size() ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-medium-spiral-matrix.svg",
     "card": "problems/array-medium-spiral-matrix.md"
   },
@@ -3246,6 +3361,11 @@
       ]
     },
     "id": 24,
+    "ladder": {
+      "brute": "Evaluate all `n(n+1)/2` subarray sums → `O(n²)`",
+      "leap": "Negative prefix sum is pure debt — drop it (`sum = 0`) immediately",
+      "optimal": "Kadane's greedy reset → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid maximumSubaarySum(vector<int>&vec){\n    int maxi=INT_MIN,sum=0;\n    for(int i=0;i<vec.size();i++){\n        sum+=vec[i];\n        maxi=max(sum,maxi);\n        if(sum<0)   sum=0;\n        \n    }\n    cout<<\"Maximum sum is\"<<maxi<<endl;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    maximumSubaarySum(vec);\n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-kadane-max-subarray.svg",
     "card": "problems/array-hard-kadane-max-subarray.md"
@@ -3367,7 +3487,12 @@
       ]
     },
     "id": 25,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid threeSum(vector<int>vec,int k){\n    sort(vec.begin(),vec.end());\n\n    int sum=0;\n    for(int i=0;i<vec.size()-2;i++){\n            int left=i+1, right=vec.size()-1;\n    while(left<right){\n        sum=vec[left]+vec[right]+vec[i];\n        if(sum>k){\n            right--;\n        }else if(sum<k){\n            left++;\n        }else{\n            cout<<vec[left]<<\",\"<<vec[right]<<\",\"<<vec[i]<<endl;\n            return;\n        }\n    }\n}\ncout << \"No triplet found\";\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int k;\n    cin>>k;\n    \n    threeSum(vec,k);\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Triple nested loop + set dedup → `O(n³ log n)`",
+      "leap": "Sort, anchor `i`, squeeze sorted `L`/`R` pointers while skipping dups",
+      "optimal": "Sort + anchor + 2 pointers → `O(n²)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// 3Sum (LC 15): Find all unique triplets summing to target k in O(n^2) time, O(1) extra space.\nvector<vector<int>> threeSum(vector<int>& nums, int target) {\n    sort(nums.begin(), nums.end());\n    int n = static_cast<int>(nums.size());\n    vector<vector<int>> ans;\n\n    for (int i = 0; i < n - 2; i++) {\n        if (i > 0 && nums[i] == nums[i - 1]) continue; // Skip duplicate anchors\n\n        int left = i + 1, right = n - 1;\n        while (left < right) {\n            long long sum = (long long)nums[i] + nums[left] + nums[right];\n            if (sum < target) {\n                left++;\n            } else if (sum > target) {\n                right--;\n            } else {\n                ans.push_back({nums[i], nums[left], nums[right]});\n                left++;\n                right--;\n                while (left < right && nums[left] == nums[left - 1]) left++;\n                while (left < right && nums[right] == nums[right + 1]) right--;\n            }\n        }\n    }\n    return ans;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n    int target;\n    cin >> target;\n\n    auto triplets = threeSum(nums, target);\n    if (triplets.empty()) {\n        cout << \"No triplet found\\n\";\n    } else {\n        for (const auto& t : triplets) {\n            cout << t[0] << \", \" << t[1] << \", \" << t[2] << '\\n';\n        }\n    }\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-3sum.svg",
     "card": "problems/array-hard-3sum.md"
   },
@@ -3522,6 +3647,11 @@
       ]
     },
     "id": 26,
+    "ladder": {
+      "brute": "Hash map frequency counts → `O(n)` space",
+      "leap": "At most 2 elements exceed `n/3`; cancel triples of 3 distinct elements",
+      "optimal": "2-slot Boyer-Moore + verify → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<int> MajorityNbyThree(vector<int>& nums){\n    int n=nums.size();\n    int candidate1=0, candidate2=0;\n    int cnt1=0, cnt2=0;\n    for(int x:nums){\n        if(x==candidate1){\n            cnt1++;\n        }else if(x==candidate2){\n            cnt2++;\n        }else if(cnt1==0){\n            candidate1=x;\n            cnt1=1;\n\n        }else if(cnt2==0){\n            candidate2=x;\n            cnt2=1;\n        }else{\n            cnt1--;\n            cnt2--;\n\n        }\n\n    }\n\n    cnt1=0;\n    cnt2=0;\n    for(int x:nums){\n        if(x==candidate1){\n            cnt1++;\n        }else if(x==candidate2){\n            cnt2++;\n        }\n    }\n    vector<int>ans;\n    if(cnt1>n/3)\n        ans.push_back(candidate1);\n    if(cnt2>n/3)\n        ans.push_back(candidate2);\n        \n        return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    vector<int> ans=MajorityNbyThree(vec);\n\n   for (int x : ans) {\n    cout << x << \" \";\n}\n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-majority-n-by-3.svg",
     "card": "problems/array-hard-majority-n-by-3.md"
@@ -3620,6 +3750,11 @@
       ]
     },
     "id": 27,
+    "ladder": {
+      "brute": "Nested XOR loop over all `[i..j]` → `O(n²)`",
+      "leap": "XOR is self-inverse: look up earlier prefix `xr ^ k` in hash map",
+      "optimal": "Prefix XOR + freq map → `O(n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid subarry(vector<int>vec,int k){\n    int xr=0;\n    unordered_map<int,int>mpp;\n    mpp[xr]++;\n    int cnt=0;\n    for(int i=0;i<(int)vec.size();i++){\n        xr=xr^vec[i];\n        int x=xr^k;\n        cnt+=mpp[x];\n        mpp[xr]++;\n    }\n    cout<<cnt<<\"\\n\";\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int k;\n    cin>>k;\n    subarry(vec,k);\n    \n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-count-subarrays-xor-k.svg",
     "card": "problems/array-hard-count-subarrays-xor-k.md"
@@ -3747,6 +3882,11 @@
       ]
     },
     "id": 28,
+    "ladder": {
+      "brute": "Repeated pairwise overlap checks → `O(n²)`",
+      "leap": "Sort by start so every overlapping span sits right next to `ans.back()`",
+      "optimal": "Sort + 1-pass roof merge → `O(n log n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvector<vector<int>> mergeOverlapping(vector<vector<int>>& arr){\n    sort(arr.begin(), arr.end());\n    vector<vector<int>> ans;\n    for(const auto& interval : arr){\n        if(ans.empty() || interval[0] > ans.back()[1]){\n            ans.push_back(interval);\n        } else {\n            ans.back()[1] = max(ans.back()[1], interval[1]);\n        }\n    }\n    return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<vector<int>> intervals(n, vector<int>(2));\n    for (int i = 0; i < n; i++) {\n        cin >> intervals[i][0] >> intervals[i][1];\n    }\n\n    auto merged = mergeOverlapping(intervals);\n    for (const auto& iv : merged) {\n        cout << \"[\" << iv[0] << \", \" << iv[1] << \"] \";\n    }\n    cout << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-merge-intervals.svg",
     "card": "problems/array-hard-merge-intervals.md"
@@ -3879,7 +4019,12 @@
       ]
     },
     "id": 29,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid merge(long long arr1[], long long arr2[],int n,int m){\n    int left=n-1;\n    int right=0;\n    while(left>=0 && right<m){\n        if(arr1[left]>arr2[right]){\n            swap(arr1[left],arr2[right]);\n            left--;\n            right++;\n        }else{\n            break;\n        }\n    }\n    sort(arr1,arr1 +n);\n    sort(arr2,arr2+m);\n}\nvoid swapGreater(long long arr1[], long long arr2[], int ind1,int ind2){\n    if(arr1[ind1]>arr2[ind2]){\n        swap(arr1[ind1],arr2[ind2]);\n    }\n}\nvoid gapmethod(long long arr1[], long long arr2[],int n,int m){\n    int len = n + m;\n    int gap = (len / 2) + (len % 2);\n    while(gap > 0){\n        int left = 0;\n        int right = left + gap;\n        while(right < len){\n            if(left < n && right >= n){\n                swapGreater(arr1, arr2, left, right - n);\n            } else if(left >= n){\n                swapGreater(arr2, arr2, left - n, right - n);\n            } else {\n                swapGreater(arr1, arr1, left, right);\n            }\n            left++;\n            right++;\n        }\n        if(gap == 1) break;\n        gap = (gap / 2) + (gap % 2);\n    }\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    \n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Allocate `n+m` merge array then copy back → `O(n+m)` space",
+      "leap": "Treat `arr1+arr2` as 1 virtual array & Shell-sort with halving `gap`",
+      "optimal": "Gap-Method in-place merge → `O((n+m)log(n+m))` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Merge Two Sorted Arrays Without Extra Space — Shell-Sort Gap Method\n// Time: O((n + m) log(n + m)), Auxiliary Space: O(1)\nstatic inline void swapIfGreater(vector<long long>& a, vector<long long>& b, int i, int j) {\n    if (a[i] > b[j]) swap(a[i], b[j]);\n}\n\nvoid mergeWithoutExtraSpace(vector<long long>& arr1, vector<long long>& arr2) {\n    int n = static_cast<int>(arr1.size());\n    int m = static_cast<int>(arr2.size());\n    int len = n + m;\n    int gap = (len / 2) + (len % 2);\n\n    while (gap > 0) {\n        int left = 0, right = gap;\n        while (right < len) {\n            if (left < n && right >= n) {\n                swapIfGreater(arr1, arr2, left, right - n);\n            } else if (left >= n) {\n                swapIfGreater(arr2, arr2, left - n, right - n);\n            } else {\n                swapIfGreater(arr1, arr1, left, right);\n            }\n            left++;\n            right++;\n        }\n        if (gap == 1) break;\n        gap = (gap / 2) + (gap % 2);\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<long long> arr1(n), arr2(m);\n    for (int i = 0; i < n; i++) cin >> arr1[i];\n    for (int j = 0; j < m; j++) cin >> arr2[j];\n\n    mergeWithoutExtraSpace(arr1, arr2);\n    for (long long x : arr1) cout << x << ' ';\n    cout << \"| \";\n    for (long long x : arr2) cout << x << ' ';\n    cout << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-merge-without-extra-space.svg",
     "card": "problems/array-hard-merge-without-extra-space.md"
   },
@@ -3991,6 +4136,11 @@
       ]
     },
     "id": 30,
+    "ladder": {
+      "brute": "Frequency array `cnt[n+1]` → `O(n)` space",
+      "leap": "Form two exact equations from `S - Sn = x - y` and `S2 - S2n = x² - y²`",
+      "optimal": "Sum + Sum-of-Squares algebra → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\npair<int,int> findmissandrepeat(vector<int>vec){\n    long long n=vec.size();\n    long long sn=(n*(n+1))/2;\n    long long s2n=(n*(n+1)*(2*n+1))/6;\n    long long s=0, s2=0;\n    for(int i=0;i<n;i++){\n        s+=vec[i];\n        s2+=(long long)vec[i]*(long long)vec[i];\n    }\n\n    long long val1=s-sn;      // x - y\n    long long val2=s2-s2n;    // x^2 - y^2\n    val2=val2/val1;           // x + y\n    long long x=(val1+val2)/2;\n    long long y=x-val1;\n    return {(int)x, (int)y};\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    auto ans = findmissandrepeat(vec);\n    cout << \"Repeating: \" << ans.first << \", Missing: \" << ans.second << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-find-repeating-and-missing.svg",
     "card": "problems/array-hard-find-repeating-and-missing.md"
@@ -4123,6 +4273,11 @@
       ]
     },
     "id": 31,
+    "ladder": {
+      "brute": "Test all subarrays `[i..j]` → `O(n²)`",
+      "leap": "Zeroes split islands; optimal product is always a prefix or suffix of an island",
+      "optimal": "Bidirectional prefix & suffix → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid maximjumsubarrya(vector<int>vec){\n    //  int n = vec.size();\n\n    // int maxi = vec[0];\n    // int mini = vec[0];\n    // int ans = vec[0];\n    // int maxi=1;\n    // for(int i=0;i<n;i++){\n    //    if(vec[i]<0){\n    //     swap(vec[i],mini);\n    //    }\n\n    //    maxi=max(vec[i],maxi*vec[i]);\n    //    mini=min(vec[i],mini*vec[i]);\n\n    //    ans=max(ans,maxi);\n    // }\n\n\n    int pre=1,suf=1;\n    int maxi=INT_MIN;\n    int n=vec.size();\n    for(int i=0;i<n;i++){\n        if(pre==0)  pre=1;\n        if(suf==0)  suf=1;\n        pre=pre*vec[i];\n        suf=suf*vec[n-i-1];\n        maxi=max(maxi,max(pre,suf));\n    }\n    cout<<maxi<<\"\\n\";\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\nmaximjumsubarrya(vec);\n    \n\n    return 0;\n}",
     "svg": "visuals/problems/array-hard-max-product-subarray.svg",
     "card": "problems/array-hard-max-product-subarray.md"
@@ -4218,7 +4373,12 @@
       ]
     },
     "id": 32,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n   int search(vector<int>& nums, int target) {\n        int left=0;\n        int right=nums.size()-1;\n        while(left<=right){\n            int mid=left+(right-left)/2;\n            if(nums[mid]==target)   return mid;\n            else if(nums[mid]>target)\n                right=mid-1;\n            else\n                left=mid+1;\n        }\n        return -1;\n    }\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int x;\n    cin>>x;\n    search(vec,x);\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Linear scan left-to-right → `O(n)`",
+      "leap": "Sorted monotonicity discards half the range at every `mid` probe",
+      "optimal": "Classic halving `[L..R]` → `O(log n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Classic Binary Search (LC 704): O(log n) time, O(1) space.\nint binarySearch(const vector<int>& nums, int target) {\n    int left = 0, right = static_cast<int>(nums.size()) - 1;\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] > target) right = mid - 1;\n        else left = mid + 1;\n    }\n    return -1;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++) cin >> vec[i];\n    int target;\n    cin >> target;\n\n    cout << binarySearch(vec, target) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/bsearch-classic-binary-search.svg",
     "card": "problems/bsearch-classic-binary-search.md"
   },
@@ -4313,6 +4473,11 @@
       ]
     },
     "id": 33,
+    "ladder": {
+      "brute": "Linear scan for first `>= target` → `O(n)`",
+      "leap": "Snapshot `ans = mid` on valid hit and keep pushing `R = mid - 1`",
+      "optimal": "Leftmost boundary search → `O(log n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint lowerBound(vector<int>& nums, int target) {\n    int left = 0;\n    int right = static_cast<int>(nums.size()) - 1;\n    int ans = static_cast<int>(nums.size());\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (nums[mid] >= target) {\n            ans = mid;\n            right = mid - 1;\n        } else {\n            left = mid + 1;\n        }\n    }\n    return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int x;\n    cin >> x;\n    cout << lowerBound(vec, x) << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/bsearch-lower-bound.svg",
     "card": "problems/bsearch-lower-bound.md"
@@ -4408,6 +4573,11 @@
       ]
     },
     "id": 34,
+    "ladder": {
+      "brute": "Linear scan for first `> target` → `O(n)`",
+      "leap": "Same boundary template with strict `>` gliding past all duplicates",
+      "optimal": "Strict-greater boundary → `O(log n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint upperBound(vector<int>& nums, int target) {\n    int left = 0;\n    int right = static_cast<int>(nums.size()) - 1;\n    int ans = static_cast<int>(nums.size());\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (nums[mid] > target) {\n            ans = mid;\n            right = mid - 1;\n        } else {\n            left = mid + 1;\n        }\n    }\n    return ans;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int x;\n    cin >> x;\n    cout << upperBound(vec, x) << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/bsearch-upper-bound.svg",
     "card": "problems/bsearch-upper-bound.md"
@@ -4503,6 +4673,11 @@
       ]
     },
     "id": 35,
+    "ladder": {
+      "brute": "Linear scan or binary search then linear expand → `O(n)` worst",
+      "leap": "Compose `first = lowerBound(x)` and `last = upperBound(x) - 1`",
+      "optimal": "Dual boundary search → `O(log n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint lowerBound(vector<int>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    int ans = nums.size();\n\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n\n        if (nums[mid] >= target) {\n            ans = mid;\n            right = mid - 1;\n        } else {\n            left = mid + 1;\n        }\n    }\n    return ans;\n}\n\nint upperBound(vector<int>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    int ans = nums.size();\n\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n\n        if (nums[mid] > target) {\n            ans = mid;\n            right = mid - 1;\n        } else {\n            left = mid + 1;\n        }\n    }\n    return ans;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++)\n        cin >> vec[i];\n\n    int x;\n    cin >> x;\n\n    // Binary search requires sorted input\n    int first = lowerBound(vec, x);\n    int last = upperBound(vec, x) - 1;\n\n    if (first == n || vec[first] != x) {\n        cout << \"First occurrence: -1\\n\";\n        cout << \"Last occurrence: -1\\n\";\n    } else {\n        cout << \"First occurrence: \" << first << \"\\n\";\n        cout << \"Last occurrence: \" << last << \"\\n\";\n    }\n\n    return 0;\n}",
     "svg": "visuals/problems/bsearch-first-and-last-occurrence.svg",
     "card": "problems/bsearch-first-and-last-occurrence.md"
@@ -4598,6 +4773,11 @@
       ]
     },
     "id": 36,
+    "ladder": {
+      "brute": "Linear scan → `O(n)`",
+      "leap": "At least one side of `mid` is strictly sorted; test containment on it",
+      "optimal": "Half-sorted elimination → `O(log n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint BS(vector<int>& vec, int x) {\n    int low = 0, high = (int)vec.size() - 1;\n\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n\n        if (vec[mid] == x)\n            return mid;\n\n        // Left half is sorted\n        if (vec[low] <= vec[mid]) {\n            if (vec[low] <= x && x < vec[mid])\n                high = mid - 1;\n            else\n                low = mid + 1;\n        }\n        // Right half is sorted\n        else {\n            if (vec[mid] < x && x <= vec[high])\n                low = mid + 1;\n            else\n                high = mid - 1;\n        }\n    }\n\n    return -1;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++)\n        cin >> vec[i];\n\n    int x;\n    cin >> x;\n\n    cout << BS(vec, x);\n    return 0;\n}",
     "svg": "visuals/problems/bsearch-rotated-sorted-array.svg",
     "card": "problems/bsearch-rotated-sorted-array.md"
@@ -4706,6 +4886,11 @@
       ]
     },
     "id": 37,
+    "ladder": {
+      "brute": "Re-sum all `k` elements at every start → `O(n · k)`",
+      "leap": "Subtract leaving `a[r-k]` and add entering `a[r]` in O(1)",
+      "optimal": "Fixed-frame incremental slide → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint maxConstantWindowSum(const vector<int>& vec, int k) {\n    int n = static_cast<int>(vec.size());\n    if (k <= 0 || k > n) return 0;\n\n    int sum = 0;\n    for (int i = 0; i < k; i++) sum += vec[i];\n\n    int maxSum = sum;\n    for (int right = k; right < n; right++) {\n        sum += vec[right] - vec[right - k];\n        maxSum = max(maxSum, sum);\n    }\n    return maxSum;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++) cin >> vec[i];\n    int k;\n    cin >> k;\n\n    cout << maxConstantWindowSum(vec, k) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/sw-constant-window.svg",
     "card": "problems/sw-constant-window.md"
@@ -4792,7 +4977,12 @@
       ]
     },
     "id": 38,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n    int k;\n    cin>>k;\n    int left=0;\n    int maxi=0;\n    long long sum=0;\n    \n    for(int right=0;right<n;right++){\n        sum+=vec[right];\n        if(left<=right && sum>k){\n            sum-=vec[left];\n            left++;\n        }\n        maxi=max(maxi,right-left+1);\n    }\n\n    cout << \"Maximum length is \" << maxi << '\\n';\n    return 0;\n}",
+    "ladder": {
+      "brute": "Nested loop over all `[i..j]` → `O(n²)`",
+      "leap": "Non-negative monotonicity lets `L` & `R` only march forward",
+      "optimal": "Elastic sliding window → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Longest Subarray with Sum <= K (non-negative elements): O(n) time, O(1) space.\nint longestSubarraySumLeqK(const vector<int>& nums, long long k) {\n    int left = 0, best = 0;\n    long long sum = 0;\n    for (int right = 0; right < static_cast<int>(nums.size()); right++) {\n        sum += nums[right];\n        while (left <= right && sum > k) {\n            sum -= nums[left++];\n        }\n        if (sum <= k) {\n            best = max(best, right - left + 1);\n        }\n    }\n    return best;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    long long k;\n    cin >> n;\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++) cin >> vec[i];\n    cin >> k;\n\n    cout << longestSubarraySumLeqK(vec, k) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/sw-longest-subarray-sum-leq-k.svg",
     "card": "problems/sw-longest-subarray-sum-leq-k.md"
   },
@@ -4927,6 +5117,11 @@
       ]
     },
     "id": 39,
+    "ladder": {
+      "brute": "Try all `k+1` splits by re-summing each → `O(k²)`",
+      "leap": "Take first `k` from left, then trade 1 left card for 1 right card `k` times",
+      "optimal": "Prefix-to-suffix trade window → `O(k)` / `O(1)`"
+    },
     "code": "// #include <bits/stdc++.h>\n// using namespace std;\n// int checkMaximum(vector<int>&vec,int k){\n//     int leftsum=0;\n//     // int rightsum=0;\n//     // int sum=0;\n//     int maxi=INT_MIN;\n//     for(int i=0;i<k;i++){\n//         leftsum+=vec[i];\n//     }\n//     for(int i=vec.size()-1;i>=k;i--){\n//         maxi=max(maxi,leftsum);\n//         leftsum-=vec[i-vec.size()+1];\n//         leftsum+=vec[i];\n//     }\n//     return maxi;\n// }\n// int main() {\n//     ios::sync_with_stdio(false);\n//     cin.tie(nullptr);\n\n//     int n;\n//     cin >> n;\n\n//     vector<int> vec(n);\n\n//     for (int i = 0; i < n; i++) {\n//         cin >> vec[i];\n//     }\n\n//     int k;\n//     cin>>k;\n//     cout<<checkMaximum(vec,k);\n\n//     return 0;\n// }\n\n#include <bits/stdc++.h>\nusing namespace std;\n\nint checkMaximum(vector<int>& vec, int k) {\n    int n = vec.size();\n    int sum = 0;\n\n    // Step 1: Pick first k elements\n    for (int i = 0; i < k; i++) {\n        sum += vec[i];\n    }\n\n    int maxi = sum;\n\n    // Step 2: Start swapping left with right\n    int left = k - 1;\n    int right = n - 1;\n\n    while (left >= 0) {\n        sum -= vec[left];\n        sum += vec[right];\n\n        maxi = max(maxi, sum); \n\n        left--;\n        right--;\n    }\n\n    return maxi;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int k;\n    cin >> k;\n\n    cout << checkMaximum(vec, k);\n    return 0;\n}",
     "svg": "visuals/problems/sw-max-points-from-cards.svg",
     "card": "problems/sw-max-points-from-cards.md"
@@ -5033,6 +5228,11 @@
       ]
     },
     "id": 40,
+    "ladder": {
+      "brute": "Check uniqueness of every substring → `O(n³)`",
+      "leap": "Store `lastSeen[256]` and teleport `L = lastSeen[c] + 1` on collision",
+      "optimal": "Jump-pointer window → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint checklongest(string str) {\n    int hash[256];\n    fill(hash, hash + 256, -1);\n\n    int left = 0, right = 0;\n    int maxlen = 0;\n\n    while (right < str.size()) {\n\n        unsigned char ch = str[right];\n\n        if (hash[ch] != -1) {\n            if (hash[ch] >= left) {\n                left = hash[ch] + 1;\n            }\n        }\n\n        int len = right - left + 1;\n        maxlen = max(maxlen, len);\n\n        hash[ch] = right;\n        right++;\n    }\n\n    return maxlen;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string str;\n    cin >> str;\n\n    cout << checklongest(str);\n\n    return 0;\n}",
     "svg": "visuals/problems/sw-longest-substring-no-repeat.svg",
     "card": "problems/sw-longest-substring-no-repeat.md"
@@ -5134,6 +5334,11 @@
       ]
     },
     "id": 41,
+    "ladder": {
+      "brute": "Try flipping every `k`-subset of zeroes → exponential / `O(n²)`",
+      "leap": "Reframe as longest window containing `<= k` zeroes",
+      "optimal": "At-most-K-zeroes window → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint Flip(vector<int>&vec,int k){\n    int maxLen=0, left=0, right=0, zeroes=0;\n    while(right<vec.size()){\n        if(vec[right]==0)  zeroes++;\n        while(zeroes>k){\n            if(vec[left]==0)    zeroes--;\n            left++;\n        }\n        if(zeroes<=k)   {\n           \n            maxLen=max(maxLen,right-left+1);\n        }\n        right++;\n    }\n    return maxLen;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int k;\n    cin>>k;\n    cout<<Flip(vec,k);\n\n    return 0;\n}",
     "svg": "visuals/problems/sw-max-consecutive-ones-iii.svg",
     "card": "problems/sw-max-consecutive-ones-iii.md"
@@ -5229,6 +5434,11 @@
       ]
     },
     "id": 42,
+    "ladder": {
+      "brute": "Check distinct count of every subarray → `O(n²)`",
+      "leap": "Track live counts in frequency map; shrink when `mpp.size() > 2`",
+      "optimal": "At-most-2-distinct window → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint fruitBasket(vector<int>&vec, int k){\n    int left=0, right=0, maxLen=0;\n    unordered_map<int,int>mpp;\n    while(right<(int)vec.size()){\n        mpp[vec[right]]++;\n        while((int)mpp.size()>k){\n            mpp[vec[left]]--;\n            if(mpp[vec[left]]==0)\n                mpp.erase(vec[left]);\n            left++;\n        }\n        maxLen=max(maxLen,right-left+1);\n        right++;\n    }\n    return maxLen;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n// use set to optimize check set size should be 2\n     \n    int k;\n    cin>>k;\n    cout<<fruitBasket(vec,k);\n    return 0;\n}",
     "svg": "visuals/problems/sw-fruit-into-baskets.svg",
     "card": "problems/sw-fruit-into-baskets.md"
@@ -5334,7 +5544,12 @@
       ]
     },
     "id": 43,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint distinct(string str, int k) {\n    int maxLen = 0, l = 0, r = 0;\n    unordered_map<char, int> mpp;\n    while (r < str.size()) {\n        mpp[str[r]]++;\n        if (mpp.size() > k) {\n            mpp[str[l]]--;\n            if (mpp[str[l]] == 0) {\n                mpp.erase(str[l]);\n            }\n           \n\n            l++;\n        }\n\n        maxLen = max(maxLen, r - l + 1);\n        r++;\n    }\n\n    return maxLen;\n}\n\nint main() {\n    string str;\n    cin >> str;\n\n    int k;\n    cin >> k;\n\n    cout << distinct(str, k);\n    return 0;\n}",
+    "ladder": {
+      "brute": "Check all substrings with a set → `O(n²)`",
+      "leap": "Non-shrinking high-water window with frequency map & zero-key erase",
+      "optimal": "At-most-K-distinct window → `O(n)` / `O(k)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 340: Longest Substring with At Most K Distinct Characters\n// Optimal O(n) time, O(k) space.\nint lengthOfLongestSubstringKDistinct(const string& str, int k) {\n    if (k <= 0) return 0;\n    unordered_map<char, int> freq;\n    int left = 0, maxLen = 0;\n\n    for (int right = 0; right < static_cast<int>(str.size()); right++) {\n        freq[str[right]]++;\n        if (static_cast<int>(freq.size()) > k) {\n            if (--freq[str[left]] == 0) freq.erase(str[left]);\n            left++;\n        }\n        if (static_cast<int>(freq.size()) <= k) {\n            maxLen = max(maxLen, right - left + 1);\n        }\n    }\n    return maxLen;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string str;\n    int k;\n    cin >> str >> k;\n    cout << lengthOfLongestSubstringKDistinct(str, k) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/sw-longest-substring-at-most-k-distinct.svg",
     "card": "problems/sw-longest-substring-at-most-k-distinct.md"
   },
@@ -5440,6 +5655,11 @@
       ]
     },
     "id": 44,
+    "ladder": {
+      "brute": "Check every substring `[i..j]` for `a,b,c` → `O(n²)`",
+      "leap": "Every prefix ending at `i` starting at `0..min(last[a,b,c])` is valid",
+      "optimal": "Last-seen min-index math → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint fun(string s) {\n    int n = s.size();\n    int lastseen[3] = {-1, -1, -1};\n    int cnt = 0;\n    for (int i = 0; i < n; i++) {\n        lastseen[s[i] - 'a'] = i;\n\n        if (lastseen[0] != -1 &&\n            lastseen[1] != -1 &&\n            lastseen[2] != -1) {\n//make sense we are adding indexes\n            cnt += 1 + min({lastseen[0],\n                            lastseen[1],\n                            lastseen[2]});\n        }\n    }\n\n    return cnt;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string str;\n    cin >> str;\n\n    cout << fun(str) << \"\\n\";\n\n    return 0;\n}",
     "svg": "visuals/problems/sw-substrings-containing-all-three.svg",
     "card": "problems/sw-substrings-containing-all-three.md"
@@ -5539,7 +5759,12 @@
       ]
     },
     "id": 45,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint func(string str, int k) {\n    int left = 0, right = 0;\n    int maxLen = 0, maxfreq = 0;\n    int hash[26] = {0};\n\n    while (right < str.size()) {\n\n        hash[str[right] - 'A']++;\n\n        maxfreq = max(maxfreq, hash[str[right] - 'A']);\n\n        while ((right - left + 1) - maxfreq > k) {\n            hash[str[left] - 'A']--;\n            left++;\n\n            // Recalculate maximum frequency\n            maxfreq = 0;\n            for (int i = 0; i < 26; i++) {\n                maxfreq = max(maxfreq, hash[i]);\n            }\n        }\n\n        maxLen = max(maxLen, right - left + 1);\n        right++;\n    }\n\n    return maxLen;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string str;\n    cin >> str;\n\n    int k;\n    cin >> k;\n\n    cout << func(str, k) << \"\\n\";\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Test every substring & recompute `maxFreq` → `O(26·n²)`",
+      "leap": "Window valid iff `len - maxFreq <= k`; keep monotonic high-water `maxFreq`",
+      "optimal": "Dominant-freq O(n) window → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 424: Longest Repeating Character Replacement\n// Optimal O(n) time, O(1) space (26-slot array).\n// High-water invariant: never need to shrink below best length or recompute maxFreq.\nint characterReplacement(const string& s, int k) {\n    int freq[26] = {0};\n    int left = 0, maxFreq = 0, maxLen = 0;\n\n    for (int right = 0; right < static_cast<int>(s.size()); right++) {\n        maxFreq = max(maxFreq, ++freq[s[right] - 'A']);\n\n        if ((right - left + 1) - maxFreq > k) {\n            freq[s[left] - 'A']--;\n            left++;\n        }\n        maxLen = max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    string str;\n    int k;\n    cin >> str >> k;\n    cout << characterReplacement(str, k) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/sw-longest-repeating-char-replacement.svg",
     "card": "problems/sw-longest-repeating-char-replacement.md"
   },
@@ -5625,6 +5850,11 @@
       ]
     },
     "id": 46,
+    "ladder": {
+      "brute": "Prefix sum hash map → `O(n)` space, or nested loops → `O(n²)`",
+      "leap": "Rewrite `exact(G) = atMost(G) - atMost(G - 1)` for O(1) space!",
+      "optimal": "Dual atMost subtraction → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint func(vector<int>& vec, int goal) {\n    if (goal < 0) return 0;\n\n    int left = 0, right = 0;\n    int sum = 0, cnt = 0;\n\n    while (right < vec.size()) {\n        sum += vec[right];\n\n        while (sum > goal) {\n            sum -= vec[left];\n            left++;\n        }\n\n        cnt += right - left + 1;\n        right++;\n    }\n\n    return cnt;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    int goal;\n    cin >> goal;\n\n    cout << func(vec, goal) - func(vec, goal - 1);\n\n    return 0;\n}",
     "svg": "visuals/problems/sw-binary-subarrays-with-sum.svg",
     "card": "problems/sw-binary-subarrays-with-sum.md"
@@ -5711,6 +5941,11 @@
       ]
     },
     "id": 47,
+    "ladder": {
+      "brute": "Count distinct ints in every `[i..j]` → `O(n²)`",
+      "leap": "Direct `== k` window fails on shrink; subtract `atMost(k) - atMost(k-1)`",
+      "optimal": "Exact-K = atMost(K)-atMost(K-1) → `O(n)` / `O(k)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 992: Subarrays with K Different Integers\n// Key identity: exact(K) = atMost(K) - atMost(K - 1)\nint atMostKDistinct(const vector<int>& nums, int k) {\n    if (k < 0) return 0;\n    unordered_map<int, int> freq;\n    int left = 0, count = 0;\n    for (int right = 0; right < static_cast<int>(nums.size()); right++) {\n        freq[nums[right]]++;\n        while (static_cast<int>(freq.size()) > k) {\n            freq[nums[left]]--;\n            if (freq[nums[left]] == 0) freq.erase(nums[left]);\n            left++;\n        }\n        count += right - left + 1;\n    }\n    return count;\n}\n\nint subarraysWithKDistinct(const vector<int>& nums, int k) {\n    return atMostKDistinct(nums, k) - atMostKDistinct(nums, k - 1);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, k;\n    cin >> n >> k;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n\n    cout << subarraysWithKDistinct(nums, k) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/sw-subarrays-k-different-integers.svg",
     "card": "problems/sw-subarrays-k-different-integers.md"
@@ -5817,6 +6052,11 @@
       ]
     },
     "id": 48,
+    "ladder": {
+      "brute": "Always run full `n²` nested comparisons",
+      "leap": "Shrink inner bound `n - 1 - i` + break immediately on a 0-swap pass",
+      "optimal": "Early-exit Bubble Sort → `O(n)` best / `O(n²)` worst"
+    },
     "code": "#include<bits/stdc++.h>\nusing namespace std;\nvoid bubblesort(vector<int>& vec,int n){\n    for(int i=0;i<n-1;i++){\n        bool swapped = false;\n        for(int j=0;j<n-1-i;j++){\n            if(vec[j]>vec[j+1]){\n                swap(vec[j],vec[j+1]);\n                swapped = true;\n            }\n        }\n        if(!swapped) break;\n    }\n}\nint main(){\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    bubblesort(vec,n);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n\n}",
     "svg": "visuals/problems/sort-bubble-sort.svg",
     "card": "problems/sort-bubble-sort.md"
@@ -5931,6 +6171,11 @@
       ]
     },
     "id": 49,
+    "ladder": {
+      "brute": "Repeatedly find min & copy to new array → `O(n)` space",
+      "leap": "Swap suffix minimum straight into slot `i` (≤ `n - 1` total writes)",
+      "optimal": "In-place Selection Sort → `O(n²)` / `O(1)`"
+    },
     "code": "#include<bits/stdc++.h>\nusing namespace std;\nvoid selectionsort(vector<int>&vec,int n){\n    int mini=INT_MAX;\n    int ind=0;\n    for(int i=0;i<n-1;i++){\n         mini=vec[i];\n         ind=i;\n        for(int j=i+1;j<n;j++){\n           \n            if(mini>vec[j]){\n                mini=vec[j];\n                ind=j;\n            }\n            \n        }\n        swap(vec[i],vec[ind]);\n        \n    }\n}\nint main(){\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    selectionsort(vec,n);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n\n}",
     "svg": "visuals/problems/sort-selection-sort.svg",
     "card": "problems/sort-selection-sort.md"
@@ -6066,7 +6311,12 @@
       ]
     },
     "id": 50,
-    "code": "#include<bits/stdc++.h>\nusing namespace std;\nvoid insertionsort(vector<int>&vec,int n){\n    for(int i=0;i<n;i++){\n        int j=i;\n        while(j>0){\n            if(vec[j]<vec[j-1]){\n                swap(vec[j],vec[j-1]);\n            }\n            j--;\n        }\n    }\n}\nint main(){\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    insertionsort(vec,n);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n}",
+    "ladder": {
+      "brute": "Swap all the way back to index 0 unconditionally → `O(n²)` always",
+      "leap": "Shift elements right while `vec[j] > key` and stop on first `<= key`",
+      "optimal": "Shift Insertion Sort → `O(n)` nearly sorted / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Insertion Sort: O(n^2) worst, O(n) best (already sorted), O(1) space, Stable.\nvoid insertionSort(vector<int>& vec) {\n    int n = static_cast<int>(vec.size());\n    for (int i = 1; i < n; i++) {\n        int key = vec[i];\n        int j = i - 1;\n        while (j >= 0 && vec[j] > key) {\n            vec[j + 1] = vec[j];\n            j--;\n        }\n        vec[j + 1] = key;\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<int> vec(n);\n    for (int i = 0; i < n; i++) cin >> vec[i];\n\n    insertionSort(vec);\n    for (int i = 0; i < n; i++) {\n        cout << vec[i] << (i + 1 == n ? '\\n' : ' ');\n    }\n    return 0;\n}",
     "svg": "visuals/problems/sort-insertion-sort.svg",
     "card": "problems/sort-insertion-sort.md"
   },
@@ -6183,6 +6433,11 @@
       ]
     },
     "id": 51,
+    "ladder": {
+      "brute": "Quadratic comparison sorts → `O(n²)` worst case",
+      "leap": "Halve recursively (`log n` depth) + linear O(n) stable zipper merge",
+      "optimal": "Divide-and-Conquer Merge Sort → `O(n log n)` / `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid mereging(vector<int>& vec,int left,int mid,int right){\n    int l=left,r=mid+1;\n   vector<int> temp;\nwhile(l <= mid && r <= right){\n    if(vec[l] <= vec[r]){\n        temp.push_back(vec[l]);\n        l++;\n    }\n    else{\n        temp.push_back(vec[r]);\n        r++;\n    }\n}\nwhile(l<=mid){\n    temp.push_back(vec[l]);\n    l++;\n}\nwhile(r<=right){\n    temp.push_back(vec[r]);\n    r++;\n}\n\n  for(int i=left;i<=right;i++){\n    vec[i]=temp[i-left];\n  }\n}\nvoid mergesort(vector<int>& vec,int left,int right){\n    if(left>=right) return;\n        int mid=(left+right)/2;\n        mergesort(vec,left,mid);\n        mergesort(vec,mid+1,right);\n        mereging(vec,left,mid,right);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    mergesort(vec,0,n-1);\n      for(auto x : vec){\n        cout << x << \" \";\n    }\n\n    return 0;\n}",
     "svg": "visuals/problems/sort-merge-sort.svg",
     "card": "problems/sort-merge-sort.md"
@@ -6325,6 +6580,11 @@
       ]
     },
     "id": 52,
+    "ladder": {
+      "brute": "Merge Sort needs `O(n)` temp buffer",
+      "leap": "Partition around pivot in-place BEFORE recursing for cache locality",
+      "optimal": "Hoare-partition Quick Sort → `O(n log n)` avg / `O(log n)` stack"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint parition(vector<int>&vec ,int low,int high){\n    int pivot=vec[low];\n    int pivotIndex=low;\n    low++;\n\n    while(low<=high){\n        while(low<=high && vec[low]<=pivot){\n            low++;\n        }\n        while(low<=high && vec[high]>pivot){\n            high--;\n        }\n        if(low<high){\n            swap(vec[low],vec[high]);\n            low++;\n            high--;\n        }\n    }\n    swap(vec[pivotIndex],vec[high]);\n    return high;\n    \n\n}\nvoid quicking(vector<int>& vec,int low,int high){\n    if(low>=high)   return;\n    int pivot=parition(vec,low,high);\n    quicking(vec,low,pivot-1);\n    quicking(vec,pivot+1,high);\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    quicking(vec,0,n-1);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n\n    return 0;\n}",
     "svg": "visuals/problems/sort-quick-sort.svg",
     "card": "problems/sort-quick-sort.md"
@@ -6403,6 +6663,11 @@
       ]
     },
     "id": 53,
+    "ladder": {
+      "brute": "Iterative nested loops",
+      "leap": "Replace outer pass loop with recursive call shrinking range by 1",
+      "optimal": "Tail-recursive passes → `O(n²)` / `O(n)` stack"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid RecursiveBubble(vector<int>& vec,int n){\n    if(n==1)    return;\n    for(int i=0;i<n-1;i++){\n        if(vec[i]>vec[i+1]){\n            swap(vec[i],vec[i+1]);\n        }\n    }\n    RecursiveBubble(vec,n-1);\n}\n\n// void insertRecursively(vector<int>&vec ,int i){\n//     if(i==vec.size()-1) return;\n//     int temp=vec[i];\n//     int index=0;\n//     for(int j=i;j<vec.size()-1;j++){\n//         if(temp>vec[j+1]){\n//             temp=vec[j+1];\n//             index=j+1;\n//         }\n//     }\n//     swap(vec[index],vec[i]);\n//     insertRecursively(vec,i+1);\n// }\nvoid selectionSortRecursive(vector<int>& vec, int i)\n{\n    if(i == vec.size() - 1)\n        return;\n\n    int minIndex = i;\n\n    for(int j = i + 1; j < vec.size(); j++)\n    {\n        if(vec[j] < vec[minIndex])\n        {\n            minIndex = j;\n        }\n    }\n\n    swap(vec[i], vec[minIndex]);\n\n    selectionSortRecursive(vec, i + 1);\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    // RecursiveBubble(vec,n);\n    selectionSortRecursive(vec,0);\n    for(auto it:vec){\n        cout<<it<<\",\";\n    }\n    return 0;\n}",
     "svg": "visuals/problems/sort-recursive-bubble-selection.svg",
     "card": "problems/sort-recursive-bubble-selection.md"
@@ -6568,6 +6833,11 @@
       ]
     },
     "id": 54,
+    "ladder": {
+      "brute": "Repeated distance relaxation → `O(V · E)`",
+      "leap": "FIFO queue visits nodes in strict hop-distance order; mark ON PUSH",
+      "optimal": "Queue BFS wavefront → `O(V + E)` / `O(V)`"
+    },
     "code": "class Solution {\n  public:\n    vector<int> bfs(vector<vector<int>> &adj) {\n        // code here\n        int n=adj.size();\n        // int vis[n]={0};\n        vector<int>vis(n,0);\n        vis[0]=1;\n         vector<int> ans;\n        queue<int>q;\n        q.push(0);\n        \n        while(!q.empty()){\n            int node=q.front();\n            q.pop();\n            ans.push_back(node);\n            for(auto it:adj[node]){\n                if(vis[it]==0){\n                    vis[it]=1;\n                    q.push(it);\n                }\n            }\n        }\n        return ans;\n    }\n};",
     "svg": "visuals/problems/graph-bfs-traversal.svg",
     "card": "problems/graph-bfs-traversal.md"
@@ -6729,6 +6999,11 @@
       ]
     },
     "id": 55,
+    "ladder": {
+      "brute": "Adjacency-matrix full row scans → `O(V²)`",
+      "leap": "Adjacency list + recursive deep dive marking visited once per node",
+      "optimal": "Recursive DFS traversal → `O(V + E)` / `O(V)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\n    void dfsHelper(int node, const vector<vector<int>>& adj, vector<int>& vis, vector<int>& order) {\n        vis[node] = 1;\n        order.push_back(node);\n        for (int nei : adj[node]) {\n            if (!vis[nei]) {\n                dfsHelper(nei, adj, vis, order);\n            }\n        }\n    }\n\npublic:\n    vector<int> dfs(const vector<vector<int>>& adj) {\n        int n = static_cast<int>(adj.size());\n        vector<int> vis(n, 0), order;\n        if (n > 0) dfsHelper(0, adj, vis, order);\n        return order;\n    }\n};",
     "svg": "visuals/problems/graph-dfs-traversal.svg",
     "card": "problems/graph-dfs-traversal.md"
@@ -6847,7 +7122,12 @@
       ]
     },
     "id": 56,
-    "code": "// class Solution {\n//   public:\n//     int countConnected(int V, vector<vector<int>>& edges) {\n//         // code here\n//         vector<vector<int>> adj(V);\n\n//         for (auto &e : edges) {\n//             int u = e[0], v = e[1];\n//             adj[u].push_back(v);\n//             adj[v].push_back(u);\n//         }\n//         vector<int>vis(V,0);\n//         int ans=0;\n//         queue<int>q;\n        \n//         for(int i=0;i<V;i++){\n//         if(vis[i]==0){\n//             q.push(i);\n//         ans++;\n//         }\n//         while(!q.empty()){\n//             int temp=q.front();\n//             q.pop();\n//             for(auto it: adj[temp]){\n//                 if(!vis[it]){\n//                     q.push(it);\n//                 }\n//             }\n//         }\n//         }        \n//         return ans;\n//     }\n// };\n\nclass Solution {\npublic:\nvoid dfss(int temp,vector<vector<int>> &adj,vector<int>& vis){\n    vis[temp] = 1;\n    for (auto it : adj[temp]){\n        if(vis[it]==0){\n            dfss(it,adj,vis);\n        }\n    }\n            \n    \n}\n    int countConnected(int V, vector<vector<int>>& edges) {\n        vector<vector<int>> adj(V);\n\n        for (auto &e : edges) {\n            int u = e[0], v = e[1];\n            adj[u].push_back(v);\n            adj[v].push_back(u);\n        }\n\n        vector<int> vis(V, 0);\n        int ans = 0;\n    \n        \n        for (int i = 0; i < V; i++) {\n            if (vis[i] == 0) {\n                int temp=i;\n                ans++;\n            \n    \n            dfss(temp,adj,vis);\n            }\n        }\n\n        return ans;\n       \n    }\n};",
+    "ladder": {
+      "brute": "Run BFS/DFS from every vertex without shared `vis[]` → `O(V(V+E))`",
+      "leap": "Share one `vis[]` across outer `0..V-1` loop; count fresh launches",
+      "optimal": "Multi-source DFS sweep → `O(V + E)` / `O(V + E)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Connected Components in an Undirected Graph: O(V + E) time, O(V + E) space.\nclass Solution {\n    void dfs(int node, const vector<vector<int>>& adj, vector<int>& vis) {\n        vis[node] = 1;\n        for (int nei : adj[node]) {\n            if (!vis[nei]) dfs(nei, adj, vis);\n        }\n    }\n\npublic:\n    int countConnected(int V, const vector<vector<int>>& edges) {\n        vector<vector<int>> adj(V);\n        for (const auto& e : edges) {\n            adj[e[0]].push_back(e[1]);\n            adj[e[1]].push_back(e[0]);\n        }\n\n        vector<int> vis(V, 0);\n        int components = 0;\n        for (int i = 0; i < V; i++) {\n            if (!vis[i]) {\n                components++;\n                dfs(i, adj, vis);\n            }\n        }\n        return components;\n    }\n};",
     "svg": "visuals/problems/graph-connected-components.svg",
     "card": "problems/graph-connected-components.md"
   },
@@ -7010,7 +7290,12 @@
       ]
     },
     "id": 57,
-    "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid bfs(int row,int col, vector<vector<int>> &vis, vector<vector<char>>& grid){\n    vis[row][col]=1;\n    queue<pair<int,int>>q;\n    q.push({row,col});\n    int n=grid.size();\n    int m=grid[0].size();\n    while(!q.empty()){\n        int row=q.front().first;\n        int col=q.front().second;\n        q.pop();\n        for(int delrow=-1;delrow<=1;delrow++){\n            for(int delcol=-1;delcol<=1;delcol++){\n                int nrow=row+delrow;\n                int ncol=col+delcol;\n                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m &&\n                    grid[nrow][ncol]=='1' && !vis[nrow][ncol]){\n                        vis[nrow][ncol]=1;\n                        q.push({nrow,ncol});\n                    }\n            }\n        }\n\n    }\n}\nint numIsland(vector<vector<char>>&  grid){\n    int n=grid.size();\n    int m=grid[0].size();\n    vector<vector<int>> vis(n,vector<int>(m,0));\n    int cnt=0;\n    for(int row=0;row<n;row++){\n        for(int col=0;col<m;col++){\n            if(!vis[row][col] && grid[row][col]=='1'){\n                cnt++;\n                bfs(row,col,vis,grid);\n            }\n        }\n    }\n    return cnt;\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n\n    vector<int> vec(n);\n\n    for (int i = 0; i < n; i++) {\n        cin >> vec[i];\n    }\n\n    \n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Re-flood overlapping land tiles repeatedly",
+      "leap": "Scan grid once; every unvisited `'1'` increments count & floods whole island",
+      "optimal": "Grid BFS/DFS flood → `O(R · C)` / `O(R · C)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Number of Islands (Grid BFS Flood): O(R * C) time, O(R * C) space.\nvoid bfsFlood(int sr, int sc, vector<vector<int>>& vis, const vector<vector<char>>& grid) {\n    int n = static_cast<int>(grid.size());\n    int m = static_cast<int>(grid[0].size());\n    queue<pair<int, int>> q;\n    vis[sr][sc] = 1;\n    q.push({sr, sc});\n\n    while (!q.empty()) {\n        int r = q.front().first;\n        int c = q.front().second;\n        q.pop();\n        for (int dr = -1; dr <= 1; dr++) {\n            for (int dc = -1; dc <= 1; dc++) {\n                int nr = r + dr, nc = c + dc;\n                if (nr >= 0 && nr < n && nc >= 0 && nc < m &&\n                    grid[nr][nc] == '1' && !vis[nr][nc]) {\n                    vis[nr][nc] = 1;\n                    q.push({nr, nc});\n                }\n            }\n        }\n    }\n}\n\nint numIslands(const vector<vector<char>>& grid) {\n    if (grid.empty() || grid[0].empty()) return 0;\n    int n = static_cast<int>(grid.size()), m = static_cast<int>(grid[0].size());\n    vector<vector<int>> vis(n, vector<int>(m, 0));\n    int count = 0;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < m; c++) {\n            if (!vis[r][c] && grid[r][c] == '1') {\n                count++;\n                bfsFlood(r, c, vis, grid);\n            }\n        }\n    }\n    return count;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<char>> grid(n, vector<char>(m));\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < m; c++)\n            cin >> grid[r][c];\n\n    cout << numIslands(grid) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/graph-number-of-islands.svg",
     "card": "problems/graph-number-of-islands.md"
   },
@@ -7168,6 +7453,11 @@
       ]
     },
     "id": 58,
+    "ladder": {
+      "brute": "Iterative full-grid neighbor relaxation passes → `O((RC)²)`",
+      "leap": "Guard `orig == new`, then 4-way DFS recoloring connected pixels once",
+      "optimal": "Single-pass 4-way DFS → `O(R · C)` / `O(R · C)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 733: Flood Fill (4-directional DFS)\nclass Solution {\n    void dfs(int r, int c, int origColor, int newColor, vector<vector<int>>& image) {\n        int n = static_cast<int>(image.size());\n        int m = static_cast<int>(image[0].size());\n        if (r < 0 || r >= n || c < 0 || c >= m || image[r][c] != origColor) return;\n\n        image[r][c] = newColor;\n        static const int dr[4] = {-1, 0, 1, 0};\n        static const int dc[4] = {0, 1, 0, -1};\n        for (int k = 0; k < 4; k++) {\n            dfs(r + dr[k], c + dc[k], origColor, newColor, image);\n        }\n    }\n\npublic:\n    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {\n        int origColor = image[sr][sc];\n        if (origColor != color) {\n            dfs(sr, sc, origColor, color, image);\n        }\n        return image;\n    }\n};",
     "svg": "visuals/problems/graph-flood-fill.svg",
     "card": "problems/graph-flood-fill.md"
@@ -7341,6 +7631,11 @@
       ]
     },
     "id": 59,
+    "ladder": {
+      "brute": "Scan all crossing edges every step → `O(V²)`",
+      "leap": "Min-heap extracts lightest frontier edge lazily; mark `inMST` ON POP",
+      "optimal": "Min-Heap Prim's MST → `O(E log V)` / `O(V + E)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Prim's Algorithm for Minimum Spanning Tree (MST) using a Min-Heap\n// adj[u] stores pairs {neighbor, edge_weight}\nint primsMST(int V, const vector<vector<pair<int, int>>>& adj) {\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    vector<int> inMST(V, 0);\n    int mstWeight = 0;\n\n    pq.push({0, 0}); // {weight, node}\n    while (!pq.empty()) {\n        auto top = pq.top();\n        pq.pop();\n        int wt = top.first;\n        int u = top.second;\n\n        if (inMST[u]) continue;\n        inMST[u] = 1;\n        mstWeight += wt;\n\n        for (const auto& edge : adj[u]) {\n            int v = edge.first;\n            int w = edge.second;\n            if (!inMST[v]) {\n                pq.push({w, v});\n            }\n        }\n    }\n    return mstWeight;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int V, E;\n    cin >> V >> E;\n    vector<vector<pair<int, int>>> adj(V);\n    for (int i = 0; i < E; i++) {\n        int u, v, w;\n        cin >> u >> v >> w;\n        adj[u].push_back({v, w});\n        adj[v].push_back({u, w});\n    }\n\n    cout << primsMST(V, adj) << '\\n';\n    return 0;\n}",
     "svg": "visuals/problems/graph-prims-mst.svg",
     "card": "problems/graph-prims-mst.md"
@@ -7441,6 +7736,11 @@
       ]
     },
     "id": 60,
+    "ladder": {
+      "brute": "Restart pattern at `j=0` & back up text `i` on mismatch → `O(n · m)`",
+      "leap": "Precompute LPS border table so `j = lps[j-1]` without ever rewinding `i`",
+      "optimal": "KMP Prefix Automaton → `O(n + m)` / `O(m)`"
+    },
     "code": "// Pattern: A B A B A C\n// LPS:     0 0 1 2 3 0\n#include<bits/stdc++.h>\nusing namespace std;\n\nvector<int> computeLPS(string pattern) {\n    int m=pattern.size();\n    vector<int> lps(m, 0);\n    int len = 0;\n    int j = 1;\n    while (j < m) {\n\n        if (pattern[j]==pattern[len]) {\n            len++;\n            lps[j] = len;\n            j++;\n        }\n        else {\n            if (len != 0) {\n                len = lps[len - 1];\n            }\n            else {\n                lps[j] = 0;\n                j++;\n            }\n        }\n    }\n\n    return lps;\n}\n\nvector<int> KMP(string text, string pattern){\n    vector<int>matches;\n    if(pattern.empty()) return matches;\n      vector<int>lps=computeLPS(pattern);\n    int i=0;\n    int j=0;\n    while(i<text.size()){\n        if(text[i]==pattern[j]){\n            i++;\n            j++;\n        }\n        if(j==pattern.size())\n        {\n          matches.push_back(i-j);\n          j=lps[j-1];  \n        }else if(i<text.size()&& text[i]!=pattern[j]){\n            if(j!=0){\n                j=lps[j-1];\n            }else{\n                i++;\n            }\n        }\n    }\n    return matches;\n}\nint main(){\n     string text = \"ABABDABACDABABCABAB\";\n    string pattern = \"ABABCABAB\";\n\n    vector<int> matches = KMP(text, pattern);\n\n    for (int pos : matches) {\n        cout << \"Pattern found at index: \" << pos << \"\\n\";\n    }\n}",
     "svg": "visuals/problems/string-kmp-pattern-matching.svg",
     "card": "problems/string-kmp-pattern-matching.md"
@@ -7521,6 +7821,11 @@
       ]
     },
     "id": 61,
+    "ladder": {
+      "brute": "Manual loop + reverse buffer",
+      "leap": "Place work BEFORE call for top-down (`N..1`) or AFTER call for unwind (`1..N`)",
+      "optimal": "Pre/Post-call recursion → `O(n)` / `O(n)` stack"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid PrintName(int n){\n    if(n==0) return;\n    cout<<\"Yash\"<<endl;\n    PrintName(n-1);\n}\nvoid PrintLinear(int n,int a){\n    if(a==n)  return;\n    cout<<a+1<<\",\";\n    PrintLinear(n,a+1);\n}\nvoid ReversePrint(int n){\n    if(n<=0)    return;\n    cout<<n<<\",\";\n    ReversePrint(n-1);\n}\nvoid BacktrackReverse(int n){\n    if(n<=0)    return;\n    BacktrackReverse(n-1);\n    cout<<n<<\",\";\n}\nvoid NtoOneBacktraqck(int n,int m){\n    if(m==n) return;\n    NtoOneBacktraqck(n,m+1);\n    cout<<m+1<<\",\";\n}\n//cleaner\nvoid print1ToN(int n)\n{\n    if(n <= 0)\n        return;\n\n    print1ToN(n - 1);\n\n    cout << n << ' ';\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin>>n;\n    // PrintName(n);\n\n// PrintLinear(n,0);\n    // ReversePrint(n);\n    \n//  BacktrackReverse(n);\n NtoOneBacktraqck(n,0);\n    return 0;\n}",
     "svg": "visuals/problems/rec-basic-recursion-backtracking.svg",
     "card": "problems/rec-basic-recursion-backtracking.md"
@@ -7595,6 +7900,11 @@
       ]
     },
     "id": 62,
+    "ladder": {
+      "brute": "Recompute partial sums repeatedly",
+      "leap": "Carry accumulator downward (`f(n-1, sum+n)`) or return `n + f(n-1)`",
+      "optimal": "Parameterized/Functional → `O(n)` (Closed form `O(1)`)"
+    },
     "code": "#include <bits/stdc++.h>\n using namespace std;\n void SumOfNNumber(int n,int sum){\n    if(n<=0)    {\n        cout<<sum<<\",\";\n        return;\n    }\n    SumOfNNumber(n-1,sum+n);\n }\n int main() {\n     ios::sync_with_stdio(false);\n     cin.tie(nullptr);\n \n     int n;\n     cin>>n;\n     SumOfNNumber(n,0);\n \n     return 0;\n }",
     "svg": "visuals/problems/rec-sum-of-n-numbers.svg",
     "card": "problems/rec-sum-of-n-numbers.md"
@@ -7706,6 +8016,11 @@
       ]
     },
     "id": 63,
+    "ladder": {
+      "brute": "Copy into new reversed vector → `O(n)` space",
+      "leap": "Swap `a[L]` with mirror `a[n - 1 - L]` until `L >= n / 2`",
+      "optimal": "Single-index mirror recursion → `O(n)` / `O(n)` stack"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid reverseOfAnArray(vector<int> &vec,int left){\n    int n = static_cast<int>(vec.size());\n    if(left>=n/2)  return;\n    swap(vec[left],vec[vec.size()-1-left]);\n    reverseOfAnArray(vec,left+1);\n\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    reverseOfAnArray(vec,0);\n    for(auto it:vec)\n        cout<<it<<\",\";\n\n\n    return 0;\n}",
     "svg": "visuals/problems/rec-reverse-array.svg",
     "card": "problems/rec-reverse-array.md"
@@ -7823,6 +8138,11 @@
       ]
     },
     "id": 64,
+    "ladder": {
+      "brute": "Plain recursion `f(n-1) + f(n-2)` → `O(2ⁿ)` exponential blowup!",
+      "leap": "Cache each state in `dp[n]` on first visit to prune duplicate subtrees",
+      "optimal": "Top-down DP memoization → `O(n)` / `O(n)` (or `O(1)` iterative)"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nint fibonacci(int n, vector<int>&dp){\n    if(n==1 || n==0)    return n;\n    if(dp[n]!=-1)  return dp[n]; \n    return dp[n]= fibonacci(n-1,dp)+fibonacci(n-2,dp);\n}\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    vector<int>dp(n+1,-1);\n    cout<<fibonacci(n,dp);\n\n    return 0;\n}",
     "svg": "visuals/problems/rec-fibonacci-memoized.svg",
     "card": "problems/rec-fibonacci-memoized.md"
@@ -7918,6 +8238,11 @@
       ]
     },
     "id": 65,
+    "ladder": {
+      "brute": "Trial-subtract every power of 2 up to `2^30`",
+      "leap": "Peel LSB via `n & 1`, shift `n >>= 1`, then reverse remainders",
+      "optimal": "Division-by-2 bit peel → `O(log n)` / `O(log n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    string binary = \"\";\n    if (n == 0) binary = \"0\";\n    while (n > 0) {\n        int t = n % 2;\n        binary += char('0' + t);\n        n /= 2;\n    }\n    // binary+=char('0'+t?)\n    reverse(binary.begin(), binary.end());\n\n    cout << binary << endl;\n}",
     "svg": "visuals/problems/bit-decimal-to-binary.svg",
     "card": "problems/bit-decimal-to-binary.md"
@@ -8006,6 +8331,11 @@
       ]
     },
     "id": 66,
+    "ladder": {
+      "brute": "Call `pow(2, k)` (floating-point!) at each bit",
+      "leap": "Carry integer `base <<= 1` or Horner's rule `dec = (dec << 1) | bit`",
+      "optimal": "Positional shift accumulation → `O(bits)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n//    int t=0,rev=0;\n//     while(n>0){\n//         t=n%10;\n//     rev=rev*2+t;\n//     n/=2; \n//    }\n//    cout<<rev;\nint dec=0, base=1;\nwhile(n>0){\n    int t=n%10;\n    dec+=t*base;\n    base*=2;\n    n/=10;\n    \n}\ncout<<dec;\n}",
     "svg": "visuals/problems/bit-binary-to-decimal.svg",
     "card": "problems/bit-binary-to-decimal.md"
@@ -8088,6 +8418,11 @@
       ]
     },
     "id": 67,
+    "ladder": {
+      "brute": "BFS deleting every char with huge `unordered_set<string>` dedup",
+      "leap": "2-pass DFS (forward `)`, backward `(`) skipping consecutive identical deletions",
+      "optimal": "Zero-set 2-pass pruned DFS → optimal minimal tree"
+    },
     "code": "class Solution {\npublic:\n    vector<string> removeInvalidParentheses(string s) {\n        vector<string> res;\n        forward(s, res, 0, 0);\n\n        return res;\n    }\n\nprivate:\n    void forward(string s, auto& res, int li, int lj) {\n        int bal = 0;\n\n        for (int i = li; i < s.length(); i++) {\n            bal += (s[i] == '(') - (s[i] == ')');\n\n            if (bal >= 0) continue;\n\n            for (int j = lj; j <= i; j++)\n                if (s[j] == ')' && (j == lj || s[j - 1] != ')'))\n                    forward(s.substr(0, j) + s.substr(j + 1), res, i, j);\n\n            return;\n        }\n\n        backward(s, res, s.length() - 1, s.length() - 1);\n    }\n\n    void backward(string s, auto& res, int ri, int rj) {\n        int bal = 0;\n\n        for (int i = ri; i >= 0; i--) {\n            bal += (s[i] == ')') - (s[i] == '(');\n\n            if (bal >= 0) continue;\n\n            for (int j = rj; j >= i; j--)\n                if (s[j] == '(' && (j == rj || s[j + 1] != '('))\n                    backward(s.substr(0, j) + s.substr(j + 1), res, i - 1,\n                             j - 1);\n\n            return;\n        }\n\n        res.push_back(s);\n    }\n};",
     "svg": "visuals/problems/lc-301-remove-invalid-parentheses.svg",
     "card": "problems/lc-301-remove-invalid-parentheses.md"
@@ -8184,6 +8519,11 @@
       ]
     },
     "id": 68,
+    "ladder": {
+      "brute": "Simulate incrementing `n - 1` elements step-by-step → `O(n · maxVal)` TLE",
+      "leap": "Invert frame of reference: `+1` to `n-1` elements == `-1` to 1 element!",
+      "optimal": "Sum excess above `min` → `O(n)` / `O(1)`"
+    },
     "code": "class Solution {\npublic:\n    int minMoves(vector<int>& nums) {\n       int ra=ranges::min(nums),moves = 0;\n        for (int x : nums) \n            moves+=x-ra;\n        return moves;\n    }\n};",
     "svg": "visuals/problems/lc-453-min-moves-equal-array.svg",
     "card": "problems/lc-453-min-moves-equal-array.md"
@@ -8266,6 +8606,11 @@
       ]
     },
     "id": 69,
+    "ladder": {
+      "brute": "Recursive string splitting finding balanced pivots → `O(n²)`",
+      "leap": "Push outer context on `'('`; combine `st.top() + max(2*res, 1)` on `')'`",
+      "optimal": "Context stack (or `O(1)` depth-bit sum) → `O(n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int scoreOfParentheses(string s) {\n        stack<int> st;      // stores scores of outer contexts\n        int res = 0;        // current inner score\n\n        for (char c : s) {\n            if (c == '(') {\n                st.push(res);\n                res = 0;\n            } else { // c == ')'\n                res = st.top() + max(res * 2, 1);\n                st.pop();\n            }\n        }\n\n        return res;\n    }\n};",
     "svg": "visuals/problems/lc-856-score-of-parentheses.svg",
     "card": "problems/lc-856-score-of-parentheses.md"
@@ -8377,6 +8722,11 @@
       ]
     },
     "id": 70,
+    "ladder": {
+      "brute": "Maintain explicit stack + slice primitive substrings → `O(n)` space",
+      "leap": "Track single `opened` depth counter skipping `0→1` and `1→0` boundary chars",
+      "optimal": "Depth-counter filter → `O(n)` / `O(1)` extra"
+    },
     "code": "class Solution {\npublic:\n    string removeOuterParentheses(string S) {\n       string res;\n        int opened = 0;\n        for (char c : S) {\n            if (c == '(' && opened++ > 0) res += c;\n            if (c == ')' && opened-- > 1) res += c;\n        }\n        return res;\n    }\n};",
     "svg": "visuals/problems/lc-1021-remove-outermost-parentheses.svg",
     "card": "problems/lc-1021-remove-outermost-parentheses.md"
@@ -8566,6 +8916,11 @@
       ]
     },
     "id": 71,
+    "ladder": {
+      "brute": "Run BFS/DFS or check entire row+col per server → `O(mn(m+n))`",
+      "leap": "Pre-tally `rowCount[i]` and `colCount[j]` in 1 pass, then O(1) check `> 1`",
+      "optimal": "Row/Col degree projection → `O(m · n)` / `O(m + n)`"
+    },
     "code": "class Solution {\npublic:\n    int countServers(vector<vector<int>>& grid) {\n        vector<int> Rows(grid.size());\n        vector<int> Col(grid[0].size());\n        \n        // Calculate row and column sums\n        for (int i = 0; i < grid.size(); i++) {\n            for (int j = 0; j < grid[0].size(); j++) {\n                Rows[i] += grid[i][j];\n                Col[j] += grid[i][j];\n            }\n        }\n        \n        int ans = 0;\n        for (int i = 0; i < grid.size(); i++) {\n            for (int j = 0; j < grid[0].size(); j++) {\n                if (grid[i][j] == 1 && (Rows[i] > 1 || Col[j] > 1)) {\n                    ans++;\n                }\n            }\n        }\n        return ans;\n    }\n};",
     "svg": "visuals/problems/lc-1267-count-servers-communicate.svg",
     "card": "problems/lc-1267-count-servers-communicate.md"
@@ -8663,6 +9018,11 @@
       ]
     },
     "id": 72,
+    "ladder": {
+      "brute": "Linear scan `products[]` on every item in `getBill` → `O(M · P)`",
+      "leap": "Pre-index `price[id] = cost` in `unordered_map` + `customers % n == 0` check",
+      "optimal": "Hash-indexed `Cashier` → `O(M)` per bill"
+    },
     "code": "class Cashier {\n    int n, discount, customers = 0;\n    unordered_map<int, int> price;\n\npublic:\n    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) : n(n), discount(discount) {\n        for (auto [id, cost] : views::zip(products, prices)) price[id] = cost;\n    }\n\n    double getBill(vector<int> product, vector<int> amount) {\n        customers++;\n        long long bill = 0;  // bill * 100 can be 2 * 10^10, too much for int\n        for (auto [id, count] : views::zip(product, amount)) bill += price[id] * count;\n        if (customers % n == 0) return bill * (100 - discount) / 100.0;\n        return bill;\n    }\n};",
     "svg": "visuals/problems/lc-1357-apply-discount-every-n-orders.svg",
     "card": "problems/lc-1357-apply-discount-every-n-orders.md"
@@ -8748,7 +9108,12 @@
       ]
     },
     "id": 73,
-    "code": "// class Solution {\n// public:\n// int mod=1000000007;\n//     int numOfSubarrays(vector<int>& arr) {\n//         // vector<int>vec;\n//         // for(int i=0;i<arr.size();i++){\n//         //    int sum=0;\n//         //     for(int j=i;j<=arr.size();j++){\n//         //         sum+=arr[j];\n//         //     }\n//         //     vec.push_back(sum);\n//         // }\n//         // int cnt=0;\n//         // for(auto it:vec){\n//         //     if(it%2!=0){\n//         //         cnt++;\n//         //     }\n//         // }\n//         // return cnt;\n//         long long sum=0;\n//         int odd=0;\n//         int even=0;\n//         long long ans=0;\n//         for(int i=0;i<arr.size();i++){\n//             sum+arr[i];\n\n//         if(sum%2==1){\n//             odd++;\n//             ans+=even+1;\n//         }else{\n//             even++;\n//             ans+=odd;\n//         }\n//         }\n//         return ans%mod;\n//     }\n// };\nclass Solution {\npublic:\n    int numOfSubarrays(vector<int>& arr) {\n        int sum=0;\n        int ans=0;\n         int e=1;\n         int o=0;\n        for(auto it:arr){\n          sum+=it;\n          if(sum%2){\n            o++;\n            ans+=e;\n          }else{\n            e++;\n            ans+=o;\n          }\n         ans=ans%1000000007;\n        }\n\n        return ans;\n    }\n};",
+    "ladder": {
+      "brute": "Test all `n(n+1)/2` subarray sums → `O(n²)` TLE",
+      "leap": "Odd sum ⇔ opposite prefix parities; count with 2 scalars `even=1, odd=0`",
+      "optimal": "Prefix parity buckets → `O(n)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 1524: Number of Sub-arrays With Odd Sum\n// Optimal O(n) time, O(1) space via prefix-sum parity buckets.\n// Subarray sum is odd iff prefix[r] and prefix[l-1] have opposite parity.\nclass Solution {\npublic:\n    int numOfSubarrays(const vector<int>& arr) {\n        constexpr int MOD = 1000000007;\n        long long ans = 0;\n        int prefixParity = 0;\n        int evenCount = 1; // Empty prefix sum 0 is even\n        int oddCount = 0;\n\n        for (int x : arr) {\n            prefixParity ^= (x & 1);\n            if (prefixParity) {\n                ans += evenCount;\n                oddCount++;\n            } else {\n                ans += oddCount;\n                evenCount++;\n            }\n        }\n        return static_cast<int>(ans % MOD);\n    }\n};",
     "svg": "visuals/problems/lc-1524-subarrays-with-odd-sum.svg",
     "card": "problems/lc-1524-subarrays-with-odd-sum.md"
   },
@@ -8834,6 +9199,11 @@
       ]
     },
     "id": 74,
+    "ladder": {
+      "brute": "Linear scan `k` servers cyclically per request → `O(n · k)` TLE",
+      "leap": "Busy min-heap releases servers into Free min-heap keyed by cyclic next-turn!",
+      "optimal": "Dual Min-Heaps (cyclic turn) → `O(n log k)` / `O(k)`"
+    },
     "code": "class Solution {\n    struct Job {\n        int at;  // the time its server frees up\n        int server;\n        auto operator<=>(const Job&) const = default;\n    };\n    template <class T> using MinHeap = priority_queue<T, vector<T>, greater<>>;\n\npublic:\n    vector<int> busiestServers(int k, vector<int>& arrival, vector<int>& load) {\n        vector<int> turns(k);\n        iota(turns.begin(), turns.end(), 0);  // at request 0, server x's next turn is x\n        MinHeap<int> free(greater<>{}, std::move(turns));  // each free server, keyed by its next turn\n\n        MinHeap<Job> busy;\n        vector<int> handled(k);\n        for (int i = 0; i < ssize(arrival); ++i) {\n            while (!busy.empty() && busy.top().at <= arrival[i]) {  // done by the arrival\n                int x = busy.top().server;\n                busy.pop();\n                free.push(i + (x - i % k + k) % k); \n            }\n            if (free.empty()) continue;  // none free: the request is dropped\n            int x = free.top() % k;\n            free.pop();\n            busy.push({arrival[i] + load[i], x});\n            ++handled[x];\n        }\n\n        int most = ranges::max(handled);\n        vector<int> ans;\n        for (int x = 0; x < k; ++x)\n            if (handled[x] == most) ans.push_back(x);\n        return ans;\n    }\n};",
     "svg": "visuals/problems/lc-1606-busiest-servers.svg",
     "card": "problems/lc-1606-busiest-servers.md"
@@ -8918,6 +9288,11 @@
       ]
     },
     "id": 75,
+    "ladder": {
+      "brute": "Scan all servers per task + tick clock by +1 → `O(m · n)` TLE",
+      "leap": "Dual min-heaps (`free` by weight, `busy` by freeAt); jump time if `free` empty",
+      "optimal": "Unified Dual Min-Heaps → `O((n+m) log n)` / `O(n)`"
+    },
     "code": "class Solution {\n    struct Server {\n        long long at;  \n        int weight, index;\n        auto operator<=>(const Server&) const = default;\n    };\n    using MinHeap = priority_queue<Server, vector<Server>, greater<>>;\n\npublic:\n    vector<int> assignTasks(vector<int>& servers, vector<int>& tasks) {\n        vector<Server> all;\n        for (int i = 0; i < ssize(servers); ++i) all.push_back({0, servers[i], i});\n        MinHeap free(greater<>{}, std::move(all));\n\n        MinHeap busy;\n        vector<int> ans;\n        for (int s = 0; s < ssize(tasks); ++s) {\n            while (!busy.empty() && busy.top().at <= s) { \n                auto [at, weight, index] = busy.top();\n                busy.pop();\n                free.push({0, weight, index});\n            }\n            MinHeap& from = free.empty() ? busy : free;  \n            auto [at, weight, index] = from.top();\n            from.pop();\n            busy.push({max<long long>(at, s) + tasks[s], weight, index});\n            ans.push_back(index);\n        }\n\n        return ans;\n    }\n};",
     "svg": "visuals/problems/lc-1882-process-tasks-using-servers.svg",
     "card": "problems/lc-1882-process-tasks-using-servers.md"
@@ -9035,6 +9410,11 @@
       ]
     },
     "id": 76,
+    "ladder": {
+      "brute": "Re-scan all `R` restrictions per request after tentative DSU union → `O(Q · R)`",
+      "leap": "Maintain `bitset<1000>` `friends` & `banned` per leader; test `(F[u] & B[v]).none()`!",
+      "optimal": "DSU + 64-bit word Bitset → `O(Q · n/64)`"
+    },
     "code": "class Solution {\npublic:\n    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {\n        vector<int> parent(n);\n        iota(parent.begin(), parent.end(), 0);\n        auto find = [&](int i) {\n            while (parent[i] != i) i = parent[i] = parent[parent[i]];\n            return i;\n        };\n\n        vector<bitset<1000>> friends(n), banned(n);  // friends[b]: the group of leader b, bit i is person i\n        for (int i = 0; i < n; i++) friends[i].set(i);\n        for (auto& restriction : restrictions) {  // banned[b]: everyone that group cannot take in\n            int x = restriction[0], y = restriction[1];\n            banned[x].set(y);\n            banned[y].set(x);\n        }\n\n        vector<bool> result;\n        for (auto& request : requests) {\n            int u = find(request[0]), v = find(request[1]);\n            bool ok = (friends[u] & banned[v]).none();  // nobody in one group is banned for the other\n            if (ok) {\n                parent[v] = u;  // the two groups join\n                friends[u] |= friends[v];\n                banned[u] |= banned[v];\n            }\n            result.push_back(ok);\n        }\n        return result;\n    }\n};",
     "svg": "visuals/problems/lc-2076-restricted-friend-requests.svg",
     "card": "problems/lc-2076-restricted-friend-requests.md"
@@ -9133,6 +9513,11 @@
       ]
     },
     "id": 77,
+    "ladder": {
+      "brute": "Find `lastA` and `firstB` separately or sort & compare → `O(n log n)`",
+      "leap": "Valid iff forbidden transition `\"ba\"` never appears (single `seenB` latch)",
+      "optimal": "Single-pass `seenB` scan → `O(n)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 2124: Check if All A's Appears Before All B's\n// Valid iff \"ba\" never occurs as a substring.\nclass Solution {\npublic:\n    bool checkString(const string& s) {\n        bool seenB = false;\n        for (char c : s) {\n            if (c == 'b') {\n                seenB = true;\n            } else if (seenB) {\n                return false;\n            }\n        }\n        return true;\n    }\n};",
     "svg": "visuals/problems/lc-2124-all-as-before-bs.svg",
     "card": "problems/lc-2124-all-as-before-bs.md"
@@ -9229,6 +9614,11 @@
       ]
     },
     "id": 78,
+    "ladder": {
+      "brute": "Convert giant digit chunks to integers (overflows 64-bit!)",
+      "leap": "Sum `s[j] - '0'` directly per stride-`k` chunk and build next string",
+      "optimal": "Chunk-and-compress loop → `O(n)` / `O(n)`"
+    },
     "code": "class Solution {\npublic:\n    string digitSum(string s, int k) {\n        while (s.length() > k) {\n            string next = \"\";\n            for (int i = 0; i < s.length(); i += k) {\n                int sum = 0;\n                for (int j = i; j < s.length() && j < i + k; j++)\n                    sum += s[j] - '0';\n                next += to_string(sum);\n            }\n            s = next;\n        }\n        return s;\n    }\n};",
     "svg": "visuals/problems/lc-2243-digit-sum-of-string.svg",
     "card": "problems/lc-2243-digit-sum-of-string.md"
@@ -9317,6 +9707,11 @@
       ]
     },
     "id": 79,
+    "ladder": {
+      "brute": "Messy multi-month calendar if/else branches",
+      "leap": "Project `MM-DD` to scalar day `1..365` and take `max(0, min(b,d) - max(a,c) + 1)`",
+      "optimal": "1D day projection + overlap → `O(1)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countDaysTogether(string a, string b, string c, string d) {\n        return max(0, min(dayOfYear(b), dayOfYear(d)) - max(dayOfYear(a), dayOfYear(c)) + 1);\n    }\n\n    int dayOfYear(const string& s) {\n        int m = (s[0] - '0') * 10 + (s[1] - '0');\n        int q = (s[3] - '0') * 10 + (s[4] - '0');\n        return (275 * m) / 9 - 30 - 2 * ((m + 9) / 12) + q;\n    }\n};",
     "svg": "visuals/problems/lc-2409-count-days-spent-together.svg",
     "card": "problems/lc-2409-count-days-spent-together.md"
@@ -9401,6 +9796,11 @@
       ]
     },
     "id": 80,
+    "ladder": {
+      "brute": "Recompute semi-palindrome cost inside every DP transition → `O(k · n⁴)` TLE",
+      "leap": "Decouple: precompute `cost[i][j]` over divisors `d | L`, then 1D rolling K-partition DP",
+      "optimal": "Divisor peel + rolling DP → `O(n³ log n + k·n²)`"
+    },
     "code": "class Solution {\npublic:\n    int minimumChanges(string s, int k) {\n        int n = s.size(), inf = INT_MAX / 2;\n        auto peel = [&](int i, int j, int d) {  // s[i:j] in blocks of d: the outer pair of blocks, then the inside\n            int changes = 0;\n            for (; j - i > d; i += d, j -= d)\n                for (int t = 0; t < d; ++t)\n                    changes += s[i + t] != s[j - d + t];\n            return changes;\n        };\n\n        vector cost(n + 1, vector(n + 1, inf));  // cost[i][j]: changes to make s[i:j] a semi-palindrome\n        for (int d = 1; 2 * d <= n; ++d)\n            for (int length = 2 * d; length <= n; length += d)  // every length that d divides, with d < length\n                for (int i = 0, j = length; j <= n; ++i, ++j)\n                    cost[i][j] = min(cost[i][j], peel(i, j, d));\n\n        vector best(n + 1, inf);  // best[j]: the fewest changes for s[:j] cut into the pieces placed so far\n        best[0] = 0;\n        auto extend = [&](int j) {  // the newest piece s[i:j] starts at an old cut i and gets at least 2 letters\n            return ranges::min(views::iota(0, j - 1) | views::transform([&](int i) { return best[i] + cost[i][j]; }));\n        };\n        for (int pieces = 1; pieces < k; ++pieces) {  // every piece but the last\n            vector next(n + 1, inf);\n            for (int j = 2 * pieces; j <= n - 2 * (k - pieces); ++j)  // 2 letters for each piece, placed or still to come\n                next[j] = extend(j);\n            swap(best, next);\n        }\n        return extend(n);  // the last piece ends at n\n    }\n};",
     "svg": "visuals/problems/lc-2911-k-semi-palindromes.svg",
     "card": "problems/lc-2911-k-semi-palindromes.md"
@@ -9479,6 +9879,11 @@
       ]
     },
     "id": 81,
+    "ladder": {
+      "brute": "DP over even prefix cuts & target bit (`0`/`1`) → `O(n)` space",
+      "leap": "Every even uniform partition breaks into independent 2-char pairs!",
+      "optimal": "Pair-chunk mismatch count → `O(n)` / `O(1)`"
+    },
     "code": "class Solution {\npublic:\n    int minChanges(string s) {\n        return ranges::count_if(s | views::chunk(2), [](auto pair) { return pair[0] != pair[1]; });\n    }\n};",
     "svg": "visuals/problems/lc-2914-binary-string-beautiful.svg",
     "card": "problems/lc-2914-binary-string-beautiful.md"
@@ -9561,7 +9966,12 @@
       ]
     },
     "id": 82,
-    "code": "// class Solution {\n// public:\n//     int n;\n//     int findMethod(vector<int>)\n//     int solve(int i,int inc,vector<int>& nums){\n//         int cur=nums[i]+inc;\n//         int len=1;\n//         //1st option= find(curval+1)\n//         int j=findMethod(nums,i+1,cur+1);\n//         if(j!=-1){\n//             len=max(len,1+solve(j,0,nums));\n//         }\n//         // option 2 find(curval) and then  inc by 1\n//          int j=findMethod(nums,i+1,cur+1);\n//         if(j!=-1){\n//             len=max(len,1+solve(j,1,nums));\n//         }\n//         return result;\n//     }\n//     int maxSelectedElements(vector<int>& nums) {\n//          n=nums.size();\n//         int result=1;\n//         for(int i=0;i<n;i++){\n//             result=max({result, solve(i,0,nums),solve(i,1,nums)});\n//         }\n//         return result;\n//     }\n// };\n\n\n\nclass Solution {\npublic:\n    int n;\n    vector<vector<int>> dp;\n\n    // Find first index >= start where nums[index] == target\n    int findMethod(vector<int>& nums, int start, int target) {\n        int lo = start, hi = n;\n\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n\n            if (nums[mid] < target) {\n                lo = mid + 1;\n            }\n            else {\n                hi = mid;\n            }\n        }\n\n        if (lo < n && nums[lo] == target) {\n            return lo;\n        }\n\n        return -1;\n    }\n\n    int maxSelectedElements(vector<int>& nums) {\n\n        n = nums.size();\n\n        sort(nums.begin(), nums.end());\n\n        dp.assign(n + 1, vector<int>(2, 0));\n\n        int result = 1;\n\n        for (int i = n - 1; i >= 0; i--) {\n\n            for (int inc = 0; inc <= 1; inc++) {\n\n                int currVal = nums[i] + inc;\n                int len = 1;\n\n                // Option 1: Find currVal + 1\n                int j = findMethod(nums, i + 1, currVal + 1);\n\n                if (j != -1) {\n                    len = max(len, 1 + dp[j][0]);\n                }\n\n                // Option 2: Find currVal, then increment it\n                j = findMethod(nums, i + 1, currVal);\n\n                if (j != -1) {\n                    len = max(len, 1 + dp[j][1]);\n                }\n\n                dp[i][inc] = len;\n\n                result = max(result, len);\n            }\n        }\n\n        return result;\n    }\n};",
+    "ladder": {
+      "brute": "Backtracking `0/+1` choices → `O(2ⁿ)`, or 2D index+binary-search DP",
+      "leap": "Sort `nums`; update `dp[x+1] = dp[x]+1` BEFORE `dp[x] = dp[x-1]+1`",
+      "optimal": "Sort + Value-Chain DP → `O(n log n)` / `O(n)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 3041: Maximize Consecutive Elements in an Array After Modification\n// Optimal O(n log n) time, O(n) space: Sort + Value-Chain DP.\n// Update dp[x + 1] BEFORE dp[x] so the same element cannot extend both chains at once!\nclass Solution {\npublic:\n    int maxSelectedElements(vector<int>& nums) {\n        sort(nums.begin(), nums.end());\n        unordered_map<int, int> dp;\n        int best = 1;\n\n        for (int x : nums) {\n            int lenPlus1 = dp[x] + 1;     // Option A: bump x -> x + 1\n            int lenStay  = dp[x - 1] + 1; // Option B: keep x as x\n            dp[x + 1] = max(dp[x + 1], lenPlus1);\n            dp[x]     = max(dp[x], lenStay);\n            best = max({best, dp[x], dp[x + 1]});\n        }\n        return best;\n    }\n};",
     "svg": "visuals/problems/lc-3041-max-consecutive-after-modification.svg",
     "card": "problems/lc-3041-max-consecutive-after-modification.md"
   },
@@ -9664,6 +10074,11 @@
       ]
     },
     "id": 83,
+    "ladder": {
+      "brute": "Full game-tree minimax recursion (unnecessary — 0 choices!)",
+      "leap": "Moves are forced (`10,9,8,...`); Alice wins iff total moves is ODD",
+      "optimal": "Forced-move parity loop → `O(1)` (≤10 steps)"
+    },
     "code": "class Solution {\npublic:\n    bool canAliceWin(int n) {\n         int total = 0, moves = 0;\n        for (int remove = 10; remove >= 1; remove--) {\n            total += remove;\n            if (total > n) break;\n            moves++;\n        }\n\n        return moves % 2 == 1;\n        \n    }\n};",
     "svg": "visuals/problems/lc-3360-stone-removal-game.svg",
     "card": "problems/lc-3360-stone-removal-game.md"
@@ -9747,6 +10162,11 @@
       ]
     },
     "id": 84,
+    "ladder": {
+      "brute": "Re-sum every `[i..j]` slice from scratch → `O(n³)`",
+      "leap": "Accumulate running `sum` per start `i` and break as soon as `len > r`",
+      "optimal": "Bounded running sweep → `O(n · r)` / `O(1)`"
+    },
     "code": "class Solution {\npublic:\n    int minimumSumSubarray(vector<int>& nums, int l, int r) {\n        // int sum=0;\n\n        // for(int i=l;i<=r;i++){\n        //     sum+=nums[i];\n        // }\n        // int preSum=0;\n        // for(int i=0;i<nums.size();i++){\n        //     preSum=0;\n        //     for(int j=i+1;j<=nums.size()-1;j++){\n        //         preSum+=nums[j];\n        //         if(preSum==sum) return 1;\n        //     }\n        // }\n        // return -1;\n\n        int n=nums.size();\n        int ans=INT_MAX;\n        for(int i=0;i<n;i++){\n            int sum=0;\n            for(int j=i;j<n;j++){\n                sum+=nums[j];\n                int len=j-i+1;\n                if(len>=l && len<=r &&sum>0){\n                    ans=min(ans,sum);\n                }\n                if(len>r)   break;\n            }\n        }\n        return ans==INT_MAX ?-1:ans;\n    }\n};",
     "svg": "visuals/problems/lc-3364-min-positive-sum-subarray.svg",
     "card": "problems/lc-3364-min-positive-sum-subarray.md"
@@ -9839,6 +10259,11 @@
       ]
     },
     "id": 85,
+    "ladder": {
+      "brute": "Compute `prod`, `gcd`, `lcm` over all subarrays (64-bit overflow trap!)",
+      "leap": "For `len >= 3`, `prod == gcd*lcm` ⇔ pairwise coprime (`gcd(prod, x) == 1`)!",
+      "optimal": "Coprime sliding window → `O(n log M)` / `O(1)`"
+    },
     "code": "class Solution {\npublic:\n    int maxLength(vector<int>& nums) {\n    //    for(int i=0;i<nums.size();i++){\n    //     for(int j=i;j<nums.size();j++){\n    //         prod[i]+=lcm(arr[i])\n    //     }\n    //    } \n    int best=2, left=0, product=1;\n    for(int right=0;right<ssize(nums);right++){\n        int x=nums[right];\n        while(gcd(product,x)>1)\n            product/=nums[left++];\n            product*=x;\n            best=max(best,right-left+1);\n\n    }\n    return best;\n    }\n};",
     "svg": "visuals/problems/lc-3411-max-subarray-equal-products.svg",
     "card": "problems/lc-3411-max-subarray-equal-products.md"
@@ -9940,6 +10365,11 @@
       ]
     },
     "id": 86,
+    "ladder": {
+      "brute": "Recursive 3-way branching → `O(3ⁿ)` TLE, or full `dp[n]` array",
+      "leap": "Only next 3 steps matter → roll 3 scalars `a, b, c` with `+1, +4, +9`",
+      "optimal": "Rolling 3-state DP → `O(n)` / `O(1)`"
+    },
     "code": "class Solution {\npublic:\n    int climbStairs(int n, vector<int>& costs) {\n        costs.insert(costs.begin(), 0);\n        int a = costs[n], b = INT_MAX / 2, c = INT_MAX / 2; \n        for (int i = n - 1; i >= 0; --i) {\n            int cur = costs[i] + min({a + 1, b + 4, c + 9}); \n            c = b, b = a, a = cur;\n        }\n        return a;\n    }\n};",
     "svg": "visuals/problems/lc-3693-climbing-stairs-ii.svg",
     "card": "problems/lc-3693-climbing-stairs-ii.md"
@@ -10036,7 +10466,12 @@
       ]
     },
     "id": 87,
-    "code": "class Solution {\npublic:\n    long long minimumCost(int cost1, int cost2, int costBoth, int need1, int need2) {\n        long long min, max, ans;\n        min = fmin(need1, need2);\n        max = fmax(need1, need2);\n        ans = (long long) need1 * cost1 + (long long) need2 * cost2;\n        ans  = fmin(ans, (long long)min * costBoth + (long long) (need1 - min) * cost1 + (long long) (need2 - min) * cost2);\n        ans = fmin(ans, (long long) max * costBoth);\n        return ans;\n    }\n};",
+    "ladder": {
+      "brute": "Loop over `b = 0..max(need1,need2)` bundles → `O(10⁹)` TLE",
+      "leap": "Piecewise-linear cost hits its minimum at one of 3 vertices: `{0, min, max}`",
+      "optimal": "3-corner exact `long long` math → `O(1)` / `O(1)`"
+    },
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// LeetCode 3789: Minimum Cost to Acquire Required Items\n// Exact 64-bit integer arithmetic across the 3 linear-program vertices (0, min, max bundles).\nclass Solution {\npublic:\n    long long minimumCost(int cost1, int cost2, int costBoth, int need1, int need2) {\n        long long n1 = need1, n2 = need2;\n        long long c1 = cost1, c2 = cost2, cb = costBoth;\n        long long common = min(n1, n2);\n        long long peak = max(n1, n2);\n\n        long long allSingles = n1 * c1 + n2 * c2;\n        long long mixBundles = common * cb + (n1 - common) * c1 + (n2 - common) * c2;\n        long long allBundles = peak * cb;\n\n        return min({allSingles, mixBundles, allBundles});\n    }\n};",
     "svg": "visuals/problems/lc-3789-min-cost-acquire-items.svg",
     "card": "problems/lc-3789-min-cost-acquire-items.md"
   },
@@ -10111,6 +10546,11 @@
       ]
     },
     "id": 88,
+    "ladder": {
+      "brute": "Hash all `O(n²)` substrings → `O(n³)` TLE (or risky collision-prone rolling hash)",
+      "leap": "Binary search monotonic length `L` + exact KMR overlapping `2^k`-block IDs!",
+      "optimal": "KMR doubling + BS on length → `O(n log n)`"
+    },
     "code": "class Solution {\npublic:\n    int smallestUniqueSubarray(vector<int>& nums) {\n        int n = nums.size();\n        vector<vector<int>> names{nums};  \n        for (int half = 1; 2 * half <= n; half *= 2) {  \n            unordered_map<long long, int> ids;  \n            vector<int> whole;\n            for (auto [a, b] : views::zip(names.back(), names.back() | views::drop(half)))\n                whole.push_back(ids.try_emplace((long long)a << 32 | b, ids.size()).first->second);\n            names.push_back(std::move(whole));\n        }\n\n        auto found = [&](int length) {  \n            int k = bit_width((unsigned)length) - 1;  \n            unordered_map<long long, int> count;\n            for (auto [a, b] : views::zip(names[k], names[k] | views::drop(length - (1 << k))))\n                count[(long long)a << 32 | b]++;\n            return ranges::any_of(count, [](auto& entry) { return entry.second == 1; });\n        };\n\n        return *ranges::partition_point(views::iota(1, n), not_fn(found));\n    }\n};",
     "svg": "visuals/problems/lc-3934-smallest-unique-subarray.svg",
     "card": "problems/lc-3934-smallest-unique-subarray.md"
@@ -10199,6 +10639,11 @@
       ]
     },
     "id": 89,
+    "ladder": {
+      "brute": "Unbounded + 0/1 mixed DP over all items × copies → TLE",
+      "leap": "Sieve multiple gains `O(M log M)`, seed `best[m] = m / cheapest`, prune & run 0/1 knapsack",
+      "optimal": "Sieve + baseline 0/1 Knapsack → `O(M log M + N·B)`"
+    },
     "code": "class Solution {\npublic:\n    int maximumSaleItems(vector<vector<int>>& items, int budget) {\n        auto factors = items | views::transform([](auto& item) { return item[0]; });\n        auto prices = items | views::transform([](auto& item) { return item[1]; });\n        int top = ranges::max(factors);\n        vector<int> have(top + 1), gains(top + 1);  // have[f]: items with factor f\n        for (int factor : factors) have[factor]++;\n        for (int factor = 1; factor <= top; factor++)  // every factor-th cell is a multiple\n            gains[factor] = ranges::fold_left(have | views::drop(factor) | views::stride(factor), 0, plus{});\n\n        int cheapest = ranges::min(prices);\n        vector<int> best(budget + 1);  // no first copies yet: everything goes to the cheapest item\n        for (int money = 0; money <= budget; money++) best[money] = money / cheapest;\n        for (auto& item : items) {\n            int factor = item[0], price = item[1];\n            if (int gain = gains[factor]; gain > price / cheapest)  // else the same money buys as many copies of the cheapest item\n                for (int money = budget; money >= price; money--)  // backwards: one first copy per item\n                    best[money] = max(best[money], best[money - price] + gain);\n        }\n        return best[budget];\n    }\n};",
     "svg": "visuals/problems/lc-3946-max-sale-items-i.svg",
     "card": "problems/lc-3946-max-sale-items-i.md"
@@ -10313,6 +10758,11 @@
       ]
     },
     "id": 90,
+    "ladder": {
+      "brute": "0/1 Knapsack over `budget = 10⁹` → OOM & TLE!",
+      "leap": "Each bonus buys 2 items for `p` — beats `minP` iff `p <= 2 * minP`! Sort & take greedily",
+      "optimal": "Sieve + Greedy `p <= 2*minP` → `O(n log n)` / `O(n)`"
+    },
     "code": "class Solution {\npublic:\n    int maximumSaleItems(vector<vector<int>>& items, int budget) {\n        int n = items.size();\n        vector<int> cnt(n + 1, 0);\n        for (auto& it : items) cnt[it[0]]++;\n        vector<int> mult(n + 1, 0);\n        for (int f = 1; f <= n; f++) {\n            for (int m = f; m <= n; m += f) mult[f] += cnt[m];\n        }\n        int minP = INT_MAX;\n        vector<pair<int, int>> cand;\n        for (auto& it : items) {\n            int f = it[0], p = it[1];\n            minP = min(minP, p);\n            int g = mult[f] - 1;\n            if (g > 0) cand.emplace_back(p, g);\n        }\n        sort(cand.begin(), cand.end());\n        long long spent = 0, total = 0, B = budget;\n        for (auto& [p, g] : cand) {\n            if (p > 2LL * minP) break;\n            long long can = min((long long)g, (B - spent) / p);\n            total += can * 2;\n            spent += can * p;\n        }\n        total += (B - spent) / minP;\n        return (int)total;\n    }\n};",
     "svg": "visuals/problems/lc-3947-max-sale-items-ii.svg",
     "card": "problems/lc-3947-max-sale-items-ii.md"
@@ -10413,6 +10863,11 @@
       ]
     },
     "id": 91,
+    "ladder": {
+      "brute": "Subtraction Euclid `gcd(a-b, b)` → `O(max(a,b))` TLE on `(10⁹, 1)`",
+      "leap": "Replace repeated subtraction with modulo `gcd(b, a % b)`",
+      "optimal": "Modulo Euclidean GCD → `O(log min(a,b))` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\nvoid cntdigit(int n){\n    int cnt=0;\n    while(n>0){\n        cnt++;\n        n/=10;\n    }\n    cout<<\"count is=\"<<cnt;\n}\nvoid revreeseNumber(int n){\n    int rev=0,dig=0;\n    while(n>0){\n        dig=n%10;\n        rev=rev*10+dig;\n        n/=10;\n    }\n    cout<<\"reverse of the number is:-\"<<rev;\n}\nvoid palindrome(int n){\n        int rev=0,dig=0;\n        int temp=n;\n    while(n>0){\n        dig=n%10;\n        rev=rev*10+dig;\n        n/=10;\n    }\n    if(rev==temp){\n        cout<<\"Palindrome\"<<endl;\n    }else{\n        cout<<\"No Plaindrome\"<<endl;\n    }\n}\nint GCDD(int n1, int n2){\n    if(n1==0)   return n2;\n    if(n2==0)   return n1;\n    if(n1>n2)   return GCDD(n1%n2,n2);\n    else        return GCDD(n1,n2%n1);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin>>n;\n    // cntdigit(n);\n    // revreeseNumber(n);\n    // palindrome(n);\n    int n2=10;\n    \n    cout<<\"GCD is=\"<<GCDD(n,n2);\n   \n    \n    return 0;\n}",
     "svg": "visuals/problems/cpp-basics-digits-palindrome-gcd.svg",
     "card": "problems/cpp-basics-digits-palindrome-gcd.md"
@@ -10509,6 +10964,11 @@
       ]
     },
     "id": 92,
+    "ladder": {
+      "brute": "For each query scan full array → `O(n · Q)`",
+      "leap": "Pre-tally frequencies once into hash buckets for O(1) lookup",
+      "optimal": "`unordered_map` tally → `O(n)` / `O(k)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin>>n;\n    unordered_map<int,int>mpp;\n    vector<int>vec(n);\n    for(int i=0;i<n;i++){\n        cin>>vec[i];\n    }\n    for(int i=0;i<n;i++){\n        mpp[vec[i]]++;\n    }\n    for(auto it:mpp){\n        cout<<it.first<<\",\"<<it.second<<\"\\n\";\n    }\n\n\n    return 0;\n}",
     "svg": "visuals/problems/cpp-basics-frequency-hashing.svg",
     "card": "problems/cpp-basics-frequency-hashing.md"
@@ -10598,6 +11058,11 @@
       ]
     },
     "id": 93,
+    "ladder": {
+      "brute": "Hand-rolling linked lists, heaps, & trees from scratch",
+      "leap": "Pick the exact STL backing structure matching your dominant op",
+      "optimal": "35 STL primitives → `O(1)` / `O(log n)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    /* ============================================================\n       1. PAIR\n       ============================================================ */\n\n    pair<int, int> p = {1, 2};\n\n    cout << p.first << \" \" << p.second << '\\n';\n\n    pair<int, pair<int, int>> nested = {1, {2, 3}};\n\n    cout << nested.first << '\\n';         // 1\n    cout << nested.second.first << '\\n';  // 2\n    cout << nested.second.second << '\\n'; // 3\n\n\n    /* ============================================================\n       2. VECTOR\n       Dynamic Array\n       Random Access: O(1)\n       push_back: Amortized O(1)\n       ============================================================ */\n\n    vector<int> vec;\n\n    vec.push_back(10);\n    vec.push_back(20);\n\n    // Constructs directly inside vector\n    vec.emplace_back(30);\n\n    cout << vec[0] << '\\n';\n    cout << vec.at(1) << '\\n';\n\n    cout << vec.front() << '\\n';\n    cout << vec.back() << '\\n';\n\n    cout << vec.size() << '\\n';\n    cout << vec.capacity() << '\\n';\n\n    vec.pop_back();\n\n    vec.empty();\n\n    // Insert\n    vec.insert(vec.begin(), 5);\n\n    // Erase one element\n    vec.erase(vec.begin());\n\n    // Erase range [first, last)\n    // vec.erase(vec.begin(), vec.begin() + 2);\n\n    // Copy vector\n    vector<int> v2(vec);\n\n    // Resize\n    vec.resize(10);\n\n    // Reserve memory\n    vec.reserve(100);\n\n    // Remove everything\n    vec.clear();\n\n    // Iterators\n    for (auto it = v2.begin(); it != v2.end(); ++it) {\n        cout << *it << \" \";\n    }\n\n    cout << '\\n';\n\n    // Reverse iterator\n    for (auto it = v2.rbegin(); it != v2.rend(); ++it) {\n        cout << *it << \" \";\n    }\n\n    cout << '\\n';\n\n\n    /* ============================================================\n       3. LIST\n       Internally: Doubly Linked List\n\n       insert/delete: O(1) when iterator known\n       random access NOT supported\n       ============================================================ */\n\n    list<int> ls;\n\n    ls.push_back(10);\n    ls.push_front(20);\n\n    ls.emplace_back(30);\n    ls.emplace_front(40);\n\n    cout << ls.front() << '\\n';\n    cout << ls.back() << '\\n';\n\n    ls.pop_front();\n    ls.pop_back();\n\n    auto listIt = ls.begin();\n\n    ls.insert(listIt, 100);\n    ls.erase(listIt);\n\n    ls.reverse();\n\n    ls.sort();\n\n    ls.unique(); // removes consecutive duplicates\n\n    ls.clear();\n\n\n    /* ============================================================\n       4. FORWARD_LIST\n       Internally: Singly Linked List\n       ============================================================ */\n\n    forward_list<int> fl;\n\n    fl.push_front(10);\n    fl.push_front(20);\n\n    fl.emplace_front(30);\n\n    fl.pop_front();\n\n    fl.insert_after(fl.begin(), 50);\n\n    fl.erase_after(fl.begin());\n\n\n    /* ============================================================\n       5. DEQUE\n       Double Ended Queue\n\n       insertion/deletion from BOTH ends\n       ============================================================ */\n\n    deque<int> dq;\n\n    dq.push_back(10);\n    dq.push_front(20);\n\n    dq.emplace_back(30);\n    dq.emplace_front(40);\n\n    cout << dq.front() << '\\n';\n    cout << dq.back() << '\\n';\n\n    dq.pop_front();\n    dq.pop_back();\n\n    // Unlike list, deque supports random access\n    cout << dq[0] << '\\n';\n\n    dq.clear();\n\n\n    /* ============================================================\n       6. STACK\n       LIFO\n       Last In First Out\n       ============================================================ */\n\n    stack<int> stk;\n\n    stk.push(10);\n    stk.push(20);\n    stk.emplace(30);\n\n    cout << stk.top() << '\\n';\n\n    stk.pop();\n\n    cout << stk.size() << '\\n';\n\n    cout << stk.empty() << '\\n';\n\n\n    /* ============================================================\n       7. QUEUE\n       FIFO\n       First In First Out\n       ============================================================ */\n\n    queue<int> q;\n\n    q.push(10);\n    q.push(20);\n    q.emplace(30);\n\n    cout << q.front() << '\\n';\n    cout << q.back() << '\\n';\n\n    q.pop();\n\n    cout << q.size() << '\\n';\n    cout << q.empty() << '\\n';\n\n\n    /* ============================================================\n       8. PRIORITY QUEUE\n       Default = MAX HEAP\n       ============================================================ */\n\n    priority_queue<int> maxHeap;\n\n    maxHeap.push(10);\n    maxHeap.push(50);\n    maxHeap.push(20);\n\n    cout << maxHeap.top() << '\\n'; // 50\n\n    maxHeap.pop();\n\n\n    // MIN HEAP\n\n    priority_queue<\n        int,\n        vector<int>,\n        greater<int>\n    > minHeap;\n\n    minHeap.push(10);\n    minHeap.push(50);\n    minHeap.push(20);\n\n    cout << minHeap.top() << '\\n'; // 10\n\n\n    /* ============================================================\n       9. SET\n       Sorted + Unique\n\n       Usually Red-Black Tree\n\n       insert  O(log n)\n       erase   O(log n)\n       find    O(log n)\n       ============================================================ */\n\n    set<int> st;\n\n    st.insert(10);\n    st.insert(30);\n    st.insert(20);\n\n    st.emplace(40);\n\n    // Duplicate ignored\n    st.insert(10);\n\n    auto setIt = st.find(20);\n\n    if (setIt != st.end()) {\n        cout << \"Found\\n\";\n    }\n\n    st.erase(20);\n\n    int cnt = st.count(10); // 0 or 1\n\n    // First element >= 20\n    auto lb = st.lower_bound(20);\n\n    // First element > 20\n    auto ub = st.upper_bound(20);\n\n    cout << st.size() << '\\n';\n\n    st.clear();\n\n\n    /* ============================================================\n       10. MULTISET\n       Sorted but DUPLICATES allowed\n       ============================================================ */\n\n    multiset<int> ms;\n\n    ms.insert(10);\n    ms.insert(10);\n    ms.insert(10);\n    ms.insert(20);\n\n    cout << ms.count(10) << '\\n'; // 3\n\n    // WARNING:\n    // removes ALL occurrences of 10\n    ms.erase(10);\n\n    ms.insert(10);\n    ms.insert(10);\n\n    // Remove only ONE occurrence\n    auto msIt = ms.find(10);\n\n    if (msIt != ms.end()) {\n        ms.erase(msIt);\n    }\n\n\n    /* ============================================================\n       11. UNORDERED_SET\n       Hash Table\n\n       Unique but NOT sorted\n\n       Average:\n       insert/find/erase = O(1)\n\n       Worst case = O(n)\n       ============================================================ */\n\n    unordered_set<int> us;\n\n    us.insert(10);\n    us.insert(20);\n    us.emplace(30);\n\n    us.find(10);\n\n    us.erase(20);\n\n    us.count(30);\n\n    // NO:\n    // lower_bound()\n    // upper_bound()\n\n\n    /* ============================================================\n       12. MAP\n       key -> value\n\n       Keys sorted + unique\n\n       Usually Red-Black Tree\n       O(log n)\n       ============================================================ */\n\n    map<int, int> mp;\n\n    mp[1] = 100;\n    mp[2] = 200;\n\n    mp.insert({3, 300});\n\n    mp.emplace(4, 400);\n\n    cout << mp[1] << '\\n';\n\n    // IMPORTANT:\n    // [] inserts key if it doesn't exist\n    cout << mp[100];\n\n    // find() doesn't insert\n    auto mapIt = mp.find(2);\n\n    if (mapIt != mp.end()) {\n        cout << mapIt->first << \" \"\n             << mapIt->second << '\\n';\n    }\n\n    mp.erase(2);\n\n    mp.count(3);\n\n    auto mapLB = mp.lower_bound(3);\n    auto mapUB = mp.upper_bound(3);\n\n\n    /* ============================================================\n       13. MAP WITH COMPLEX VALUE\n       ============================================================ */\n\n    map<int, pair<int, int>> mpair;\n\n    mpair.insert({33, {12, 34}});\n\n    cout << mpair[33].first << '\\n';\n    cout << mpair[33].second << '\\n';\n\n\n    /* ============================================================\n       14. MULTIMAP\n       Sorted keys + DUPLICATE keys\n       ============================================================ */\n\n    multimap<int, string> mmap;\n\n    mmap.insert({1, \"Yash\"});\n    mmap.insert({1, \"Rana\"});\n    mmap.insert({2, \"C++\"});\n\n    cout << mmap.count(1) << '\\n';\n\n    // Get range containing key = 1\n    auto range = mmap.equal_range(1);\n\n    for (auto it = range.first;\n         it != range.second;\n         ++it) {\n\n        cout << it->second << '\\n';\n    }\n\n\n    /* ============================================================\n       15. UNORDERED_MAP\n       Hash Table\n\n       Average insert/find/erase = O(1)\n       Worst = O(n)\n\n       NOT sorted\n       ============================================================ */\n\n    unordered_map<int, string> ump;\n\n    ump[1] = \"Yash\";\n\n    ump.insert({2, \"C++\"});\n\n    ump.emplace(3, \"Compiler\");\n\n    auto umpIt = ump.find(2);\n\n    if (umpIt != ump.end()) {\n        cout << umpIt->second << '\\n';\n    }\n\n    ump.erase(2);\n\n    ump.count(1);\n\n\n    /* ============================================================\n       16. ARRAY\n       Fixed-size STL array\n       ============================================================ */\n\n    array<int, 5> arr = {5, 2, 8, 1, 3};\n\n    cout << arr[0] << '\\n';\n    cout << arr.at(1) << '\\n';\n\n    cout << arr.front() << '\\n';\n    cout << arr.back() << '\\n';\n\n    cout << arr.size() << '\\n';\n\n    arr.fill(10);\n\n\n    /* ============================================================\n       17. STRING\n       ============================================================ */\n\n    string s = \"Yash\";\n\n    s.push_back('!');\n    s.pop_back();\n\n    s += \" Rana\";\n\n    cout << s.length() << '\\n';\n    cout << s.size() << '\\n';\n\n    // substring\n    string sub = s.substr(0, 4);\n\n    // find\n    size_t pos = s.find(\"Rana\");\n\n    if (pos != string::npos) {\n        cout << pos << '\\n';\n    }\n\n    s.insert(4, \"want\");\n\n    s.erase(4, 4);\n\n    s.replace(0, 4, \"YASH\");\n\n    // Convert string -> int\n    int number = stoi(\"123\");\n\n    // int -> string\n    string numberString = to_string(123);\n\n\n    /* ============================================================\n       18. ITERATORS\n       ============================================================ */\n\n    vector<int> nums = {1, 2, 3, 4, 5};\n\n    auto beginIt = nums.begin();\n\n    auto endIt = nums.end();\n\n    // end() points AFTER last element\n\n    cout << *beginIt << '\\n';\n\n    beginIt++;\n\n    cout << *beginIt << '\\n';\n\n    // Constant iterators\n    auto cit = nums.cbegin();\n\n    // Reverse\n    auto rit = nums.rbegin();\n\n\n    /* ============================================================\n       19. SORT\n       ============================================================ */\n\n    vector<int> values = {5, 2, 8, 1, 3};\n\n    sort(values.begin(), values.end());\n\n    // descending\n\n    sort(\n        values.begin(),\n        values.end(),\n        greater<int>()\n    );\n\n\n    /* ============================================================\n       20. CUSTOM SORT / LAMBDA\n       ============================================================ */\n\n    vector<pair<int, int>> vp = {\n        {1, 5},\n        {2, 3},\n        {3, 8}\n    };\n\n    sort(\n        vp.begin(),\n        vp.end(),\n        [](const auto& a, const auto& b) {\n\n            return a.second < b.second;\n        }\n    );\n\n\n    /* ============================================================\n       21. REVERSE\n       ============================================================ */\n\n    reverse(values.begin(), values.end());\n\n\n    /* ============================================================\n       22. MAX / MIN\n       ============================================================ */\n\n    int a = 10;\n    int b = 20;\n\n    cout << max(a, b) << '\\n';\n    cout << min(a, b) << '\\n';\n\n    // Maximum element iterator\n\n    auto maxIt =\n        max_element(values.begin(), values.end());\n\n    auto minIt =\n        min_element(values.begin(), values.end());\n\n    cout << *maxIt << '\\n';\n    cout << *minIt << '\\n';\n\n\n    /* ============================================================\n       23. ACCUMULATE\n       ============================================================ */\n\n    vector<int> numbers = {1, 2, 3, 4, 5};\n\n    int sum = accumulate(\n        numbers.begin(),\n        numbers.end(),\n        0\n    );\n\n    cout << sum << '\\n';\n\n    // For large sums:\n    long long bigSum = accumulate(\n        numbers.begin(),\n        numbers.end(),\n        0LL\n    );\n\n\n    /* ============================================================\n       24. COUNT\n       ============================================================ */\n\n    int occurrences =\n        count(numbers.begin(), numbers.end(), 2);\n\n\n    /* ============================================================\n       25. FIND\n       ============================================================ */\n\n    auto findIt =\n        find(numbers.begin(), numbers.end(), 3);\n\n    if (findIt != numbers.end()) {\n        cout << \"Found\\n\";\n    }\n\n\n    /* ============================================================\n       26. BINARY SEARCH\n\n       RANGE MUST BE SORTED\n       ============================================================ */\n\n    sort(numbers.begin(), numbers.end());\n\n    bool exists =\n        binary_search(\n            numbers.begin(),\n            numbers.end(),\n            3\n        );\n\n\n    /* ============================================================\n       27. LOWER_BOUND / UPPER_BOUND\n\n       RANGE MUST BE SORTED\n       ============================================================ */\n\n    vector<int> sorted = {1, 2, 2, 2, 5, 7};\n\n    // first element >= 2\n    auto lower =\n        lower_bound(\n            sorted.begin(),\n            sorted.end(),\n            2\n        );\n\n    // first element > 2\n    auto upper =\n        upper_bound(\n            sorted.begin(),\n            sorted.end(),\n            2\n        );\n\n    cout << lower - sorted.begin() << '\\n';\n\n    cout << upper - sorted.begin() << '\\n';\n\n    // Number of occurrences\n    cout << upper - lower << '\\n';\n\n\n    /* ============================================================\n       28. NEXT_PERMUTATION\n       ============================================================ */\n\n    vector<int> perm = {1, 2, 3};\n\n    do {\n\n        for (int x : perm)\n            cout << x << \" \";\n\n        cout << '\\n';\n\n    } while (\n        next_permutation(\n            perm.begin(),\n            perm.end()\n        )\n    );\n\n\n    /* ============================================================\n       29. PREV_PERMUTATION\n       ============================================================ */\n\n    vector<int> perm2 = {3, 2, 1};\n\n    prev_permutation(\n        perm2.begin(),\n        perm2.end()\n    );\n\n\n    /* ============================================================\n       30. UNIQUE\n\n       Removes consecutive duplicates logically.\n\n       Usually used after sort().\n       ============================================================ */\n\n    vector<int> duplicate = {\n        1, 1, 2, 2, 2, 3, 3\n    };\n\n    auto newEnd =\n        unique(\n            duplicate.begin(),\n            duplicate.end()\n        );\n\n    duplicate.erase(\n        newEnd,\n        duplicate.end()\n    );\n\n\n    /* ============================================================\n       31. SWAP\n       ============================================================ */\n\n    int x = 10;\n    int y = 20;\n\n    swap(x, y);\n\n\n    /* ============================================================\n       32. IOTA\n\n       Fill with sequential numbers\n       ============================================================ */\n\n    vector<int> sequence(5);\n\n    iota(\n        sequence.begin(),\n        sequence.end(),\n        1\n    );\n\n    // sequence = 1 2 3 4 5\n\n\n    /* ============================================================\n       33. ALL_OF / ANY_OF / NONE_OF\n       ============================================================ */\n\n    vector<int> check = {2, 4, 6, 8};\n\n    bool allEven =\n        all_of(\n            check.begin(),\n            check.end(),\n            [](int x) {\n                return x % 2 == 0;\n            }\n        );\n\n    bool anyEven =\n        any_of(\n            check.begin(),\n            check.end(),\n            [](int x) {\n                return x % 2 == 0;\n            }\n        );\n\n    bool noNegative =\n        none_of(\n            check.begin(),\n            check.end(),\n            [](int x) {\n                return x < 0;\n            }\n        );\n\n\n    /* ============================================================\n       34. BITSET\n       ============================================================ */\n\n    bitset<8> bits(10);\n\n    cout << bits << '\\n';\n\n    cout << bits.count() << '\\n';\n\n    bits.set(0);\n    bits.reset(1);\n    bits.flip(2);\n\n    cout << bits.test(0) << '\\n';\n\n\n    /* ============================================================\n       35. TUPLE\n       ============================================================ */\n\n    tuple<int, string, double> person =\n        {25, \"Yash\", 90.5};\n\n    cout << get<0>(person) << '\\n';\n    cout << get<1>(person) << '\\n';\n    cout << get<2>(person) << '\\n';\n\n    // Structured binding\n\n    auto [age, name, score] = person;\n\n\n    /* ============================================================\n       QUICK COMPLEXITY CHEATSHEET\n\n       vector\n       ------------------------------\n       access       O(1)\n       push_back    amortized O(1)\n       insert mid   O(n)\n       erase mid    O(n)\n\n\n       list\n       ------------------------------\n       insert       O(1)*\n       erase        O(1)*\n       access       O(n)\n\n       * when iterator is already known\n\n\n       set / map\n       ------------------------------\n       insert       O(log n)\n       find         O(log n)\n       erase        O(log n)\n\n\n       unordered_set / unordered_map\n       ------------------------------\n       insert       average O(1)\n       find         average O(1)\n       erase        average O(1)\n\n       worst case   O(n)\n\n\n       priority_queue\n       ------------------------------\n       top          O(1)\n       push         O(log n)\n       pop          O(log n)\n\n\n       stack / queue\n       ------------------------------\n       push         O(1)\n       pop          O(1)\n       top/front    O(1)\n       ============================================================ */\n\n\n    return 0;\n}",
     "svg": "visuals/problems/cpp-stl-mastery-reference.svg",
     "card": "problems/cpp-stl-mastery-reference.md"
@@ -10790,6 +11255,11 @@
       ]
     },
     "id": 94,
+    "ladder": {
+      "brute": "Hardcoding string lines or nested conditionals",
+      "leap": "Express `spaces(i)` and `symbols(i)` directly as linear formulas of row `i`",
+      "optimal": "Row-indexed coordinate math → `O(n²)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n/*\nPattern 1\n****\n****\n****\n****\n*/\nvoid pattern1(int n) {\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 2\n*\n**\n***\n****\n*/\nvoid pattern2(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 3\n1\n12\n123\n1234\n*/\nvoid pattern3(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            cout << j;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 4\n1\n22\n333\n4444\n*/\nvoid pattern4(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            cout << i;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 5\n****\n***\n**\n*\n*/\nvoid pattern5(int n) {\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n - i; j++) {\n            cout << \"*\";\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 6\n1234\n123\n12\n1\n*/\nvoid pattern6(int n) {\n    for (int i = 0; i < n; i++) {\n        for (int j = 1; j <= n - i; j++) {\n            cout << j;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 7\n   *\n  ***\n *****\n*******\n*/\nvoid pattern7(int n) {\n    for (int i = 0; i < n; i++) {\n\n        // Spaces\n        for (int j = 0; j < n - i - 1; j++) {\n            cout << \" \";\n        }\n\n        // Stars\n        for (int j = 0; j < 2 * i + 1; j++) {\n            cout << \"*\";\n        }\n\n        // Spaces (optional while printing)\n        for (int j = 0; j < n - i - 1; j++) {\n            cout << \" \";\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 8\n*******\n *****\n  ***\n   *\n*/\nvoid pattern8(int n) {\n    for (int i = 0; i < n; i++) {\n\n        // Spaces\n        for (int j = 0; j < i; j++) {\n            cout << \" \";\n        }\n\n        // Stars\n        for (int j = 0; j < 2 * n - (2 * i + 1); j++) {\n            cout << \"*\";\n        }\n\n        // Spaces (optional)\n        for (int j = 0; j < i; j++) {\n            cout << \" \";\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 9\n   *\n  ***\n *****\n*******\n*******\n *****\n  ***\n   *\n*/\nvoid pattern9(int n) {\n    pattern7(n);\n    pattern8(n);\n}\n\n/*\nPattern 10\n*\n**\n***\n****\n***\n**\n*\n*/\nvoid pattern10(int n) {\n\n    // Total rows = 2*n - 1\n    for (int i = 1; i <= 2 * n - 1; i++) {\n\n        int stars = i;\n\n        if (i > n) {\n            stars = 2 * n - i;\n        }\n\n        for (int j = 1; j <= stars; j++) {\n            cout << \"*\";\n        }\n\n        cout << endl;\n    }\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 4;\n\n    // pattern1(n);\n    // pattern2(n);\n    // pattern3(n);\n    // pattern4(n);\n    // pattern5(n);\n    // pattern6(n);\n    // pattern7(n);\n    // pattern8(n);\n    // pattern9(n);\n    pattern10(n);\n\n    return 0;\n}",
     "svg": "visuals/problems/cpp-patterns-basic-10.svg",
     "card": "problems/cpp-patterns-basic-10.md"
@@ -10940,6 +11410,11 @@
       ]
     },
     "id": 95,
+    "ladder": {
+      "brute": "Separate `if/else` walls for every quadrant of concentric grid",
+      "leap": "Compute cell height directly from `min(top, left, bottom, right)` border distance",
+      "optimal": "Distance-to-wall formula → `O(n²)` / `O(1)`"
+    },
     "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n/*\nPattern 11\n1\n01\n101\n0101\n*/\nvoid pattern11(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            if ((i + j) % 2 == 0)\n                cout << 1;\n            else\n                cout << 0;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 12\n1      1\n12    21\n123  321\n12344321\n*/\nvoid pattern12(int n) {\n    for (int i = 1; i <= n; i++) {\n\n        // Numbers\n        for (int j = 1; j <= i; j++)\n            cout << j;\n\n        // Spaces\n        for (int j = 1; j <= 2 * (n - i); j++)\n            cout << \" \";\n\n        // Numbers\n        for (int j = i; j >= 1; j--)\n            cout << j;\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 13\n1\n2 3\n4 5 6\n7 8 9 10\n*/\nvoid pattern13(int n) {\n    int num = 1;\n\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            cout << num << \" \";\n            num++;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 14\nA\nAB\nABC\nABCD\n*/\nvoid pattern14(int n) {\n    for (int i = 0; i < n; i++) {\n        for (char ch = 'A'; ch <= 'A' + i; ch++) {\n            cout << ch;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 15\nABCD\nABC\nAB\nA\n*/\nvoid pattern15(int n) {\n    for (int i = 0; i < n; i++) {\n        for (char ch = 'A'; ch <= 'A' + n - i - 1; ch++) {\n            cout << ch;\n        }\n        cout << endl;\n    }\n}\n\n/*\nPattern 16\nA\nBB\nCCC\nDDDD\n*/\nvoid pattern16(int n) {\n    for (int i = 0; i < n; i++) {\n        char ch = 'A' + i;\n\n        for (int j = 0; j <= i; j++) {\n            cout << ch;\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 17\n\n   A\n  ABA\n ABCBA\nABCDCBA\n*/\nvoid pattern17(int n) {\n\n    for (int i = 0; i < n; i++) {\n\n        // Spaces\n        for (int j = 0; j < n - i - 1; j++)\n            cout << \" \";\n\n        // Increasing characters\n        char ch = 'A';\n\n        for (int j = 0; j <= i; j++) {\n            cout << ch;\n            ch++;\n        }\n\n        // Decreasing characters\n        ch -= 2;\n\n        for (int j = 0; j < i; j++) {\n            cout << ch;\n            ch--;\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 18\nD\nCD\nBCD\nABCD\n*/\nvoid pattern18(int n) {\n    for (int i = 0; i < n; i++) {\n\n        for (char ch = 'A' + n - i - 1;\n             ch <= 'A' + n - 1;\n             ch++) {\n\n            cout << ch;\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 19\n\n********\n***  ***\n**    **\n*      *\n*      *\n**    **\n***  ***\n********\n*/\nvoid pattern19(int n) {\n\n    // Upper half\n    for (int i = 0; i < n; i++) {\n\n        // Stars\n        for (int j = 0; j < n - i; j++)\n            cout << \"*\";\n\n        // Spaces\n        for (int j = 0; j < 2 * i; j++)\n            cout << \" \";\n\n        // Stars\n        for (int j = 0; j < n - i; j++)\n            cout << \"*\";\n\n        cout << endl;\n    }\n\n    // Lower half\n    for (int i = 0; i < n; i++) {\n\n        // Stars\n        for (int j = 0; j <= i; j++)\n            cout << \"*\";\n\n        // Spaces\n        for (int j = 0; j < 2 * (n - i - 1); j++)\n            cout << \" \";\n\n        // Stars\n        for (int j = 0; j <= i; j++)\n            cout << \"*\";\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 20\n\n*      *\n**    **\n***  ***\n********\n***  ***\n**    **\n*      *\n*/\nvoid pattern20(int n) {\n\n    int spaces = 2 * n - 2;\n\n    for (int i = 1; i <= 2 * n - 1; i++) {\n\n        int stars = i;\n\n        if (i > n)\n            stars = 2 * n - i;\n\n        // Stars\n        for (int j = 1; j <= stars; j++)\n            cout << \"*\";\n\n        // Spaces\n        for (int j = 1; j <= spaces; j++)\n            cout << \" \";\n\n        // Stars\n        for (int j = 1; j <= stars; j++)\n            cout << \"*\";\n\n        cout << endl;\n\n        if (i < n)\n            spaces -= 2;\n        else\n            spaces += 2;\n    }\n}\n\n/*\nPattern 21\n\n****\n*  *\n*  *\n****\n*/\nvoid pattern21(int n) {\n\n    for (int i = 0; i < n; i++) {\n\n        for (int j = 0; j < n; j++) {\n\n            if (i == 0 ||\n                j == 0 ||\n                i == n - 1 ||\n                j == n - 1) {\n\n                cout << \"*\";\n            }\n            else {\n                cout << \" \";\n            }\n        }\n\n        cout << endl;\n    }\n}\n\n/*\nPattern 22\n\n4444444\n4333334\n4322234\n4321234\n4322234\n4333334\n4444444\n*/\nvoid pattern22(int n) {\n\n    int size = 2 * n - 1;\n\n    for (int i = 0; i < size; i++) {\n\n        for (int j = 0; j < size; j++) {\n\n            int top = i;\n            int left = j;\n            int right = size - 1 - j;\n            int bottom = size - 1 - i;\n\n            int minDistance = min(\n                min(top, bottom),\n                min(left, right)\n            );\n\n            cout << n - minDistance;\n        }\n\n        cout << endl;\n    }\n}\n\n/* =====================================================\n   EXTRA PATTERNS\n   ===================================================== */\n\n\n/*\nPattern 23 - Hollow Triangle\n\n*\n**\n* *\n*  *\n*****\n*/\nvoid pattern23(int n) {\n\n    for (int i = 1; i <= n; i++) {\n\n        for (int j = 1; j <= i; j++) {\n\n            if (j == 1 ||\n                j == i ||\n                i == n) {\n\n                cout << \"*\";\n            }\n            else {\n                cout << \" \";\n            }\n        }\n\n        cout << endl;\n    }\n}\n\n\n/*\nPattern 24 - Hollow Pyramid\n\n    *\n   * *\n  *   *\n *     *\n*********\n*/\nvoid pattern24(int n) {\n\n    for (int i = 1; i <= n; i++) {\n\n        // Spaces\n        for (int j = 1; j <= n - i; j++)\n            cout << \" \";\n\n        // Pyramid\n        for (int j = 1; j <= 2 * i - 1; j++) {\n\n            if (j == 1 ||\n                j == 2 * i - 1 ||\n                i == n) {\n\n                cout << \"*\";\n            }\n            else {\n                cout << \" \";\n            }\n        }\n\n        cout << endl;\n    }\n}\n\n\n/*\nPattern 25 - Pascal Triangle\n\n1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n*/\nvoid pattern25(int n) {\n\n    for (int i = 0; i < n; i++) {\n\n        long long value = 1;\n\n        for (int j = 0; j <= i; j++) {\n\n            cout << value << \" \";\n\n            value = value * (i - j) / (j + 1);\n        }\n\n        cout << endl;\n    }\n}\n\n\nint main() {\n\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n = 4;\n\n    // pattern11(n);\n    // pattern12(n);\n    // pattern13(n);\n    // pattern14(n);\n    // pattern15(n);\n    // pattern16(n);\n    // pattern17(n);\n    // pattern18(n);\n    // pattern19(n);\n    // pattern20(n);\n    // pattern21(n);\n    // pattern22(n);\n\n    // Extra\n    // pattern23(n);\n    // pattern24(n);\n    pattern25(n);\n\n    return 0;\n}",
     "svg": "visuals/problems/cpp-patterns-advanced-11-25.svg",
     "card": "problems/cpp-patterns-advanced-11-25.md"
@@ -11008,6 +11483,11 @@
       ]
     },
     "id": 96,
+    "ladder": {
+      "brute": "Single-threaded sequential scan of odd + even → `O(N)` wall time",
+      "leap": "Fork 2 independent `std::thread` workers on separate cores, then `.join()`",
+      "optimal": "Fork-Join parallel workers → `O(N / P)` wall time"
+    },
     "code": "#include <iostream>\n#include <thread>\n#include <chrono>\nusing namespace std;\n\nvoid findOdd(int start, int end) {\n    int count = 0;\n    for (int i = start; i <= end; i++) {\n        if (i % 2 != 0) count++;\n    }\n    cout << \"Odd count: \" << count << \"\\n\";\n}\n\nvoid findEven(int start, int end) {\n    int count = 0;\n    for (int i = start; i <= end; i++) {\n        if (i % 2 == 0) count++;\n    }\n    cout << \"Even count: \" << count << \"\\n\";\n}\n\nint main() {\n    int start = 0, end = 1900000;\n\n    auto t1 = chrono::steady_clock::now();\n\n    thread th1(findOdd, start, end);\n    thread th2(findEven, start, end);\n\n    th1.join();\n    th2.join();\n\n    auto t2 = chrono::steady_clock::now();\n\n    auto time = chrono::duration_cast<chrono::microseconds>(t2 - t1);\n\n    cout << \"Time: \" << time.count() << \" us\\n\";\n}",
     "svg": "visuals/problems/cpp-threading-parallel-basics.svg",
     "card": "problems/cpp-threading-parallel-basics.md"
@@ -11076,6 +11556,11 @@
       ]
     },
     "id": 97,
+    "ladder": {
+      "brute": "Restricting threading only to global free functions",
+      "leap": "Use `std::invoke` support across FnPtr, Lambda, Functor, `&Cls::mem` & Static",
+      "optimal": "5 C++ callable idioms + `std::ref` → `O(1)` dispatch"
+    },
     "code": "#include<bits/stdc++.h>\n\nusing namespace std;\nvoid task(int x) {\n    cout << \"Value: \" << x << endl;\n}\n\nint main() {\n    thread t1(task, 10);\n    t1.join();\n}\n\n\n\n/// using lambda\n\n/*\nint main() {\n    thread t1([]() {\n        cout << \"Hello from Lambda\\n\";\n    });\n\n    t1.join();\n}\n*/\n//using functor\n\n/*\n\nclass Task {\npublic:\n    void operator()() {\n        cout << \"Hello from Functor\\n\";\n    }\n};\n\nint main() {\n    thread t1{Task{}};\n    t1.join();\n}\n    */\n\n    // using class member funciton\n\n/*\n\nclass Task {\npublic:\n    void run(int x) {\n        cout << \"Value: \" << x << endl;\n    }\n};\n\nint main() {\n    Task obj;\n\n    thread t1(&Task::run, &obj, 100);\n    t1.join();\n}\n*/\n\n\n//using static mmemeber\n\n/*\nclass Task {\npublic:\n    static void run() {\n        cout << \"Static function\\n\";\n    }\n};\n\nint main() {\n    thread t1(&Task::run);\n    t1.join();\n}\n\n\n*/",
     "svg": "visuals/problems/cpp-threading-5-creation-ways.svg",
     "card": "problems/cpp-threading-5-creation-ways.md"
@@ -11144,7 +11629,12 @@
       ]
     },
     "id": 98,
-    "code": "#include <bits/stdc++.h>\n#include <thread>\n#include <mutex>\n#include <chrono>\nusing namespace std;\n\nint counter = 0;\nmutex mtx;\n\nvoid increment() {\n    for (int i = 0; i < 100000; i++) {\n        mtx.lock();\n        counter++;\n        mtx.unlock();\n    }\n}\n\nint main() {\n    auto startTime = chrono::high_resolution_clock::now();\n\n    thread t1(increment);\n    thread t2(increment);\n\n    t1.join();\n    t2.join();\n\n    auto endTime = chrono::high_resolution_clock::now();\n\n    auto duration = chrono::duration_cast<chrono::microseconds>(\n        endTime - startTime\n    );\n\n    cout << \"Counter: \" << counter << endl;\n    cout << \"Time: \" << duration.count() << \" us\\n\";\n\n    return 0;\n}",
+    "ladder": {
+      "brute": "Unsynchronized `counter++` causes silent data-race lost updates",
+      "leap": "Wrap shared mutation in RAII `std::lock_guard<std::mutex>` (exception-safe!)",
+      "optimal": "RAII mutex critical section → 100% deterministic"
+    },
+    "code": "#include <iostream>\n#include <thread>\n#include <mutex>\n#include <chrono>\nusing namespace std;\n\n// Exception-safe critical section using RAII std::lock_guard<std::mutex>.\n// Guarantees deterministic counter == 200000 with zero lost updates or leaked locks.\nint counter = 0;\nmutex mtx;\n\nvoid increment() {\n    for (int i = 0; i < 100000; i++) {\n        lock_guard<mutex> guard(mtx);\n        counter++;\n    }\n}\n\nint main() {\n    auto startTime = chrono::high_resolution_clock::now();\n\n    thread t1(increment);\n    thread t2(increment);\n    t1.join();\n    t2.join();\n\n    auto endTime = chrono::high_resolution_clock::now();\n    auto duration = chrono::duration_cast<chrono::microseconds>(endTime - startTime);\n\n    cout << \"Counter: \" << counter << '\\n';\n    cout << \"Time: \" << duration.count() << \" us\\n\";\n    return 0;\n}",
     "svg": "visuals/problems/cpp-threading-mutex-critical-section.svg",
     "card": "problems/cpp-threading-mutex-critical-section.md"
   },
@@ -11212,6 +11702,11 @@
       ]
     },
     "id": 99,
+    "ladder": {
+      "brute": "Blocking `mtx.lock()` stalls thread for full 2s critical section",
+      "leap": "Probe latch via `mtx.try_lock()` and execute non-blocking fallback if busy",
+      "optimal": "Non-blocking `try_lock` → `O(1)` immediate return"
+    },
     "code": "#include <iostream>\n#include <thread>\n#include <mutex>\nusing namespace std;\n\nmutex mtx;\n\nvoid task(int id) {\n    if (mtx.try_lock()) {\n        cout << \"Thread \" << id << \" acquired lock\\n\";\n\n        this_thread::sleep_for(chrono::seconds(2));\n\n        cout << \"Thread \" << id << \" releasing lock\\n\";\n        mtx.unlock();\n    }\n    else {\n        cout << \"Thread \" << id << \" failed to acquire lock\\n\";\n    }\n}\n\nint main() {\n    thread t1(task, 1);\n    thread t2(task, 2);\n\n    t1.join();\n    t2.join();\n\n    return 0;\n}",
     "svg": "visuals/problems/cpp-threading-try-lock.svg",
     "card": "problems/cpp-threading-try-lock.md"
@@ -11285,6 +11780,11 @@
       ]
     },
     "id": 100,
+    "ladder": {
+      "brute": "Locking `a.lock(); b.lock();` in opposing orders risks deadlock",
+      "leap": "Use atomic rollback `std::try_lock(a,b)`, `timed_mutex`, & `shared_mutex` RW gates",
+      "optimal": "C++17 lock taxonomy → deadlock-free concurrency"
+    },
     "code": "#include <iostream>\n#include <thread>\n#include <mutex>\n#include <shared_mutex>\n#include <chrono>\nusing namespace std;\n\nint main() {\n    cout << boolalpha;\n\n    // 1. mutex::try_lock()\n    mutex m;\n    m.lock(); // Main thread owns mutex\n\n    bool busy = false;\n    thread t1([&]() {\n        busy = m.try_lock();\n        if (busy) m.unlock();\n    });\n    t1.join();\n\n    m.unlock();\n    bool free = m.try_lock();\n    if (free) m.unlock();\n\n    cout << \"1. try_lock: busy=\" << busy\n         << \" free=\" << free << \"\\n\";\n\n    // 2. unique_lock + try_to_lock\n    mutex u;\n    u.lock();\n\n    bool acquired = false;\n    thread t2([&]() {\n        unique_lock<mutex> lk(u, try_to_lock);\n        acquired = lk.owns_lock();\n    });\n    t2.join();\n    u.unlock();\n\n    unique_lock<mutex> lk(u, defer_lock);\n    bool deferred = lk.try_lock();\n    if (deferred) lk.unlock();\n\n    cout << \"2. unique_lock: busy=\" << acquired\n         << \" deferred=\" << deferred << \"\\n\";\n\n    // 3. std::try_lock() with two mutexes\n    mutex a, b;\n    b.lock();\n\n    int result = -2;\n    thread t3([&]() {\n        result = std::try_lock(a, b);\n        if (result == -1) {\n            a.unlock();\n            b.unlock();\n        }\n    });\n    t3.join();\n    b.unlock();\n\n    cout << \"3. std::try_lock: failed index=\"\n         << result << \"\\n\";\n\n    int both = std::try_lock(a, b);\n    if (both == -1) {\n        a.unlock();\n        b.unlock();\n    }\n    cout << \"   both free: \" << both << \"\\n\";\n\n    // 4. timed_mutex::try_lock_for()\n    timed_mutex tm;\n    tm.lock();\n\n    bool timed = false;\n    long long waited = 0;\n\n    thread t4([&]() {\n        auto start = chrono::steady_clock::now();\n        timed = tm.try_lock_for(chrono::milliseconds(40));\n        waited = chrono::duration_cast<chrono::milliseconds>(\n            chrono::steady_clock::now() - start\n        ).count();\n        if (timed) tm.unlock();\n    });\n    t4.join();\n    tm.unlock();\n\n    cout << \"4. try_lock_for: \" << timed\n         << \" waited=\" << waited << \"ms\\n\";\n\n    // 5. timed_mutex::try_lock_until()\n    bool until = tm.try_lock_until(\n        chrono::steady_clock::now() +\n        chrono::milliseconds(40)\n    );\n    if (until) tm.unlock();\n\n    cout << \"5. try_lock_until: \" << until << \"\\n\";\n\n    // 6. shared_mutex::try_lock_shared()\n    shared_mutex sm;\n    sm.lock_shared();\n\n    bool reader = false;\n    thread t5([&]() {\n        reader = sm.try_lock_shared();\n        if (reader) sm.unlock_shared();\n    });\n    t5.join();\n\n    bool writer = false;\n    thread t6([&]() {\n        writer = sm.try_lock();\n        if (writer) sm.unlock();\n    });\n    t6.join();\n    sm.unlock_shared();\n\n    cout << \"6. shared_mutex: reader=\" << reader\n         << \" writer=\" << writer << \"\\n\";\n\n    // 7. recursive_mutex::try_lock()\n    recursive_mutex rm;\n    rm.lock();\n\n    bool again = rm.try_lock();\n    if (again) rm.unlock();\n    rm.unlock();\n\n    cout << \"7. recursive_mutex: \" << again << \"\\n\";\n}",
     "svg": "visuals/problems/cpp-threading-7-try-lock-variants.svg",
     "card": "problems/cpp-threading-7-try-lock-variants.md"

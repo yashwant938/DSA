@@ -67,6 +67,14 @@ Use `left + (right - left) / 2` (never `(left + right) / 2`) to prevent signed 3
 
 Every comparison eliminates at least half the remaining candidates, cutting 1,000,000 items down to 1 in just 20 steps.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan left-to-right → `O(n)` |
+| **2. Key Leap** | Sorted monotonicity discards half the range at every `mid` probe |
+| **3. Optimal** | **Classic halving `[L..R]` → `O(log n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -85,35 +93,31 @@ Every comparison eliminates at least half the remaining candidates, cutting 1,00
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-   int search(vector<int>& nums, int target) {
-        int left=0;
-        int right=nums.size()-1;
-        while(left<=right){
-            int mid=left+(right-left)/2;
-            if(nums[mid]==target)   return mid;
-            else if(nums[mid]>target)
-                right=mid-1;
-            else
-                left=mid+1;
-        }
-        return -1;
+
+// Classic Binary Search (LC 704): O(log n) time, O(1) space.
+int binarySearch(const vector<int>& nums, int target) {
+    int left = 0, right = static_cast<int>(nums.size()) - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] > target) right = mid - 1;
+        else left = mid + 1;
     }
+    return -1;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
-
     vector<int> vec(n);
+    for (int i = 0; i < n; i++) cin >> vec[i];
+    int target;
+    cin >> target;
 
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-    int x;
-    cin>>x;
-    search(vec,x);
-
+    cout << binarySearch(vec, target) << '\n';
     return 0;
 }
 ```

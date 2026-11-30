@@ -67,6 +67,14 @@ Don't overthink with DP! Because adjacent pairs don't need to match each other (
 
 In C++23 this collapses into a breathtaking 1-liner: `ranges::count_if(s | views::chunk(2), [](auto p){ return p[0] != p[1]; })`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | DP over even prefix cuts & target bit (`0`/`1`) → `O(n)` space |
+| **2. Key Leap** | Every even uniform partition breaks into independent 2-char pairs! |
+| **3. Optimal** | **Pair-chunk mismatch count → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

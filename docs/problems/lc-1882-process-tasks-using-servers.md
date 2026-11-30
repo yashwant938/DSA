@@ -67,6 +67,14 @@ Using a unified `Server{at, weight, index}` struct with C++20 `operator<=> = def
 
 When tasks pile up faster than servers finish, time simply jumps forward to `busy.top().at`, so no simulation tick-by-tick is ever required.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Scan all servers per task + tick clock by +1 → `O(m · n)` TLE |
+| **2. Key Leap** | Dual min-heaps (`free` by weight, `busy` by freeAt); jump time if `free` empty |
+| **3. Optimal** | **Unified Dual Min-Heaps → `O((n+m) log n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ ALWAYS handle `if (n == 0) return "0";` explicitly — otherwise `while (n > 0)`
 
 Dividing by 2 peels off the rightmost binary digit each round — the exact base-2 mirror of peeling base-10 digits with `% 10` and `/ 10`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Trial-subtract every power of 2 up to `2^30` |
+| **2. Key Leap** | Peel LSB via `n & 1`, shift `n >>= 1`, then reverse remainders |
+| **3. Optimal** | **Division-by-2 bit peel → `O(log n)` / `O(log n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

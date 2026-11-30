@@ -67,6 +67,14 @@ Initialize `lastSeen = {-1, -1, -1}`! Don't double-count by looping from both si
 
 If `[m..i]` already has `a, b, c`, prepending any prefix `0..m-1` keeps all three intact — giving `m + 1` substrings in O(1) math!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Check every substring `[i..j]` for `a,b,c` → `O(n²)` |
+| **2. Key Leap** | Every prefix ending at `i` starting at `0..min(last[a,b,c])` is valid |
+| **3. Optimal** | **Last-seen min-index math → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

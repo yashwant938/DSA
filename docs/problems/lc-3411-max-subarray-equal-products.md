@@ -67,6 +67,14 @@ Why doesn't `product` overflow `int`? Because for `nums[i] <= 10`, the product o
 
 One mathematical insight turns a scary `lcm`/`prod` overflow trap into a 6-line O(n) coprime sliding window!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Compute `prod`, `gcd`, `lcm` over all subarrays (64-bit overflow trap!) |
+| **2. Key Leap** | For `len >= 3`, `prod == gcd*lcm` ⇔ pairwise coprime (`gcd(prod, x) == 1`)! |
+| **3. Optimal** | **Coprime sliding window → `O(n log M)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

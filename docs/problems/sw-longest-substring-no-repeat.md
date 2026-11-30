@@ -67,6 +67,14 @@ Forgetting `if (hash[ch] >= left)` causes `left` to jump backward on characters 
 
 Jumping `left` straight past the conflicting twin skips intermediate invalid positions in a single step, guaranteeing strict O(n) with zero shrinking loops.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Check uniqueness of every substring → `O(n³)` |
+| **2. Key Leap** | Store `lastSeen[256]` and teleport `L = lastSeen[c] + 1` on collision |
+| **3. Optimal** | **Jump-pointer window → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

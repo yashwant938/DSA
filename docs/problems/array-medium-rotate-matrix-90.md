@@ -67,6 +67,14 @@ Original file was empty (0 bytes) — now filled! Swapping for all `j = 0..n-1` 
 
 Every 90° rotation is the composition of two mirror reflections: first across the main diagonal, then vertically across the middle column.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Copy into new `n × n` matrix at `res[c][n-1-r]` → `O(n²)` space |
+| **2. Key Leap** | Decompose 90° CW into two in-place reflections: Transpose + Reverse rows |
+| **3. Optimal** | **Transpose + row reverse → `O(n²)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ Calling `begin() + k` without `k %= n` causes out-of-bounds undefined behavior w
 
 Reversing each half flips their internal order; reversing the whole array swaps the two halves' positions and restores each half's original internal order.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Rotate by 1 step `k` times → `O(n·k)`, or temp array → `O(n)` space |
+| **2. Key Leap** | Apply reversal identity `(A^R B^R)^R = BA` in-place |
+| **3. Optimal** | **3 in-place `reverse()` calls → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

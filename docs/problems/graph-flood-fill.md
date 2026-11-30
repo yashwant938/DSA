@@ -67,6 +67,14 @@ Original file was 0 bytes — now populated! **CRITICAL TRAP**: forgetting `if (
 
 Because every painted cell stops matching `origColor`, the paint wave expands naturally across the connected same-color region and terminates cleanly.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Iterative full-grid neighbor relaxation passes → `O((RC)²)` |
+| **2. Key Leap** | Guard `orig == new`, then 4-way DFS recoloring connected pixels once |
+| **3. Optimal** | **Single-pass 4-way DFS → `O(R · C)` / `O(R · C)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

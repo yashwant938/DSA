@@ -1,58 +1,39 @@
 #include <bits/stdc++.h>
 using namespace std;
-void unionArray(vector<int>vec, vector<int>vec2){
-    int n=vec.size(),m=vec2.size();
-    int left=0;
-    int right=0;
-    
-    vector<int>ans;
-    while(left<n && right<m){
-        if(vec[left]>vec2[right]){
-            ans.push_back(vec2[right]);
-            right++;
-        }else if(vec[left]<vec2[right]){
-            ans.push_back(vec[left]);
-            left++;
-        }else{
-            ans.push_back(vec[left]);
-            right++;
-            left++;
-        }
+
+// Union of Two Sorted Arrays (deduplicated): O(n + m) time, O(n + m) output.
+vector<int> unionOfSortedArrays(const vector<int>& a, const vector<int>& b) {
+    int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
+    int i = 0, j = 0;
+    vector<int> ans;
+    auto pushUnique = [&](int val) {
+        if (ans.empty() || ans.back() != val) ans.push_back(val);
+    };
+
+    while (i < n && j < m) {
+        if (a[i] <= b[j]) pushUnique(a[i++]);
+        else pushUnique(b[j++]);
     }
-    while(left<n){
-        ans.push_back(vec[left]);
-        left++;
-    }
-    while(right<m){
-        ans.push_back(vec2[right]);
-        right++;
-    }
-    
-    for(auto it: ans){
-        cout<<it<<",";
-    }
+    while (i < n) pushUnique(a[i++]);
+    while (j < m) pushUnique(b[j++]);
+    return ans;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
+    int n, m;
     cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    cin >> m;
+    vector<int> b(m);
+    for (int i = 0; i < m; i++) cin >> b[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
+    auto res = unionOfSortedArrays(a, b);
+    for (size_t k = 0; k < res.size(); k++) {
+        cout << res[k] << (k + 1 == res.size() ? '\n' : ' ');
     }
-    int m;
-    cin>>m;
-    vector<int>vec2(m);
-    for(int i=0;i<m;i++)
-    {
-        cin>>vec2[i];
-    }
-
-
-    unionArray(vec,vec2);
     return 0;
 }

@@ -67,6 +67,14 @@ Strictly positive means `sum > 0` (NOT `>= 0`!). For large `n = 10^5`, upgrade t
 
 Breaking early at `len > r` keeps work strictly O(n · r) — instant for `n <= 100`, with a clean O(n log n) multiset upgrade path for scale.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Re-sum every `[i..j]` slice from scratch → `O(n³)` |
+| **2. Key Leap** | Accumulate running `sum` per start `i` and break as soon as `len > r` |
+| **3. Optimal** | **Bounded running sweep → `O(n · r)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

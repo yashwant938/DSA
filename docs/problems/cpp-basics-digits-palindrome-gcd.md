@@ -67,6 +67,14 @@ Original `GCDD` omitted `return` on recursive calls (UB — fixed!) and used sub
 
 Subtracting `b` repeatedly from `a` is literally `a % b` — one modulo leaps straight through all repeated subtractions in O(1).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Subtraction Euclid `gcd(a-b, b)` → `O(max(a,b))` TLE on `(10⁹, 1)` |
+| **2. Key Leap** | Replace repeated subtraction with modulo `gcd(b, a % b)` |
+| **3. Optimal** | **Modulo Euclidean GCD → `O(log min(a,b))` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

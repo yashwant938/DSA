@@ -67,6 +67,14 @@ Selection sort is **NOT stable** (swapping `[4a, 4b, 1]` moves `4a` behind `4b`)
 
 Unlike Bubble or Insertion sort, Selection sort does at most `n - 1` swaps — ideal when writes to memory/flash are far costlier than reads.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Repeatedly find min & copy to new array → `O(n)` space |
+| **2. Key Leap** | Swap suffix minimum straight into slot `i` (≤ `n - 1` total writes) |
+| **3. Optimal** | **In-place Selection Sort → `O(n²)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ Length 1 substrings have NO proper divisor `1 <= d < 1`, so `cost[i][i+1] = inf`
 
 Comparing `s[i + t]` vs `s[j - d + t]` peels matching `d`-blocks from outside in — simultaneously checking all `d` modulo-residue palindromes in one tight loop.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Recompute semi-palindrome cost inside every DP transition → `O(k · n⁴)` TLE |
+| **2. Key Leap** | Decouple: precompute `cost[i][j]` over divisors `d | L`, then 1D rolling K-partition DP |
+| **3. Optimal** | **Divisor peel + rolling DP → `O(n³ log n + k·n²)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

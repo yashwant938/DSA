@@ -67,6 +67,14 @@ Most Vexing Parse trap! `thread t(Task());` declares a FUNCTION, not a thread �
 
 `std::thread` uses `std::invoke` under the hood, seamlessly supporting any callable — once you remember `&obj` for non-static members and `std::ref` for references.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Restricting threading only to global free functions |
+| **2. Key Leap** | Use `std::invoke` support across FnPtr, Lambda, Functor, `&Cls::mem` & Static |
+| **3. Optimal** | **5 C++ callable idioms + `std::ref` → `O(1)` dispatch** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

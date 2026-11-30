@@ -67,6 +67,14 @@ Original file was 0 bytes — now filled with the clean O(n)/O(1) C++ solution! 
 
 A string of `'a'`s and `'b'`s is non-decreasing (`std::is_sorted`) iff it never drops from `'b'` back to `'a'`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Find `lastA` and `firstB` separately or sort & compare → `O(n log n)` |
+| **2. Key Leap** | Valid iff forbidden transition `"ba"` never appears (single `seenB` latch) |
+| **3. Optimal** | **Single-pass `seenB` scan → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

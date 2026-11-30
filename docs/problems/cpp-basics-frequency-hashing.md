@@ -67,6 +67,14 @@ Beware reading `if (mpp[x] == 0)` — `operator[]` **inserts** `x` with value 0!
 
 Trading O(n) hash buckets eliminates O(n) re-scanning per query, forming the foundation of Two Sum, Subarray Sum K, and Sliding Window distinct counts.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | For each query scan full array → `O(n · Q)` |
+| **2. Key Leap** | Pre-tally frequencies once into hash buckets for O(1) lookup |
+| **3. Optimal** | **`unordered_map` tally → `O(n)` / `O(k)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

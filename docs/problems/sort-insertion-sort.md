@@ -67,6 +67,14 @@ Source code continued `j--` even after `vec[j] >= vec[j-1]` instead of putting `
 
 For nearly-sorted inputs or tiny subarrays (`n <= 16`), Insertion Sort beats O(n log n) algorithms due to zero recursion and sequential cache access (used inside TimSort & Introsort!).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Swap all the way back to index 0 unconditionally → `O(n²)` always |
+| **2. Key Leap** | Shift elements right while `vec[j] > key` and stop on first `<= key` |
+| **3. Optimal** | **Shift Insertion Sort → `O(n)` nearly sorted / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -84,30 +92,37 @@ For nearly-sorted inputs or tiny subarrays (`n <= 16`), Insertion Sort beats O(n
 ### Verified C++ Implementation ([`Sorting/insertuionsort.cpp`](../../Sorting/insertuionsort.cpp))
 
 ```cpp
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-void insertionsort(vector<int>&vec,int n){
-    for(int i=0;i<n;i++){
-        int j=i;
-        while(j>0){
-            if(vec[j]<vec[j-1]){
-                swap(vec[j],vec[j-1]);
-            }
+
+// Insertion Sort: O(n^2) worst, O(n) best (already sorted), O(1) space, Stable.
+void insertionSort(vector<int>& vec) {
+    int n = static_cast<int>(vec.size());
+    for (int i = 1; i < n; i++) {
+        int key = vec[i];
+        int j = i - 1;
+        while (j >= 0 && vec[j] > key) {
+            vec[j + 1] = vec[j];
             j--;
         }
+        vec[j + 1] = key;
     }
 }
-int main(){
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     int n;
-    cin>>n;
-    vector<int>vec(n);
-    for(int i=0;i<n;i++){
-        cin>>vec[i];
+    cin >> n;
+    vector<int> vec(n);
+    for (int i = 0; i < n; i++) cin >> vec[i];
+
+    insertionSort(vec);
+    for (int i = 0; i < n; i++) {
+        cout << vec[i] << (i + 1 == n ? '\n' : ' ');
     }
-    insertionsort(vec,n);
-    for(auto it:vec){
-        cout<<it<<",";
-    }
+    return 0;
 }
 ```
 

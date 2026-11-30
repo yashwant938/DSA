@@ -1,30 +1,25 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+// Single Number (LC 136): Optimal O(n) time, O(1) space using XOR self-cancellation.
+// Properties: a ^ a = 0, a ^ 0 = a, and XOR is commutative & associative.
+int findSingleNumber(const vector<int>& nums) {
+    int xr = 0;
+    for (int x : nums) {
+        xr ^= x;
+    }
+    return xr;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-    int maxElement=*max_element(vec.begin(),vec.end());
-    vector<int>mpp(maxElement+1,0);
-    for(int it:vec){
-        mpp[it]++;
-    }
-    for (int i = 0; i < mpp.size(); i++) {
-        if (mpp[i] == 1) {
-            cout << i;
-            return 0;
-        }
-    }
-    cout<<-1;
-
+    cout << findSingleNumber(nums) << '\n';
     return 0;
 }

@@ -67,6 +67,14 @@ Original file missed `return false;` at the end of `twoSum` (UB when no pair exi
 
 Instead of testing all O(n^2) pairs, transform `a + b = k` into a single O(1) lookup for `b = k - a`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Test every pair `(i, j)` → `O(n²)` |
+| **2. Key Leap** | Store visited elements in hash map and probe `k - nums[i]` |
+| **3. Optimal** | **1-pass complement hash map → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

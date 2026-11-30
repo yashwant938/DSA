@@ -67,6 +67,14 @@ Calling raw `mtx.lock()` / `mtx.unlock()` risks **permanent deadlock** if an exc
 
 Without a lock, two threads read the same old `counter`, both add 1, and overwrite each other — silently losing thousands of increments. A mutex serializes the read-modify-write.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Unsynchronized `counter++` causes silent data-race lost updates |
+| **2. Key Leap** | Wrap shared mutation in RAII `std::lock_guard<std::mutex>` (exception-safe!) |
+| **3. Optimal** | **RAII mutex critical section → 100% deterministic** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -83,20 +91,21 @@ Without a lock, two threads read the same old `counter`, both add 1, and overwri
 ### Verified C++ Implementation ([`Threading/mutex.cpp`](../../Threading/mutex.cpp))
 
 ```cpp
-#include <bits/stdc++.h>
+#include <iostream>
 #include <thread>
 #include <mutex>
 #include <chrono>
 using namespace std;
 
+// Exception-safe critical section using RAII std::lock_guard<std::mutex>.
+// Guarantees deterministic counter == 200000 with zero lost updates or leaked locks.
 int counter = 0;
 mutex mtx;
 
 void increment() {
     for (int i = 0; i < 100000; i++) {
-        mtx.lock();
+        lock_guard<mutex> guard(mtx);
         counter++;
-        mtx.unlock();
     }
 }
 
@@ -105,19 +114,14 @@ int main() {
 
     thread t1(increment);
     thread t2(increment);
-
     t1.join();
     t2.join();
 
     auto endTime = chrono::high_resolution_clock::now();
+    auto duration = chrono::duration_cast<chrono::microseconds>(endTime - startTime);
 
-    auto duration = chrono::duration_cast<chrono::microseconds>(
-        endTime - startTime
-    );
-
-    cout << "Counter: " << counter << endl;
+    cout << "Counter: " << counter << '\n';
     cout << "Time: " << duration.count() << " us\n";
-
     return 0;
 }
 ```

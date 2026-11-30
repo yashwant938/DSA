@@ -67,6 +67,14 @@ Marking `vis[u] = 1` on POP instead of PUSH allows the same vertex to be enqueue
 
 Like ripples expanding in concentric rings from a stone dropped in water, BFS finishes every 1-hop neighbor before touching any 2-hop neighbor.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Repeated distance relaxation → `O(V · E)` |
+| **2. Key Leap** | FIFO queue visits nodes in strict hop-distance order; mark ON PUSH |
+| **3. Optimal** | **Queue BFS wavefront → `O(V + E)` / `O(V)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -151,6 +151,14 @@ Output: {prob['example_out']}
 
 {prob['intuition']}
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | {prob['ladder']['brute']} |
+| **2. Key Leap** | {prob['ladder']['leap']} |
+| **3. Optimal** | **{prob['ladder']['optimal']}** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

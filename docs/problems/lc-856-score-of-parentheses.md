@@ -67,6 +67,14 @@ Bonus O(1)-space insight: EVERY leaf `"()"` at nesting depth `d` contributes exa
 
 Each `'('` opens a fresh inner vault while shelving the outer sum on the stack; closing `')'` doubles the inner vault (or awards 1 if empty) and merges it back into the shelved outer sum.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Recursive string splitting finding balanced pivots → `O(n²)` |
+| **2. Key Leap** | Push outer context on `'('`; combine `st.top() + max(2*res, 1)` on `')'` |
+| **3. Optimal** | **Context stack (or `O(1)` depth-bit sum) → `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

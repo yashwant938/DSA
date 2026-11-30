@@ -67,6 +67,14 @@ MUST use `long long`! `n(n+1)(2n+1)/6` overflows 32-bit `int` as soon as `n > 18
 
 Every normal number cancels between actual sums and ideal `1..n` formulas, leaving pure algebraic differences of `x` and `y`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Frequency array `cnt[n+1]` → `O(n)` space |
+| **2. Key Leap** | Form two exact equations from `S - Sn = x - y` and `S2 - S2n = x² - y²` |
+| **3. Optimal** | **Sum + Sum-of-Squares algebra → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

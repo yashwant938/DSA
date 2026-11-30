@@ -67,6 +67,14 @@ Original file was 0 bytes — now populated! Mark `inMST[u] = 1` **ON POP** (NOT
 
 Unlike BFS (mark on push), Prim's & Dijkstra's pop the globally optimal candidate lazily — so a vertex is only finalized when it surfaces at the top of the min-heap.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Scan all crossing edges every step → `O(V²)` |
+| **2. Key Leap** | Min-heap extracts lightest frontier edge lazily; mark `inMST` ON POP |
+| **3. Optimal** | **Min-Heap Prim's MST → `O(E log V)` / `O(V + E)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

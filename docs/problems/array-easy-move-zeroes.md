@@ -18,7 +18,7 @@ Move all `0`s in `nums` to the end of the array in-place while keeping non-zero 
 
 ```text
 Input:  nums = [1, 0, 3, 0, 5, 2]
-Output: [1, 2, 3, 5, 0, 0] (order-preserving: [1, 3, 5, 2, 0, 0])
+Output: [1, 3, 5, 2, 0, 0] (order-preserving)
 ```
 
 > **30-Second Active Recall Challenge:** Look at the animated 3D visual above without scrolling down. Can you recall the **pattern trigger**, the **key invariant**, the **time/space complexity**, and at least **one edge-case trap**?
@@ -32,7 +32,7 @@ Output: [1, 2, 3, 5, 0, 0] (order-preserving: [1, 3, 5, 2, 0, 0])
 
 <br/>
 
-Partition into non-zero vs zero in-place → either opposite-ends swap (minimum swaps, doesn't preserve relative order) or slow-fast swap (preserves relative order).
+Partition into non-zero vs zero in-place while preserving order → slow `write` pointer marks the next non-zero slot; fast `read` pointer scans ahead and swaps non-zeros into `write++`.
 
 </details>
 
@@ -41,7 +41,7 @@ Partition into non-zero vs zero in-place → either opposite-ends swap (minimum 
 
 <br/>
 
-Opposite-ends (in source): everything `< left` is non-zero and everything `> right` is zero. Order-preserving: `nums[0..write-1]` are all non-zero in original order.
+`nums[0..write-1]` holds all non-zero elements seen so far in their exact original relative order; `[write..read-1]` are all zeroes.
 
 </details>
 
@@ -50,7 +50,7 @@ Opposite-ends (in source): everything `< left` is non-zero and everything `> rig
 
 <br/>
 
-Know which variant the interviewer asks! LeetCode 283 requires **preserving relative order** of non-zeros (use slow/fast pointers `write` and `i`).
+Swapping from opposite ends (`left`/`right`) breaks relative order and fails LC 283! Guard `if (read != write)` to avoid redundant self-swaps.
 
 </details>
 
@@ -65,16 +65,24 @@ Know which variant the interviewer asks! LeetCode 283 requires **preserving rela
 
 ### Why It Works (Intuition)
 
-Swapping a zero at `left` with a non-zero at `right` minimizes writes; sweeping a `write` pointer forward preserves exact non-zero ordering in O(n) time.
+Every non-zero leaps leftward over the accumulated block of zeroes in O(1) per element, achieving minimal writes and strict relative-order preservation.
+
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Copy non-zeros into temp vector + pad zeroes → `O(n)` space |
+| **2. Key Leap** | Swap each non-zero directly into the next `write` slot |
+| **3. Optimal** | **Order-preserving slow/fast swap → `O(n)` / `O(1)`** |
 
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
 | :--- | :--- | :--- |
-| **Start** | `[1, 0, 3, 0, 5, 2]` | L=0(1), R=5(2) |
-| **Swap L=1,R=5** | `[1, 2, 3, 0, 5, 0]` | 0 at L=1 swaps with 2 at R=5 |
-| **Advance** | `L=3(0), R=4(5)` | Skip non-zeros at L, zeros at R |
-| **Swap L=3,R=4** | `[1, 2, 3, 5, 0, 0]` | All zeroes packed at tail |
+| **read=0 (1)** | `write=0→1, [1,0,3,0,5,2]` | 1 stays in place |
+| **read=2 (3)** | `swap(2,1) → [1,3,0,0,5,2]` | 3 leaps over 0 |
+| **read=4 (5)** | `swap(4,2) → [1,3,5,0,0,2]` | 5 leaps over two 0s |
+| **read=5 (2)** | `swap(5,3) → [1,3,5,2,0,0]` | Order preserved, zeroes at tail! |
 
 ### Complexity Analysis
 
@@ -86,37 +94,31 @@ Swapping a zero at `left` with a non-zero at `right` minimizes writes; sweeping 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-void movesZeroesToEnd(vector<int>& vec,int n){
-    int left=0, right=n-1;
-    while(left<=right){
-        if(vec[left]==0 &&vec[right]==0){
-            right--;
-        }else if(vec[left]==0&&vec[right]!=0){
-            swap(vec[left],vec[right]);
-            left++;
-        }else if(vec[left]!=0 && vec[right]==0){
-            right--;
-        }else{
-            left++;
+
+// Move Zeroes to End (LC 283): Order-preserving in-place O(n) time, O(1) space.
+// Slow pointer `write` tracks where the next non-zero element belongs.
+void moveZeroesToEnd(vector<int>& nums) {
+    int write = 0;
+    for (int read = 0; read < static_cast<int>(nums.size()); read++) {
+        if (nums[read] != 0) {
+            if (read != write) swap(nums[read], nums[write]);
+            write++;
         }
     }
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
 
-    vector<int> vec(n);
-
+    moveZeroesToEnd(nums);
     for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-    movesZeroesToEnd(vec,n);
-    
-    for(auto it:vec){
-        cout<<it<<",";
+        cout << nums[i] << (i + 1 == n ? '\n' : ' ');
     }
     return 0;
 }

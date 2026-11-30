@@ -67,6 +67,14 @@ Must iterate `money` **BACKWARD** (`budget` down to `price`) so each item's firs
 
 Any budget not spent on high-yield first copies should obviously buy copies of the single cheapest item — initializing the DP table with that baseline lets standard 0/1 knapsack solve the entire problem cleanly!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Unbounded + 0/1 mixed DP over all items × copies → TLE |
+| **2. Key Leap** | Sieve multiple gains `O(M log M)`, seed `best[m] = m / cheapest`, prune & run 0/1 knapsack |
+| **3. Optimal** | **Sieve + baseline 0/1 Knapsack → `O(M log M + N·B)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

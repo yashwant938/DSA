@@ -67,6 +67,14 @@ Filename says `435`, actual LeetCode ID is **453**! Don't simulate moves — sim
 
 Only relative height differences matter. Raising everyone else by +1 lowers the one untouched tower by -1 relative to the rest, so total moves equals total excess height above the lowest pillar.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Simulate incrementing `n - 1` elements step-by-step → `O(n · maxVal)` TLE |
+| **2. Key Leap** | Invert frame of reference: `+1` to `n-1` elements == `-1` to 1 element! |
+| **3. Optimal** | **Sum excess above `min` → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

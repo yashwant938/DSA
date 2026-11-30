@@ -67,6 +67,14 @@ Original file was 0 bytes — now populated with the optimal C++ solution! Remem
 
 Directly counting `== k` fails because moving `left` might keep distinct count equal to `k`. Subtracting `<= k - 1` from `<= k` resolves the ambiguity cleanly.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Count distinct ints in every `[i..j]` → `O(n²)` |
+| **2. Key Leap** | Direct `== k` window fails on shrink; subtract `atMost(k) - atMost(k-1)` |
+| **3. Optimal** | **Exact-K = atMost(K)-atMost(K-1) → `O(n)` / `O(k)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

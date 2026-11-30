@@ -67,6 +67,14 @@ Don't forget `max(ans.back()[1], interval[1])` — an earlier interval like `[1,
 
 Sorting brings overlapping spans next to each other on the timeline, reducing interval union to a single linear sweep.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Repeated pairwise overlap checks → `O(n²)` |
+| **2. Key Leap** | Sort by start so every overlapping span sits right next to `ans.back()` |
+| **3. Optimal** | **Sort + 1-pass roof merge → `O(n log n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

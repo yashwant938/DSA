@@ -67,6 +67,14 @@ Watch `long long` for `2LL * minP`, `spent`, `total`, and `B`! Also note the unu
 
 Comparing items-per-dollar (`2 / p` vs `1 / minP`) exposes the crisp `p <= 2 * minP` threshold — slashing complexity from O(N·B) knapsack down to O(N log N) greedy!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | 0/1 Knapsack over `budget = 10⁹` → OOM & TLE! |
+| **2. Key Leap** | Each bonus buys 2 items for `p` — beats `minP` iff `p <= 2 * minP`! Sort & take greedily |
+| **3. Optimal** | **Sieve + Greedy `p <= 2*minP` → `O(n log n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

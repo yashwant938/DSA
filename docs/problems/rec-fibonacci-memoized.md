@@ -67,6 +67,14 @@ Allocate `dp(n + 1, -1)` (size `n + 1`, NOT `n`, so `dp[n]` is valid!). Can shri
 
 Naive Fibonacci recomputes `F(2)` exponentially many times; memoization turns the exploding binary tree into a lean linear ladder.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Plain recursion `f(n-1) + f(n-2)` → `O(2ⁿ)` exponential blowup! |
+| **2. Key Leap** | Cache each state in `dp[n]` on first visit to prune duplicate subtrees |
+| **3. Optimal** | **Top-down DP memoization → `O(n)` / `O(n)` (or `O(1)` iterative)** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

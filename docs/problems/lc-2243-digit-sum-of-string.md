@@ -67,6 +67,14 @@ Guard the last partial chunk with `j < s.length() && j < i + k`! Don't mutate `s
 
 Direct simulation with a clean inner stride loop converges in very few rounds because digit sums shrink string length exponentially.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Convert giant digit chunks to integers (overflows 64-bit!) |
+| **2. Key Leap** | Sum `s[j] - '0'` directly per stride-`k` chunk and build next string |
+| **3. Optimal** | **Chunk-and-compress loop → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

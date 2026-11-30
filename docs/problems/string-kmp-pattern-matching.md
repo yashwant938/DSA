@@ -67,6 +67,14 @@ After recording a full match (`j == m`), set `j = lps[j - 1]` (NOT `j = 0`) so o
 
 The LPS array remembers how much of the pattern you've ALREADY matched as a valid prefix, letting you slide the pattern forward in one snap without re-reading text characters.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Restart pattern at `j=0` & back up text `i` on mismatch → `O(n · m)` |
+| **2. Key Leap** | Precompute LPS border table so `j = lps[j-1]` without ever rewinding `i` |
+| **3. Optimal** | **KMP Prefix Automaton → `O(n + m)` / `O(m)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

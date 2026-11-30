@@ -2,17 +2,27 @@
 <title id="t">Count Subarrays with Given XOR K — 3D Animated Recall Visual</title>
 <desc id="d">Prefix XOR mirrors against k to find matching earlier cuts. Formula: cnt += mpp[xr ^ k]; mpp[xr]++</desc>
 <defs>
-  <radialGradient id="bg" cx="68%" cy="46%" r="76%">
-    <stop offset="0%" stop-color="#16323e"/>
-    <stop offset="56%" stop-color="#0d1f28"/>
-    <stop offset="100%" stop-color="#071217"/>
+  <radialGradient id="bg" cx="68%" cy="42%" r="82%">
+    <stop offset="0%" stop-color="#142d42"/>
+    <stop offset="48%" stop-color="#0a1929"/>
+    <stop offset="100%" stop-color="#050b14"/>
   </radialGradient>
-  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+  <radialGradient id="neb1" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#6ee7b7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
   </radialGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M32 0H0V32" fill="none" stroke="#6aa0b0" stroke-width="0.6" opacity="0.11"/>
+  <radialGradient id="neb2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rimTop" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#8be9fd"/>
+    <stop offset="50%" stop-color="#9ef7cb"/>
+    <stop offset="100%" stop-color="#cfc2ff"/>
+  </linearGradient>
+  <pattern id="isoGrid" width="44" height="22" patternUnits="userSpaceOnUse">
+    <path d="M 0,11 L 22,0 L 44,11 L 22,22 Z" fill="none" stroke="#6ec5df" stroke-width="0.6" opacity="0.12"/>
   </pattern>
 </defs>
 <style>
@@ -20,6 +30,10 @@
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .pulse{animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.52}}
+.tw0{animation:tw 3.2s ease-in-out infinite}
+.tw1{animation:tw 4.4s ease-in-out 1.1s infinite}
+.tw2{animation:tw 3.8s ease-in-out 2.0s infinite}
+@keyframes tw{0%,100%{opacity:.18}50%{opacity:.85}}
 .flow{stroke-dasharray:7 6;animation:flow 1.8s linear infinite}
 @keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
 .prog-bar{animation:prog 11.2s linear infinite;transform-origin:0 0}
@@ -42,12 +56,33 @@
 @keyframes p3{0%,71.00%{fill:#345663;opacity:0.6}75.00%,96.00%{fill:#ffd099;opacity:1}99.90%,100%{fill:#345663;opacity:0.6}}
 @media(prefers-reduced-motion:reduce){.bob,.pulse,.flow,.prog-bar{animation:none!important}.frame-0,.frame-1,.frame-2{animation:none!important;opacity:0!important}.frame-3{animation:none!important;opacity:1!important}}
 </style>
-<rect width="920" height="420" rx="18" fill="url(#bg)"/>
-<rect x="330" y="16" width="574" height="356" rx="14" fill="url(#grid)" stroke="#234857" stroke-width="1"/>
-<ellipse cx="614" cy="202" rx="250" ry="150" fill="url(#glow)"/>
+<rect width="920" height="420" rx="18" fill="url(#bg)" stroke="#244a63" stroke-width="1.2"/>
+<rect x="28" y="0" width="286" height="3" rx="1.5" fill="url(#rimTop)" opacity="0.85"/>
+<rect x="330" y="16" width="574" height="352" rx="14" fill="#07121e" stroke="#295670" stroke-width="1.2"/>
+<rect x="330" y="16" width="574" height="352" rx="14" fill="url(#isoGrid)"/>
+<ellipse cx="635" cy="186" rx="255" ry="155" fill="url(#neb1)"/>
+<ellipse cx="465" cy="112" rx="170" ry="110" fill="url(#neb2)"/>
+<circle cx="482" cy="266" r="1.0" fill="#8be9fd" class="tw0"/>
+<circle cx="358" cy="88" r="1.6" fill="#cfc2ff" class="tw1"/>
+<circle cx="798" cy="160" r="2.1" fill="#9ef7cb" class="tw2"/>
+<circle cx="802" cy="35" r="1.0" fill="#ffd099" class="tw0"/>
+<circle cx="513" cy="354" r="1.6" fill="#8be9fd" class="tw1"/>
+<circle cx="652" cy="85" r="2.1" fill="#cfc2ff" class="tw2"/>
+<circle cx="544" cy="117" r="1.0" fill="#9ef7cb" class="tw0"/>
+<circle cx="523" cy="270" r="1.6" fill="#ffd099" class="tw1"/>
+<circle cx="871" cy="137" r="2.1" fill="#8be9fd" class="tw2"/>
+<circle cx="808" cy="205" r="1.0" fill="#cfc2ff" class="tw0"/>
+<circle cx="662" cy="345" r="1.6" fill="#9ef7cb" class="tw1"/>
+<circle cx="435" cy="284" r="2.1" fill="#ffd099" class="tw2"/>
+<circle cx="490" cy="279" r="1.0" fill="#8be9fd" class="tw0"/>
+<circle cx="739" cy="186" r="1.6" fill="#cfc2ff" class="tw1"/>
+<circle cx="811" cy="106" r="2.1" fill="#9ef7cb" class="tw2"/>
+<circle cx="448" cy="218" r="1.0" fill="#ffd099" class="tw0"/>
+<circle cx="470" cy="114" r="1.6" fill="#8be9fd" class="tw1"/>
+<circle cx="439" cy="188" r="2.1" fill="#cfc2ff" class="tw2"/>
 
 <!-- Left Editorial Recall Rail -->
-<rect x="28" y="28" width="204" height="24" rx="12" fill="#122b36" stroke="#2f6678" stroke-width="1"/>
+<rect x="28" y="28" width="204" height="24" rx="12" fill="#0e2436" stroke="#367591" stroke-width="1"/>
 <text x="40" y="44" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">#027 · ARRAYS · HARD</text>
 <rect x="240" y="28" width="74" height="24" rx="12" fill="#421821" stroke="#c53030" stroke-width="1"/>
 <text x="277" y="44" fill="#fc8181" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">HARD</text>
@@ -56,20 +91,22 @@
 <text x="28" y="160" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Prefix XOR mirrors against k to find</text><text x="28" y="178" fill="#9ab9c5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">matching earlier cuts</text>
 
 <!-- Pattern & Complexity Chips -->
-<rect x="28" y="206" width="286" height="28" rx="8" fill="#102530" stroke="#264f5e" stroke-width="1"/>
+<rect x="28" y="206" width="286" height="28" rx="8" fill="#0d2130" stroke="#2c5c73" stroke-width="1"/>
 <text x="38" y="224" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="10.3" font-weight="700">PATTERN: Prefix XOR + Frequency Hash Map</text>
 
 <!-- Key Invariant Formula Vault -->
-<rect x="28" y="244" width="286" height="60" rx="10" fill="#0b1a22" stroke="#366b7d" stroke-width="1.2"/>
-<text x="40" y="263" fill="#7aa6b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
+<rect x="28" y="244" width="286" height="60" rx="10" fill="#081622" stroke="#3d7a96" stroke-width="1.2"/>
+<text x="40" y="263" fill="#84b4c7" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
 <text x="40" y="288" fill="#e6fbff" font-family="ui-monospace,Consolas,monospace" font-size="12.2" font-weight="700">cnt += mpp[xr ^ k]; mpp[xr]++</text>
 
 <!-- Animated 3D Frames -->
 <g class="frame-0">
-<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
-<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
-<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
-<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<ellipse cx="612.0" cy="304.0" rx="218.1" ry="51.5" fill="#02050a" opacity="0.72"/>
+<ellipse cx="612.0" cy="296.0" rx="190.2" ry="42.9" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 6"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#152b3b" stroke="#3c7d96" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0c1a26" stroke="#285468" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#122736" stroke="#6ee7f7" stroke-opacity="0.78" stroke-width="1.5"/>
+<polygon points="612.0,214.6 806.9,270.0 612.0,325.4 417.1,270.0" fill="#0d1e2b" stroke="#8be9fd" stroke-opacity="0.28" stroke-width="1"/>
 <ellipse cx="528.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
 <polygon points="492.0,168.0 548.0,168.0 548.0,266.0 492.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
 <polygon points="548.0,168.0 564.0,158.0 564.0,256.0 548.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
@@ -88,10 +125,12 @@
 <text x="704.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
 <rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 1/4 · xr=4, need 4^6=2 (0)</text>
 </g><g class="frame-1">
-<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
-<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
-<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
-<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<ellipse cx="612.0" cy="304.0" rx="218.1" ry="51.5" fill="#02050a" opacity="0.72"/>
+<ellipse cx="612.0" cy="296.0" rx="190.2" ry="42.9" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 6"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#152b3b" stroke="#3c7d96" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0c1a26" stroke="#285468" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#122736" stroke="#6ee7f7" stroke-opacity="0.78" stroke-width="1.5"/>
+<polygon points="612.0,214.6 806.9,270.0 612.0,325.4 417.1,270.0" fill="#0d1e2b" stroke="#8be9fd" stroke-opacity="0.28" stroke-width="1"/>
 <ellipse cx="528.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
 <polygon points="492.0,168.0 548.0,168.0 548.0,266.0 492.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
 <polygon points="548.0,168.0 564.0,158.0 564.0,256.0 548.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
@@ -111,10 +150,12 @@
 <text x="704.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
 <rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 2/4 · xr=6, need 0 → +1 ([4,2…</text>
 </g><g class="frame-2">
-<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
-<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
-<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
-<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<ellipse cx="612.0" cy="304.0" rx="218.1" ry="51.5" fill="#02050a" opacity="0.72"/>
+<ellipse cx="612.0" cy="296.0" rx="190.2" ry="42.9" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 6"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#152b3b" stroke="#3c7d96" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0c1a26" stroke="#285468" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#122736" stroke="#6ee7f7" stroke-opacity="0.78" stroke-width="1.5"/>
+<polygon points="612.0,214.6 806.9,270.0 612.0,325.4 417.1,270.0" fill="#0d1e2b" stroke="#8be9fd" stroke-opacity="0.28" stroke-width="1"/>
 <polygon points="492.0,240.0 548.0,240.0 548.0,266.0 492.0,266.0" fill="#172930" stroke="#33515e" stroke-opacity="0.6" stroke-width="1.1"/>
 <polygon points="548.0,240.0 564.0,230.0 564.0,256.0 548.0,266.0" fill="#0e1b21" stroke="#33515e" stroke-opacity="0.35" stroke-width="1"/>
 <polygon points="492.0,240.0 508.0,230.0 564.0,230.0 548.0,240.0" fill="#243b45" stroke="#33515e" stroke-width="1.4"/>
@@ -133,10 +174,12 @@
 <text x="704.0" y="288.0" fill="#8ab3c2" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">2^0=1</text>
 <rect x="28" y="316" width="286" height="44" rx="10" fill="#132934" stroke="#ffd099" stroke-opacity="0.65" stroke-width="1.2"/><circle cx="46" cy="338" r="4.5" fill="#ffd099"/><text x="59" y="342" fill="#ffe7c7" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">STEP 3/4 · xr=2, need 4 (2×) → +2</text>
 </g><g class="frame-3">
-<ellipse cx="612.0" cy="300.0" rx="204.2" ry="47.5" fill="#02070a" opacity="0.62"/>
-<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#162c36" stroke="#2d5463" stroke-width="1"/>
-<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0e1e26" stroke="#234452" stroke-width="1"/>
-<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>
+<ellipse cx="612.0" cy="304.0" rx="218.1" ry="51.5" fill="#02050a" opacity="0.72"/>
+<ellipse cx="612.0" cy="296.0" rx="190.2" ry="42.9" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 6"/>
+<polygon points="380.0,270.0 612.0,336.0 612.0,350.0 380.0,284.0" fill="#152b3b" stroke="#3c7d96" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,336.0 844.0,270.0 844.0,284.0 612.0,350.0" fill="#0c1a26" stroke="#285468" stroke-opacity="0.65" stroke-width="1.1"/>
+<polygon points="612.0,204.0 844.0,270.0 612.0,336.0 380.0,270.0" fill="#122736" stroke="#6ee7f7" stroke-opacity="0.78" stroke-width="1.5"/>
+<polygon points="612.0,214.6 806.9,270.0 612.0,325.4 417.1,270.0" fill="#0d1e2b" stroke="#8be9fd" stroke-opacity="0.28" stroke-width="1"/>
 <ellipse cx="528.0" cy="163.0" rx="34.7" ry="16" fill="#ffd099" opacity="0.22" class="pulse"/>
 <polygon points="492.0,168.0 548.0,168.0 548.0,266.0 492.0,266.0" fill="#de7d42" stroke="#ffebc9" stroke-opacity="0.6" stroke-width="1.1"/>
 <polygon points="548.0,168.0 564.0,158.0 564.0,256.0 548.0,266.0" fill="#9a3f1d" stroke="#ffebc9" stroke-opacity="0.35" stroke-width="1"/>
@@ -158,10 +201,10 @@
 </g>
 
 <!-- Bottom Synchronized Timeline HUD -->
-<line x1="28" y1="376" x2="892" y2="376" stroke="#1e3f4d" stroke-width="1"/>
-<text x="28" y="397" fill="#7ca5b3" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME O(n) · SPACE O(n)</text>
+<line x1="28" y1="376" x2="892" y2="376" stroke="#1e4259" stroke-width="1"/>
+<text x="28" y="397" fill="#82adc2" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME O(n) · SPACE O(n)</text>
 <circle cx="350" cy="393" r="5" class="pip-0" fill="#345663"/><circle cx="374" cy="393" r="5" class="pip-1" fill="#345663"/><circle cx="398" cy="393" r="5" class="pip-2" fill="#345663"/><circle cx="422" cy="393" r="5" class="pip-3" fill="#345663"/>
-<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#132a34"/>
-<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="#8be9fd" class="prog-bar"/></g>
-<text x="892" y="397" fill="#6f9aa8" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · BITS3D</text>
+<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#102536"/>
+<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="url(#rimTop)" class="prog-bar"/></g>
+<text x="892" y="397" fill="#77a6bd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · BITS3D</text>
 </svg>

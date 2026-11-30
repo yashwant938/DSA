@@ -67,6 +67,14 @@ Original repo file was empty (0 bytes) — now populated with the clean O(n) C++
 
 A `0` completely severs any streak before it, so you never need to look back — just reset the streak counter and keep scanning.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Test every subarray `[i..j]` for all-1s → `O(n²)` |
+| **2. Key Leap** | Any `0` severs earlier streaks; reset running counter to 0 |
+| **3. Optimal** | **Single-pass streak tracker → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

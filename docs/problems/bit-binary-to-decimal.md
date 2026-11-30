@@ -67,6 +67,14 @@ Reading a binary input as `int` overflows at just 10 bits (`1111111111` > `10^9`
 
 Every lit LED pillar adds its power-of-two weight (`2^0, 2^1, 2^2, 2^3...`) into the decimal sum.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Call `pow(2, k)` (floating-point!) at each bit |
+| **2. Key Leap** | Carry integer `base <<= 1` or Horner's rule `dec = (dec << 1) | bit` |
+| **3. Optimal** | **Positional shift accumulation → `O(bits)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

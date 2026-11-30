@@ -67,6 +67,14 @@ Original file had duplicate `int cnt=0` AND looped `i < mpp.size()` instead of `
 
 XOR is its own inverse (`a ^ b = c ⇔ a = c ^ b`), turning any subarray XOR query into an O(1) hash lookup.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Nested XOR loop over all `[i..j]` → `O(n²)` |
+| **2. Key Leap** | XOR is self-inverse: look up earlier prefix `xr ^ k` in hash map |
+| **3. Optimal** | **Prefix XOR + freq map → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

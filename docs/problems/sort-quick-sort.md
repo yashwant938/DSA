@@ -67,6 +67,14 @@ Worst case degrades to O(n²) on already-sorted input if you always pick `a[low]
 
 Unlike Merge Sort (work happens AFTER recursion), Quick Sort does its work BEFORE recursing — requiring O(1) auxiliary array memory and amazing cache locality.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Merge Sort needs `O(n)` temp buffer |
+| **2. Key Leap** | Partition around pivot in-place BEFORE recursing for cache locality |
+| **3. Optimal** | **Hoare-partition Quick Sort → `O(n log n)` avg / `O(log n)` stack** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

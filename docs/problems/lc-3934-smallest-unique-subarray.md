@@ -67,6 +67,14 @@ Pack `(a, b)` into 64-bit `(long long)a << 32 | b` cleanly since IDs fit in 32-b
 
 Same exact sparse-table overlap trick as RMQ, applied to substring equivalence classes — 100% deterministic (zero rolling-hash collision chance!) in O(n log n)!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hash all `O(n²)` substrings → `O(n³)` TLE (or risky collision-prone rolling hash) |
+| **2. Key Leap** | Binary search monotonic length `L` + exact KMR overlapping `2^k`-block IDs! |
+| **3. Optimal** | **KMR doubling + BS on length → `O(n log n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -4,7 +4,7 @@
 
 | Category | Difficulty | Primary Pattern | Target Complexity |
 | :--- | :---: | :--- | :---: |
-| **Arrays · Medium** | 🟡 Medium | `XOR Self-Cancellation / Frequency Array` | **O(n)** time · **O(1) with XOR (O(max) with freq array)** space |
+| **Arrays · Medium** | 🟡 Medium | `XOR Self-Cancellation / Frequency Array` | **O(n)** time · **O(1)** space |
 
 <p align="center">
   <img src="../visuals/problems/array-medium-single-number.svg" alt="Single Number (Appears Once) — animated 3D isometric algorithm visual" width="100%" />
@@ -50,7 +50,7 @@ XOR is commutative and associative: `(1^1) ^ (2^2) ^ 4 = 0 ^ 0 ^ 4 = 4`.
 
 <br/>
 
-The original frequency-array approach (`mpp[maxElement+1]`) breaks on negative numbers or huge values (`10^9`). Prefer `int xr = 0; for (int x : nums) xr ^= x;`!
+Frequency arrays fail on negative numbers or `10^9` values, and hash maps cost O(n) space. XOR works for ALL signed 32-bit integers in O(1) extra space!
 
 </details>
 
@@ -67,6 +67,14 @@ The original frequency-array approach (`mpp[maxElement+1]`) breaks on negative n
 
 Every bit contributed by a duplicate pair toggles ON then OFF; only the solo element's bits remain lit.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hash map or frequency array → `O(n)` / `O(max)` space |
+| **2. Key Leap** | XOR cancels every twin (`a ^ a = 0`) leaving only the unique value |
+| **3. Optimal** | **Single-pass bitwise XOR → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -78,7 +86,7 @@ Every bit contributed by a duplicate pair toggles ON then OFF; only the solo ele
 ### Complexity Analysis
 
 - **Time Complexity:** `O(n)`
-- **Space Complexity:** `O(1) with XOR (O(max) with freq array)`
+- **Space Complexity:** `O(1)`
 
 ### Verified C++ Implementation ([`Array/Medium/NumberApearsonce.cpp`](../../Array/Medium/NumberApearsonce.cpp))
 
@@ -86,31 +94,26 @@ Every bit contributed by a duplicate pair toggles ON then OFF; only the solo ele
 #include <bits/stdc++.h>
 using namespace std;
 
+// Single Number (LC 136): Optimal O(n) time, O(1) space using XOR self-cancellation.
+// Properties: a ^ a = 0, a ^ 0 = a, and XOR is commutative & associative.
+int findSingleNumber(const vector<int>& nums) {
+    int xr = 0;
+    for (int x : nums) {
+        xr ^= x;
+    }
+    return xr;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-    int maxElement=*max_element(vec.begin(),vec.end());
-    vector<int>mpp(maxElement+1,0);
-    for(int it:vec){
-        mpp[it]++;
-    }
-    for (int i = 0; i < mpp.size(); i++) {
-        if (mpp[i] == 1) {
-            cout << i;
-            return 0;
-        }
-    }
-    cout<<-1;
-
+    cout << findSingleNumber(nums) << '\n';
     return 0;
 }
 ```

@@ -67,6 +67,14 @@ Don't add `rowCount` and `colCount` directly (you'd double-count servers at inte
 
 Projecting the 2D grid onto two 1D histograms reduces graph reachability to an O(1) lookup per cell.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Run BFS/DFS or check entire row+col per server → `O(mn(m+n))` |
+| **2. Key Leap** | Pre-tally `rowCount[i]` and `colCount[j]` in 1 pass, then O(1) check `> 1` |
+| **3. Optimal** | **Row/Col degree projection → `O(m · n)` / `O(m + n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

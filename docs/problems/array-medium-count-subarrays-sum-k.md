@@ -67,6 +67,14 @@ Original file had TWO bugs: missing `cnt += mpp[remove];` and typo `countSubarra
 
 Every prior occurrence of `preSum - k` marks a valid starting cut whose suffix up to `i` sums to exactly `k`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Compute every subarray sum `[i..j]` → `O(n²)` |
+| **2. Key Leap** | Count earlier prefixes equal to `preSum - k` via frequency map (`mpp[0]=1`) |
+| **3. Optimal** | **Prefix sum + freq hash map → `O(n)` / `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

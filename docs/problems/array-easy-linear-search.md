@@ -67,6 +67,14 @@ Original file had parameter `int m` while looping `i < n` (compile bug — now f
 
 Without order or auxiliary hashing, every element is equally likely to hold `k`, giving a tight Ω(n) worst-case lower bound.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Check every index without early exit → `O(n)` |
+| **2. Key Leap** | Short-circuit immediately upon hitting `nums[i] == k` |
+| **3. Optimal** | **Early-exit linear scan → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

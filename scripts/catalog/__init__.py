@@ -5,11 +5,14 @@ from .part2_search_window import PROBLEMS as P2
 from .part3_sort_graph_str_rec import PROBLEMS as P3
 from .part4_daily_leetcode import PROBLEMS as P4
 from .part5_cpp_systems import PROBLEMS as P5
+from .ladders import LADDERS
 
 ALL_PROBLEMS = []
 for _idx, _item in enumerate(P1 + P2 + P3 + P4 + P5, start=1):
     entry = dict(_item)
     entry["id"] = _idx
+    brute, leap, optimal = LADDERS[entry["slug"]]
+    entry["ladder"] = {"brute": brute, "leap": leap, "optimal": optimal}
     ALL_PROBLEMS.append(entry)
 
 CATEGORIES_ORDER = [

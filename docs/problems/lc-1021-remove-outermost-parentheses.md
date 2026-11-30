@@ -67,6 +67,14 @@ Post-increment vs pre-increment matters! `opened++ > 0` tests the OLD value (ski
 
 Every primitive component starts by lifting depth `0 → 1` and finishes by dropping depth `1 → 0` — simply filter out those two ground-floor transitions.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Maintain explicit stack + slice primitive substrings → `O(n)` space |
+| **2. Key Leap** | Track single `opened` depth counter skipping `0→1` and `1→0` boundary chars |
+| **3. Optimal** | **Depth-counter filter → `O(n)` / `O(1)` extra** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

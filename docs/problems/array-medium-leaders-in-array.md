@@ -67,6 +67,14 @@ Original code accidentally reversed and returned `vec` instead of `ans` (fixed!)
 
 Imagine looking at a city skyline from the far right: only buildings taller than everything in front of them are visible.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | For each `i`, scan `[i+1..n-1]` → `O(n²)` |
+| **2. Key Leap** | Walk right-to-left carrying one `maxRight` skyline scalar |
+| **3. Optimal** | **Right-to-left suffix max → `O(n)` / `O(1)` extra** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

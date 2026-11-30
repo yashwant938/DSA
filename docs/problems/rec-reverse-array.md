@@ -67,6 +67,14 @@ Passing `vec` by value instead of reference (`vector<int>&`) silently reverses a
 
 Eliminating the redundant `right` parameter shows that paired indices obey `left + right = n - 1` — the same pattern used for palindrome checks.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Copy into new reversed vector → `O(n)` space |
+| **2. Key Leap** | Swap `a[L]` with mirror `a[n - 1 - L]` until `L >= n / 2` |
+| **3. Optimal** | **Single-index mirror recursion → `O(n)` / `O(n)` stack** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

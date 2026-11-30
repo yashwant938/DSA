@@ -67,6 +67,14 @@ Initializing `maxi = 0` fails when all array elements are negative! Also guard e
 
 Sorting costs O(n log n), which is overkill when you only care about rank 1. A linear scan compares each incoming pillar against the current champion and updates in O(1).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Sort array & read `a[n-1]` → `O(n log n)` |
+| **2. Key Leap** | Only rank-1 matters; skip full ordering via 1 running scalar |
+| **3. Optimal** | **Single-pass `maxi` scan → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

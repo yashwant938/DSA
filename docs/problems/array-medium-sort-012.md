@@ -67,6 +67,14 @@ When `nums[mid] == 2`, swap with `high` and decrement `high`, **DO NOT increment
 
 Every step shrinks the unknown region `[mid..high]` by 1 element, guaranteeing O(n) single-pass sorting with O(1) space.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Library sort `O(n log n)` or 2-pass count & rewrite |
+| **2. Key Leap** | Partition into 3 live zones `[0s | 1s | unknown | 2s]` in 1 pass |
+| **3. Optimal** | **Dutch National Flag (`L, M, R`) → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

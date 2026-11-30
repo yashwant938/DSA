@@ -67,6 +67,14 @@ Recomputing `maxFreq` over 26 letters works (O(26n)), OR skip the 26-loop with `
 
 In any window, keep the single most frequent letter untouched and repaint every other letter; that costs exactly `len - maxFreq` edits.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Test every substring & recompute `maxFreq` → `O(26·n²)` |
+| **2. Key Leap** | Window valid iff `len - maxFreq <= k`; keep monotonic high-water `maxFreq` |
+| **3. Optimal** | **Dominant-freq O(n) window → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -86,32 +94,22 @@ In any window, keep the single most frequent letter untouched and repaint every 
 #include <bits/stdc++.h>
 using namespace std;
 
-int func(string str, int k) {
-    int left = 0, right = 0;
-    int maxLen = 0, maxfreq = 0;
-    int hash[26] = {0};
+// LeetCode 424: Longest Repeating Character Replacement
+// Optimal O(n) time, O(1) space (26-slot array).
+// High-water invariant: never need to shrink below best length or recompute maxFreq.
+int characterReplacement(const string& s, int k) {
+    int freq[26] = {0};
+    int left = 0, maxFreq = 0, maxLen = 0;
 
-    while (right < str.size()) {
+    for (int right = 0; right < static_cast<int>(s.size()); right++) {
+        maxFreq = max(maxFreq, ++freq[s[right] - 'A']);
 
-        hash[str[right] - 'A']++;
-
-        maxfreq = max(maxfreq, hash[str[right] - 'A']);
-
-        while ((right - left + 1) - maxfreq > k) {
-            hash[str[left] - 'A']--;
+        if ((right - left + 1) - maxFreq > k) {
+            freq[s[left] - 'A']--;
             left++;
-
-            // Recalculate maximum frequency
-            maxfreq = 0;
-            for (int i = 0; i < 26; i++) {
-                maxfreq = max(maxfreq, hash[i]);
-            }
         }
-
         maxLen = max(maxLen, right - left + 1);
-        right++;
     }
-
     return maxLen;
 }
 
@@ -120,13 +118,9 @@ int main() {
     cin.tie(nullptr);
 
     string str;
-    cin >> str;
-
     int k;
-    cin >> k;
-
-    cout << func(str, k) << "\n";
-
+    cin >> str >> k;
+    cout << characterReplacement(str, k) << '\n';
     return 0;
 }
 ```

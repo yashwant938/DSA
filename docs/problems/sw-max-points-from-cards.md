@@ -67,6 +67,14 @@ Watch the index order when trading: drop `cards[k - 1]` first (innermost left ca
 
 Equivalently, picking `k` from the ends leaves a contiguous unpicked window of `n - k` cards in the middle — maximizing your hand minimizes that middle window.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Try all `k+1` splits by re-summing each → `O(k²)` |
+| **2. Key Leap** | Take first `k` from left, then trade 1 left card for 1 right card `k` times |
+| **3. Optimal** | **Prefix-to-suffix trade window → `O(k)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

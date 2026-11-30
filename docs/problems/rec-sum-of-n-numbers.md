@@ -67,6 +67,14 @@ Use `long long` if `n > 65000` so `sum` doesn't overflow 32-bit `int`.
 
 Parameterized recursion is tail-recursive (answer is ready right at the base case), whereas functional recursion mirrors mathematical recurrences used in DP.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Recompute partial sums repeatedly |
+| **2. Key Leap** | Carry accumulator downward (`f(n-1, sum+n)`) or return `n + f(n-1)` |
+| **3. Optimal** | **Parameterized/Functional → `O(n)` (Closed form `O(1)`)** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

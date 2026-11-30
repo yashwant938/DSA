@@ -67,6 +67,14 @@ If an input array contains internal duplicates (e.g. `[1, 1, 2]`), guard with `i
 
 Instead of throwing everything into a `std::set` in O((n+m) log(n+m)), exploit the sorted order to emit the union in linear time.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Push both arrays into `std::set` → `O((n+m) log(n+m))` |
+| **2. Key Leap** | Exploit sorted order with two pointers + `ans.back()` dedup |
+| **3. Optimal** | **Two-pointer zipper merge → `O(n + m)` / `O(n + m)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -86,60 +94,41 @@ Instead of throwing everything into a `std::set` in O((n+m) log(n+m)), exploit t
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-void unionArray(vector<int>vec, vector<int>vec2){
-    int n=vec.size(),m=vec2.size();
-    int left=0;
-    int right=0;
-    
-    vector<int>ans;
-    while(left<n && right<m){
-        if(vec[left]>vec2[right]){
-            ans.push_back(vec2[right]);
-            right++;
-        }else if(vec[left]<vec2[right]){
-            ans.push_back(vec[left]);
-            left++;
-        }else{
-            ans.push_back(vec[left]);
-            right++;
-            left++;
-        }
+
+// Union of Two Sorted Arrays (deduplicated): O(n + m) time, O(n + m) output.
+vector<int> unionOfSortedArrays(const vector<int>& a, const vector<int>& b) {
+    int n = static_cast<int>(a.size()), m = static_cast<int>(b.size());
+    int i = 0, j = 0;
+    vector<int> ans;
+    auto pushUnique = [&](int val) {
+        if (ans.empty() || ans.back() != val) ans.push_back(val);
+    };
+
+    while (i < n && j < m) {
+        if (a[i] <= b[j]) pushUnique(a[i++]);
+        else pushUnique(b[j++]);
     }
-    while(left<n){
-        ans.push_back(vec[left]);
-        left++;
-    }
-    while(right<m){
-        ans.push_back(vec2[right]);
-        right++;
-    }
-    
-    for(auto it: ans){
-        cout<<it<<",";
-    }
+    while (i < n) pushUnique(a[i++]);
+    while (j < m) pushUnique(b[j++]);
+    return ans;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
+    int n, m;
     cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    cin >> m;
+    vector<int> b(m);
+    for (int i = 0; i < m; i++) cin >> b[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
+    auto res = unionOfSortedArrays(a, b);
+    for (size_t k = 0; k < res.size(); k++) {
+        cout << res[k] << (k + 1 == res.size() ? '\n' : ' ');
     }
-    int m;
-    cin>>m;
-    vector<int>vec2(m);
-    for(int i=0;i<m;i++)
-    {
-        cin>>vec2[i];
-    }
-
-
-    unionArray(vec,vec2);
     return 0;
 }
 ```

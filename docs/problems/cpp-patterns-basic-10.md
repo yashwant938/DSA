@@ -67,6 +67,14 @@ Off-by-one between 0-indexed (`i = 0..n-1`) and 1-indexed (`i = 1..n`) formulas!
 
 Pattern drills train instant mental mapping from `(row, col)` coordinates to loop invariants — the same muscle used in 2D DP tables and matrix traversals.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hardcoding string lines or nested conditionals |
+| **2. Key Leap** | Express `spaces(i)` and `symbols(i)` directly as linear formulas of row `i` |
+| **3. Optimal** | **Row-indexed coordinate math → `O(n²)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ If majority existence isn't guaranteed, ALWAYS run a second verification pass to
 
 Think of elements as voters from opposing teams canceling 1-for-1. A team with > 50% of all seats can never be completely eliminated.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Hash map frequency count → `O(n)` space, or sort → `O(n log n)` |
+| **2. Key Leap** | Cancel pairs of differing elements 1-for-1; >50% majority must survive |
+| **3. Optimal** | **Boyer-Moore Voting + verify → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -67,6 +67,14 @@ Original file forgot `return maxLen;` (fixed!). If negatives exist, sliding wind
 
 Expand `right` to grow the sum; whenever `sum > k`, trim `left` until `sum <= k`; whenever `sum == k`, record `right - left + 1`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Check all subarrays `[i..j]` → `O(n²)` |
+| **2. Key Leap** | Monotonic positives shrink with 2 pointers; arbitrary ints use earliest prefix map |
+| **3. Optimal** | **Sliding window / Prefix map → `O(n)` / `O(1)` or `O(n)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

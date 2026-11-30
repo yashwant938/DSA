@@ -67,6 +67,14 @@ Unlocking a mutex when `try_lock()` returned `false` is **Undefined Behavior**! 
 
 Unlike `lock()` which puts the thread to sleep until the gate opens, `try_lock()` checks the latch once and immediately walks away to do other work if it's locked.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Blocking `mtx.lock()` stalls thread for full 2s critical section |
+| **2. Key Leap** | Probe latch via `mtx.try_lock()` and execute non-blocking fallback if busy |
+| **3. Optimal** | **Non-blocking `try_lock` → `O(1)` immediate return** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

@@ -175,16 +175,37 @@ def draw_beacon(px, py, text, color="#ffd099", bg="#2a190c"):
 
 
 def draw_platform(cx, cy, rx, ry, depth=14):
-    """Floating isometric architectural slab plinth underneath the 3D scene."""
+    """Floating double-bevelled 3D cyber-architectural plinth with glowing neon rim."""
     top = [(cx, cy - ry), (cx + rx, cy), (cx, cy + ry), (cx - rx, cy)]
     left = [(cx - rx, cy), (cx, cy + ry), (cx, cy + ry + depth), (cx - rx, cy + depth)]
     right = [(cx, cy + ry), (cx + rx, cy), (cx + rx, cy + depth), (cx, cy + ry + depth)]
+    # Inner recessed holo-pad
+    irx, iry = rx * 0.84, ry * 0.84
+    inner = [(cx, cy - iry), (cx + irx, cy), (cx, cy + iry), (cx - irx, cy)]
     return "\n".join([
-        f'<ellipse cx="{cx:.1f}" cy="{cy + depth + 16:.1f}" rx="{rx * 0.88:.1f}" ry="{ry * 0.72:.1f}" fill="#02070a" opacity="0.62"/>',
-        f'<polygon points="{fmt_pts(left)}" fill="#162c36" stroke="#2d5463" stroke-width="1"/>',
-        f'<polygon points="{fmt_pts(right)}" fill="#0e1e26" stroke="#234452" stroke-width="1"/>',
-        f'<polygon points="{fmt_pts(top)}" fill="#18323e" stroke="#427a8c" stroke-width="1.3" stroke-opacity="0.7"/>',
+        f'<ellipse cx="{cx:.1f}" cy="{cy + depth + 20:.1f}" rx="{rx * 0.94:.1f}" ry="{ry * 0.78:.1f}" fill="#02050a" opacity="0.72"/>',
+        f'<ellipse cx="{cx:.1f}" cy="{cy + depth + 12:.1f}" rx="{rx * 0.82:.1f}" ry="{ry * 0.65:.1f}" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 6"/>',
+        f'<polygon points="{fmt_pts(left)}" fill="#152b3b" stroke="#3c7d96" stroke-opacity="0.65" stroke-width="1.1"/>',
+        f'<polygon points="{fmt_pts(right)}" fill="#0c1a26" stroke="#285468" stroke-opacity="0.65" stroke-width="1.1"/>',
+        f'<polygon points="{fmt_pts(top)}" fill="#122736" stroke="#6ee7f7" stroke-opacity="0.78" stroke-width="1.5"/>',
+        f'<polygon points="{fmt_pts(inner)}" fill="#0d1e2b" stroke="#8be9fd" stroke-opacity="0.28" stroke-width="1"/>',
     ])
+
+
+def cosmic_stars_svg(seed_num, x0=340, x1=885, y0=26, y1=355, count=18):
+    """Deterministic twinkling starfield particles for atmospheric depth."""
+    stars = []
+    h = (seed_num * 2654435761) & 0xFFFFFFFF
+    for i in range(count):
+        h = ((h * 1103515245 + 12345) & 0x7FFFFFFF)
+        sx = x0 + (h % max(1, x1 - x0))
+        h = ((h * 1103515245 + 12345) & 0x7FFFFFFF)
+        sy = y0 + (h % max(1, y1 - y0))
+        r = 1.0 + (i % 3) * 0.55
+        col = ("#8be9fd", "#cfc2ff", "#9ef7cb", "#ffd099")[i % 4]
+        cls = f"tw{i % 3}"
+        stars.append(f'<circle cx="{sx}" cy="{sy}" r="{r:.1f}" fill="{col}" class="{cls}"/>')
+    return "\n".join(stars)
 
 
 def wrap_text(text, max_chars=24, max_lines=2):
@@ -218,6 +239,10 @@ def build_frame_css(num_frames, sec_per_frame=2.7):
         "@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}",
         ".pulse{animation:pulse 2.2s ease-in-out infinite}",
         "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.52}}",
+        ".tw0{animation:tw 3.2s ease-in-out infinite}",
+        ".tw1{animation:tw 4.4s ease-in-out 1.1s infinite}",
+        ".tw2{animation:tw 3.8s ease-in-out 2.0s infinite}",
+        "@keyframes tw{0%,100%{opacity:.18}50%{opacity:.85}}",
         ".flow{stroke-dasharray:7 6;animation:flow 1.8s linear infinite}",
         "@keyframes flow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}",
         f".prog-bar{{animation:prog {total}s linear infinite;transform-origin:0 0}}",
@@ -1040,32 +1065,48 @@ def generate_problem_svg(prob):
             f'font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">{escape(line)}</text>'
         )
 
+    stars = cosmic_stars_svg(prob["id"])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
 <title id="t">{escape(prob["title"])} — 3D Animated Recall Visual</title>
 <desc id="d">{escape(viz["subtitle"])}. Formula: {escape(formula)}</desc>
 <defs>
-  <radialGradient id="bg" cx="68%" cy="46%" r="76%">
-    <stop offset="0%" stop-color="#16323e"/>
-    <stop offset="56%" stop-color="#0d1f28"/>
-    <stop offset="100%" stop-color="#071217"/>
+  <radialGradient id="bg" cx="68%" cy="42%" r="82%">
+    <stop offset="0%" stop-color="#142d42"/>
+    <stop offset="48%" stop-color="#0a1929"/>
+    <stop offset="100%" stop-color="#050b14"/>
   </radialGradient>
-  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+  <radialGradient id="neb1" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#6ee7b7" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
   </radialGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M32 0H0V32" fill="none" stroke="#6aa0b0" stroke-width="0.6" opacity="0.11"/>
+  <radialGradient id="neb2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rimTop" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#8be9fd"/>
+    <stop offset="50%" stop-color="#9ef7cb"/>
+    <stop offset="100%" stop-color="#cfc2ff"/>
+  </linearGradient>
+  <pattern id="isoGrid" width="44" height="22" patternUnits="userSpaceOnUse">
+    <path d="M 0,11 L 22,0 L 44,11 L 22,22 Z" fill="none" stroke="#6ec5df" stroke-width="0.6" opacity="0.12"/>
   </pattern>
 </defs>
 <style>
 {css}
 </style>
-<rect width="920" height="420" rx="18" fill="url(#bg)"/>
-<rect x="330" y="16" width="574" height="356" rx="14" fill="url(#grid)" stroke="#234857" stroke-width="1"/>
-<ellipse cx="614" cy="202" rx="250" ry="150" fill="url(#glow)"/>
+<rect width="920" height="420" rx="18" fill="url(#bg)" stroke="#244a63" stroke-width="1.2"/>
+<rect x="28" y="0" width="286" height="3" rx="1.5" fill="url(#rimTop)" opacity="0.85"/>
+<rect x="330" y="16" width="574" height="352" rx="14" fill="#07121e" stroke="#295670" stroke-width="1.2"/>
+<rect x="330" y="16" width="574" height="352" rx="14" fill="url(#isoGrid)"/>
+<ellipse cx="635" cy="186" rx="255" ry="155" fill="url(#neb1)"/>
+<ellipse cx="465" cy="112" rx="170" ry="110" fill="url(#neb2)"/>
+{stars}
 
 <!-- Left Editorial Recall Rail -->
-<rect x="28" y="28" width="204" height="24" rx="12" fill="#122b36" stroke="#2f6678" stroke-width="1"/>
+<rect x="28" y="28" width="204" height="24" rx="12" fill="#0e2436" stroke="#367591" stroke-width="1"/>
 <text x="40" y="44" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">{escape(eyebrow)}</text>
 <rect x="240" y="28" width="74" height="24" rx="12" fill="{d_bg}" stroke="{d_bd}" stroke-width="1"/>
 <text x="277" y="44" fill="{d_fg}" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle">{escape(prob["difficulty"].upper())}</text>
@@ -1074,24 +1115,24 @@ def generate_problem_svg(prob):
 {"".join(sub_svg)}
 
 <!-- Pattern & Complexity Chips -->
-<rect x="28" y="206" width="286" height="28" rx="8" fill="#102530" stroke="#264f5e" stroke-width="1"/>
+<rect x="28" y="206" width="286" height="28" rx="8" fill="#0d2130" stroke="#2c5c73" stroke-width="1"/>
 <text x="38" y="224" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="10.3" font-weight="700">PATTERN: {escape(pattern_txt)}</text>
 
 <!-- Key Invariant Formula Vault -->
-<rect x="28" y="244" width="286" height="60" rx="10" fill="#0b1a22" stroke="#366b7d" stroke-width="1.2"/>
-<text x="40" y="263" fill="#7aa6b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
+<rect x="28" y="244" width="286" height="60" rx="10" fill="#081622" stroke="#3d7a96" stroke-width="1.2"/>
+<text x="40" y="263" fill="#84b4c7" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2">KEY RECALL INVARIANT</text>
 <text x="40" y="288" fill="#e6fbff" font-family="ui-monospace,Consolas,monospace" font-size="{formula_font}" font-weight="700">{escape(formula_txt)}</text>
 
 <!-- Animated 3D Frames -->
 {"".join(frame_groups)}
 
 <!-- Bottom Synchronized Timeline HUD -->
-<line x1="28" y1="376" x2="892" y2="376" stroke="#1e3f4d" stroke-width="1"/>
-<text x="28" y="397" fill="#7ca5b3" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME {escape(time_txt)} · SPACE {escape(space_txt)}</text>
+<line x1="28" y1="376" x2="892" y2="376" stroke="#1e4259" stroke-width="1"/>
+<text x="28" y="397" fill="#82adc2" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TIME {escape(time_txt)} · SPACE {escape(space_txt)}</text>
 {"".join(pips)}
-<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#132a34"/>
-<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="#8be9fd" class="prog-bar"/></g>
-<text x="892" y="397" fill="#6f9aa8" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · {escape(vtype.upper())}</text>
+<rect x="465" y="389" width="220" height="7" rx="3.5" fill="#102536"/>
+<g transform="translate(465 389)"><rect width="220" height="7" rx="3.5" fill="url(#rimTop)" class="prog-bar"/></g>
+<text x="892" y="397" fill="#77a6bd" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1" text-anchor="end">3D RECALL ANCHOR · {escape(vtype.upper())}</text>
 </svg>
 '''
     return svg
@@ -1115,27 +1156,37 @@ def generate_hero_svg(total_count=100):
             mh = 26 if mk == "amber" else (34 if mk == "mint" else 14)
             matrix_tiles.append(draw_iso_box(c, r, 0, 0.85, 0.85, mh, 956, 224, mat_key=mk, sx=26, sy=13))
 
+    hero_stars = cosmic_stars_svg(938, x0=40, x1=1160, y0=30, y1=410, count=36)
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="ht hd">
 <title id="ht">DSA 3D Active Recall Atlas — 100 Visualized C++ Problems</title>
-<desc id="hd">An animated 3D isometric architectural showcase of 100 C++ Data Structures and Algorithms problems with active-recall cards and interactive 3D animations.</desc>
+<desc id="hd">An animated 3D isometric cosmic architectural showcase of 100 C++ Data Structures and Algorithms problems with active-recall cards and interactive 3D animations.</desc>
 <defs>
-  <radialGradient id="hbg" cx="64%" cy="46%" r="74%">
-    <stop offset="0%" stop-color="#193b47"/>
-    <stop offset="52%" stop-color="#0e222c"/>
-    <stop offset="100%" stop-color="#071117"/>
+  <radialGradient id="hbg" cx="68%" cy="44%" r="80%">
+    <stop offset="0%" stop-color="#173352"/>
+    <stop offset="44%" stop-color="#0b1a2e"/>
+    <stop offset="100%" stop-color="#040914"/>
   </radialGradient>
   <radialGradient id="hhalo" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#8be9fd" stop-opacity="0.22"/>
-    <stop offset="60%" stop-color="#9ef7cb" stop-opacity="0.06"/>
-    <stop offset="100%" stop-color="#071117" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+    <stop offset="52%" stop-color="#6ee7b7" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="hneb2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="hneb3" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fb923c" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#8be9fd"/>
     <stop offset="50%" stop-color="#9ef7cb"/>
     <stop offset="100%" stop-color="#ffd099"/>
   </linearGradient>
-  <pattern id="hgrid" width="36" height="36" patternUnits="userSpaceOnUse">
-    <path d="M36 0H0V36" fill="none" stroke="#7fb7c7" stroke-width="0.65" opacity="0.12"/>
+  <pattern id="hiso" width="48" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 0,12 L 24,0 L 48,12 L 24,24 Z" fill="none" stroke="#7dd3fc" stroke-width="0.65" opacity="0.12"/>
   </pattern>
 </defs>
 <style>
@@ -1143,51 +1194,66 @@ def generate_hero_svg(total_count=100):
   .f2{{animation:float2 5.0s ease-in-out infinite}}
   .f3{{animation:float1 3.6s ease-in-out infinite}}
   .pulse{{animation:pulse 2.6s ease-in-out infinite}}
+  .tw0{{animation:tw 3.0s ease-in-out infinite}}
+  .tw1{{animation:tw 4.3s ease-in-out 1.2s infinite}}
+  .tw2{{animation:tw 3.6s ease-in-out 2.1s infinite}}
   .flow{{stroke-dasharray:8 7;animation:flow 2.2s linear infinite}}
   @keyframes float1{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-8px)}}}}
   @keyframes float2{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-11px)}}}}
   @keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.45}}}}
+  @keyframes tw{{0%,100%{{opacity:.15}}50%{{opacity:.9}}}}
   @keyframes flow{{from{{stroke-dashoffset:30}}to{{stroke-dashoffset:0}}}}
-  @media(prefers-reduced-motion:reduce){{.f1,.f2,.f3,.pulse,.flow{{animation:none!important}}}}
+  @media(prefers-reduced-motion:reduce){{.f1,.f2,.f3,.pulse,.flow,.tw0,.tw1,.tw2{{animation:none!important}}.pkt{{display:none}}}}
 </style>
 
-<rect width="1200" height="440" rx="22" fill="url(#hbg)"/>
-<rect x="20" y="20" width="1160" height="400" rx="16" fill="url(#hgrid)" stroke="#234857" stroke-width="1.2"/>
-<ellipse cx="835" cy="224" rx="340" ry="185" fill="url(#hhalo)"/>
+<rect width="1200" height="440" rx="22" fill="url(#hbg)" stroke="#295270" stroke-width="1.4"/>
+<rect x="20" y="20" width="1160" height="400" rx="16" fill="url(#hiso)" stroke="#264f69" stroke-width="1.2"/>
+<ellipse cx="835" cy="218" rx="360" ry="195" fill="url(#hhalo)"/>
+<ellipse cx="260" cy="110" rx="260" ry="150" fill="url(#hneb2)"/>
+<ellipse cx="1020" cy="315" rx="210" ry="125" fill="url(#hneb3)"/>
+{hero_stars}
+<rect x="52" y="20" width="384" height="3" rx="1.5" fill="url(#accent)" opacity="0.9"/>
 
 <!-- Left Typography & Mission Block -->
-<rect x="52" y="52" width="268" height="28" rx="14" fill="#122d38" stroke="#3c7d91" stroke-width="1.1"/>
+<rect x="52" y="52" width="286" height="28" rx="14" fill="#0d2236" stroke="#458cad" stroke-width="1.2"/>
 <circle cx="69" cy="66" r="4.5" fill="#9ef7cb" class="pulse"/>
-<text x="83" y="70" fill="#a8f0da" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">YASHWANT938 · C++20/23 ATLAS</text>
+<text x="83" y="70" fill="#b4f7e4" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">YASHWANT938 · C++20/23 3D ATLAS</text>
 
 <text x="50" y="142" fill="#f4fbff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">DSA 3D</text>
 <text x="50" y="202" fill="url(#accent)" font-family="Georgia,'Times New Roman',serif" font-size="52" font-style="italic" font-weight="700">Recall Vault</text>
 
-<text x="52" y="246" fill="#b4d0da" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">Every single problem paired with a custom</text>
-<text x="52" y="270" fill="#b4d0da" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">animated 3D structure &amp; hidden active-recall cues.</text>
+<text x="52" y="246" fill="#bfd8e6" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">Every single problem paired with a custom</text>
+<text x="52" y="270" fill="#bfd8e6" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17">animated 3D structure, ladder &amp; active-recall cues.</text>
 
 <!-- Stat Badges Row -->
 <g transform="translate(52 302)">
-  <rect width="106" height="58" rx="12" fill="#0e222b" stroke="#366c7e" stroke-width="1.2"/>
+  <rect width="106" height="58" rx="12" fill="#0b1d2e" stroke="#3d7f9c" stroke-width="1.2"/>
   <text x="53" y="29" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">{total_count}</text>
-  <text x="53" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">PROBLEMS</text>
+  <text x="53" y="47" fill="#8bb0c2" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">PROBLEMS</text>
 
-  <rect x="120" width="114" height="58" rx="12" fill="#0e222b" stroke="#35755e" stroke-width="1.2"/>
+  <rect x="120" width="114" height="58" rx="12" fill="#0b1d2e" stroke="#398a6c" stroke-width="1.2"/>
   <text x="177" y="29" fill="#9ef7cb" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700" text-anchor="middle">12</text>
-  <text x="177" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">3D ENGINES</text>
+  <text x="177" y="47" fill="#8bb0c2" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">3D ENGINES</text>
 
-  <rect x="248" width="136" height="58" rx="12" fill="#0e222b" stroke="#85512b" stroke-width="1.2"/>
-  <text x="316" y="29" fill="#ffd099" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="700" text-anchor="middle">RECALL</text>
-  <text x="316" y="47" fill="#84a8b5" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">3-CUE FLASHCARDS</text>
+  <rect x="248" width="144" height="58" rx="12" fill="#181229" stroke="#8b69d6" stroke-width="1.2"/>
+  <text x="320" y="29" fill="#ffd099" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="700" text-anchor="middle">OPTIMAL</text>
+  <text x="320" y="47" fill="#b7a4e8" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.9" text-anchor="middle">BRUTE → OPTIMAL</text>
 </g>
 
-<!-- Right 3D Architectural DSA Citadel -->
+<!-- Right 3D Architectural DSA Citadel + Orbital Holo Rings -->
+<ellipse cx="825" cy="296" rx="345" ry="118" fill="none" stroke="#8be9fd" stroke-opacity="0.18" stroke-width="1.4" stroke-dasharray="10 8"/>
 {draw_platform(825, 294, 315, 102, depth=18)}
 
-<!-- Connecting Glowing Data Bridges -->
+<!-- Connecting Glowing Data Bridges + Animated Light Packets -->
 <path d="M 672 228 Q 765 162 840 176" fill="none" stroke="#8be9fd" stroke-width="2.6" class="flow"/>
 <path d="M 852 176 Q 924 176 966 226" fill="none" stroke="#ffd099" stroke-width="2.6" class="flow"/>
 <path d="M 702 308 Q 832 346 942 292" fill="none" stroke="#9ef7cb" stroke-width="2.2" class="flow"/>
+
+<g class="pkt">
+  <circle r="4.5" fill="#8be9fd"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 672 228 Q 765 162 840 176"/></circle>
+  <circle r="4.5" fill="#ffd099"><animateMotion dur="3.0s" repeatCount="indefinite" path="M 852 176 Q 924 176 966 226"/></circle>
+  <circle r="4.0" fill="#9ef7cb"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 702 308 Q 832 346 942 292"/></circle>
+</g>
 
 <!-- Wing 1: 3D Extruded Sorting / Sliding-Window Bars -->
 <g class="f1">
@@ -1258,26 +1324,43 @@ def generate_pattern_map_svg(cat_counts):
             f'<text x="{cx + 6:.1f}" y="{base_y + 26:.1f}" fill="#c7e2eb" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle">{escape(name)}</text>'
         )
 
+    p_stars = cosmic_stars_svg(777, x0=30, x1=1090, y0=60, y1=245, count=24)
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="330" viewBox="0 0 1120 330" role="img" aria-labelledby="pt pd">
 <title id="pt">3D Domain Distribution Skyline — 100 Problems</title>
-<desc id="pd">Isometric 3D skyline of problem counts across Arrays, Daily LeetCode, Sliding Window, C++ Systems, Sorting, Graphs, Binary Search, and Strings &amp; Recursion.</desc>
+<desc id="pd">Isometric 3D cosmic skyline of problem counts across Arrays, Daily LeetCode, Sliding Window, C++ Systems, Sorting, Graphs, Binary Search, and Strings &amp; Recursion.</desc>
 <defs>
-  <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#0b1a23"/>
-    <stop offset="100%" stop-color="#132c37"/>
-  </linearGradient>
+  <radialGradient id="pbg" cx="50%" cy="32%" r="78%">
+    <stop offset="0%" stop-color="#132d45"/>
+    <stop offset="56%" stop-color="#091829"/>
+    <stop offset="100%" stop-color="#050b14"/>
+  </radialGradient>
+  <radialGradient id="pneb" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#8be9fd" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="piso" width="44" height="22" patternUnits="userSpaceOnUse">
+    <path d="M 0,11 L 22,0 L 44,11 L 22,22 Z" fill="none" stroke="#7dd3fc" stroke-width="0.6" opacity="0.11"/>
+  </pattern>
 </defs>
 <style>
   .t0{{animation:b0 3.6s ease-in-out infinite}}
   .t1{{animation:b0 4.2s ease-in-out .5s infinite}}
   .t2{{animation:b0 3.9s ease-in-out 1s infinite}}
-  @keyframes b0{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
-  @media(prefers-reduced-motion:reduce){{.t0,.t1,.t2{{animation:none!important}}}}
+  .tw0{{animation:tw 3.1s ease-in-out infinite}}
+  .tw1{{animation:tw 4.0s ease-in-out 1.1s infinite}}
+  .tw2{{animation:tw 3.5s ease-in-out 2.0s infinite}}
+  @keyframes b0{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-6px)}}}}
+  @keyframes tw{{0%,100%{{opacity:.15}}50%{{opacity:.85}}}}
+  @media(prefers-reduced-motion:reduce){{.t0,.t1,.t2,.tw0,.tw1,.tw2{{animation:none!important}}}}
 </style>
-<rect width="1120" height="330" rx="18" fill="url(#pbg)" stroke="#234857" stroke-width="1.2"/>
+<rect width="1120" height="330" rx="18" fill="url(#pbg)" stroke="#26506e" stroke-width="1.3"/>
+<rect x="14" y="14" width="1092" height="302" rx="13" fill="url(#piso)"/>
+<ellipse cx="560" cy="150" rx="440" ry="125" fill="url(#pneb)"/>
+{p_stars}
 <text x="38" y="42" fill="#8be9fd" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.6">3D ARCHITECTURAL SKYLINE · 100 RECALL MODULES BY DOMAIN</text>
-<line x1="38" y1="258" x2="1082" y2="258" stroke="#2c5969" stroke-width="1.5"/>
+<line x1="38" y1="258" x2="1082" y2="258" stroke="#3c7d96" stroke-width="1.6"/>
 {"".join(towers)}
-<text x="1082" y="42" fill="#86aab8" font-family="ui-monospace,Consolas,monospace" font-size="11.5" text-anchor="end">EVERY TOWER LINKS TO ANIMATED 3D RECALL CARDS</text>
+<text x="1082" y="42" fill="#92bed1" font-family="ui-monospace,Consolas,monospace" font-size="11.5" text-anchor="end">EVERY TOWER LINKS TO ANIMATED 3D RECALL CARDS</text>
 </svg>
 '''

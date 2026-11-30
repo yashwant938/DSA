@@ -67,6 +67,14 @@ Original code forgot `break` in step 2 and defaulted `temp=0` when already desce
 
 To grow a number by the tiniest amount, keep the longest possible prefix unchanged, bump the rightmost bumpable digit to the next-higher digit on its right, and sort the tail ascending (which is just a reversal!).
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Generate all `n!` permutations & sort → `O(n · n!)` |
+| **2. Key Leap** | Find rightmost dip, swap smallest ceiling on right, reverse descending tail |
+| **3. Optimal** | **3-step in-place dip+reverse → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

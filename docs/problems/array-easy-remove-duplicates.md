@@ -67,6 +67,14 @@ Empty array returns `0` (not `i + 1 = 1`). Notice the source sorts first if inpu
 
 Because equal elements are adjacent after sorting, a new unique value is detected simply whenever `nums[j] != nums[i]`.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Insert into `std::set` then copy back → `O(n log n)` / `O(n)` |
+| **2. Key Leap** | Duplicates are adjacent once sorted; write head overwrites in-place |
+| **3. Optimal** | **Slow/fast read-write pointers → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -86,34 +94,32 @@ Because equal elements are adjacent after sorting, a new unique value is detecte
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-int removeDuplicate(vector<int>&vec,int n){
-    sort(vec.begin(),vec.end());
-   int i=0;
-   for(int j=1;j<n;j++){
-    if(vec[j]!=vec[i]){
-        vec[i+1]=vec[j];
-        i++;
-    }
-}
-return i+1;
 
+// Remove Duplicates from Sorted Array (LC 26): O(n) time (sorted), O(1) space.
+int removeDuplicates(vector<int>& nums) {
+    if (nums.empty()) return 0;
+    sort(nums.begin(), nums.end()); // Ensures correctness even on unsorted input
+    int write = 0;
+    for (int read = 1; read < static_cast<int>(nums.size()); read++) {
+        if (nums[read] != nums[write]) {
+            nums[++write] = nums[read];
+        }
+    }
+    return write + 1;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> nums(n);
+    for (int i = 0; i < n; i++) cin >> nums[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
-
-    n=removeDuplicate(vec,n);
-    for(int i=0;i<n;i++){
-        cout<<vec[i];
+    int k = removeDuplicates(nums);
+    for (int i = 0; i < k; i++) {
+        cout << nums[i] << (i + 1 == k ? '\n' : ' ');
     }
     return 0;
 }

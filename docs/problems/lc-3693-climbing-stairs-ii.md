@@ -67,6 +67,14 @@ Initialize `b = c = INT_MAX / 2` (NOT `INT_MAX`, so `b + 4` and `c + 9` never ov
 
 Because each state depends solely on the next 3 steps, the entire O(n) DP table collapses into 3 CPU registers (`a, b, c`)!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Recursive 3-way branching → `O(3ⁿ)` TLE, or full `dp[n]` array |
+| **2. Key Leap** | Only next 3 steps matter → roll 3 scalars `a, b, c` with `+1, +4, +9` |
+| **3. Optimal** | **Rolling 3-state DP → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

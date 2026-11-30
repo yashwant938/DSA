@@ -4,7 +4,7 @@
 
 | Category | Difficulty | Primary Pattern | Target Complexity |
 | :--- | :---: | :--- | :---: |
-| **Arrays · Medium** | 🟡 Medium | `Prefix Minimum / Running Profit` | **O(n)** time · **O(n) prefix/suffix (or O(1) rolling min)** space |
+| **Arrays · Medium** | 🟡 Medium | `Prefix Minimum / Running Profit` | **O(n)** time · **O(1)** space |
 
 <p align="center">
   <img src="../visuals/problems/array-medium-stock-buy-sell.svg" alt="Best Time to Buy and Sell Stock (LC 121) — animated 3D isometric algorithm visual" width="100%" />
@@ -41,7 +41,7 @@ Maximize `a[j] - a[i]` with `i < j` → track the cheapest valley (`minPrice`) s
 
 <br/>
 
-Best profit ending on day `j` is always `prices[j] - min(prices[0..j])`. (Source uses prefix-min + suffix-max arrays; O(1)-space single pass is even leaner!)
+Best profit ending on day `j` is always `prices[j] - min(prices[0..j])`, needing only two scalars (`minPrice`, `bestProfit`) in one pass.
 
 </details>
 
@@ -67,6 +67,14 @@ Cannot sell before buying — you can't just do `max(arr) - min(arr)`. Return `0
 
 If you decide to sell today, the optimal buy day in the past is unequivocally the lowest price seen so far.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Test every `(buy, sell)` pair → `O(n²)` or prefix/suffix arrays `O(n)` space |
+| **2. Key Leap** | Only the cheapest past valley matters when selling today |
+| **3. Optimal** | **Single-pass `minPrice` tracker → `O(n)` / `O(1)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
@@ -79,7 +87,7 @@ If you decide to sell today, the optimal buy day in the past is unequivocally th
 ### Complexity Analysis
 
 - **Time Complexity:** `O(n)`
-- **Space Complexity:** `O(n) prefix/suffix (or O(1) rolling min)`
+- **Space Complexity:** `O(1)`
 
 ### Verified C++ Implementation ([`Array/Medium/stockBuyAndSell.cpp`](../../Array/Medium/stockBuyAndSell.cpp))
 
@@ -87,41 +95,29 @@ If you decide to sell today, the optimal buy day in the past is unequivocally th
 #include <bits/stdc++.h>
 using namespace std;
 
-void stockBuySell(vector<int> vec) {
-    vector<int> mini;
-    vector<int> maxi;
-    mini.push_back(vec[0]);
-    for(int i=1; i<vec.size(); i++) {
-
-        mini.push_back(min(mini.back(), vec[i]));
+// Best Time to Buy and Sell Stock (LC 121): Optimal O(n) time, O(1) space.
+// Track the cheapest valley seen so far and test selling on every day.
+int maxProfit(const vector<int>& prices) {
+    if (prices.empty()) return 0;
+    int minPrice = prices[0];
+    int bestProfit = 0;
+    for (int price : prices) {
+        minPrice = min(minPrice, price);
+        bestProfit = max(bestProfit, price - minPrice);
     }
-    maxi.push_back(vec[vec.size() - 1]);
-    for(int i = vec.size() - 2; i >= 0; i--) {
-
-        maxi.push_back(max(maxi.back(), vec[i]));
-    }
-    reverse(maxi.begin(), maxi.end());
-    int temp=INT_MIN;
-    for(int i=0;i<vec.size();i++){
-        temp=max(temp,maxi[i]-mini[i]);
-    }
-    cout<<"maximum value is "<<"="<<temp;
+    return bestProfit;
 }
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
     cin >> n;
+    vector<int> prices(n);
+    for (int i = 0; i < n; i++) cin >> prices[i];
 
-    vector<int> vec(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> vec[i];
-    }
- stockBuySell(vec);
-    
-
+    cout << maxProfit(prices) << '\n';
     return 0;
 }
 ```

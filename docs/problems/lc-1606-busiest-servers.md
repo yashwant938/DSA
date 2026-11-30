@@ -67,6 +67,14 @@ Must use `(x - i % k + k) % k` (adding `+ k` before `% k`) so C++ negative modul
 
 Mapping every freed server onto its future cyclic arrival index turns a circular `lower_bound(i % k)` query into an even faster O(log k) min-heap pop!
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Linear scan `k` servers cyclically per request → `O(n · k)` TLE |
+| **2. Key Leap** | Busy min-heap releases servers into Free min-heap keyed by cyclic next-turn! |
+| **3. Optimal** | **Dual Min-Heaps (cyclic turn) → `O(n log k)` / `O(k)`** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |

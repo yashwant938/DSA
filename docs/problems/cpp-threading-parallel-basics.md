@@ -67,6 +67,14 @@ Calling `th1.join()` BEFORE even creating `th2` accidentally serializes executio
 
 Splitting independent CPU-bound work across hardware cores halves wall-clock latency while `steady_clock` gives monotonic timing immune to system clock adjustments.
 
+### Interview Evolution Ladder (Brute → Optimal)
+
+| Stage | Approach &amp; Complexity |
+| :--- | :--- |
+| **1. Brute Force** | Single-threaded sequential scan of odd + even → `O(N)` wall time |
+| **2. Key Leap** | Fork 2 independent `std::thread` workers on separate cores, then `.join()` |
+| **3. Optimal** | **Fork-Join parallel workers → `O(N / P)` wall time** |
+
 ### Step-by-Step Dry Run
 
 | Step | State Snapshot | Transition &amp; Insight |
