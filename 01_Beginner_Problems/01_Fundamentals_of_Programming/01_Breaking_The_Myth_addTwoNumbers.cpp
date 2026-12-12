@@ -9,6 +9,7 @@ class Solution {
 public:
     int addTwoNumbers(int a, int b) {
         // TODO: Write your solution here.
+        return a+b;
         throw logic_error("Not implemented");
     }
 };

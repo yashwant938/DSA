@@ -9,6 +9,7 @@ class Solution {
 public:
     int secondsInHours(int hours) {
         // TODO: Write your solution here.
+        return hours*60*60;
         throw logic_error("Not implemented");
     }
 };
