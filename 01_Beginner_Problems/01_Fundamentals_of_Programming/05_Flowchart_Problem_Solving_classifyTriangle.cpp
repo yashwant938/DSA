@@ -9,6 +9,8 @@ class Solution {
 public:
     string classifyTriangle(int a, int b, int c) {
         // TODO: Write your solution here.
+        if(a==b==c) return "equilateral";
+        if(a!=b!=c) return "scalene";
         throw logic_error("Not implemented");
     }
 };

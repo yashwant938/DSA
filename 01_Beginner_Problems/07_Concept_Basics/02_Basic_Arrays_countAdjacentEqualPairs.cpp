@@ -8,6 +8,13 @@ class Solution {
 public:
     int countAdjacentEqualPairs(vector<int>& nums) {
         // TODO: Write your solution here.
+        int  cnt=0;
+        if(nums.size()==2 && nums[0]!=nums[1])  return 0;
+        for(int i=0;i<nums.size()-1;i++){
+            if(nums[i]==nums[i+1]) cnt++;
+        }
+        return cnt;
+
         throw logic_error("Not implemented");
     }
 };

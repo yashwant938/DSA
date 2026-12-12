@@ -9,6 +9,14 @@ class Solution {
 public:
     int reverseNumber(int n) {
         // TODO: Write your solution here.
+        int rev=0;
+        while(n>0){
+            int dig=n%10;
+            rev=rev*10+dig;
+            n/=10;
+
+        }
+        return rev;
         throw logic_error("Not implemented");
     }
 };

@@ -9,7 +9,17 @@ class Solution {
 public:
     bool isArmstrong(int n) {
         // TODO: Write your solution here.
+        int temp=n;
+        int sum=0;
+        while(n>0){
+            int dig=n%10;
+            sum+=dig*dig*dig;
+            n/=10;
+        }
+        if(temp==sum)   return true;
+        else return false;
         throw logic_error("Not implemented");
+
     }
 };
 

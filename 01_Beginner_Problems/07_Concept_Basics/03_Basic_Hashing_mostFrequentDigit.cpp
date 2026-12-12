@@ -9,6 +9,27 @@ class Solution {
 public:
     int mostFrequentDigit(string digits) {
         // TODO: Write your solution here.
+        // int cnt=1;
+        // int dig=digits[0];
+        // for(int i=0;i<digits.size();i++){
+        //     if(cnt<0) dig=digits[i];
+        //     if(digits[i]!=dig){
+        //         cnt--;
+        //     }else
+        //         cnt++;
+        // }
+        // return dig;
+        int freq[10]={0};
+        for(char ch: digits){
+            freq[ch-'0']++;
+        }
+        int ans=0;
+        for(int i=0;i<10;i++){
+            if(freq[i]>freq[ans]){
+                ans=i;
+            }
+        }
+        return ans;
         throw logic_error("Not implemented");
     }
 };

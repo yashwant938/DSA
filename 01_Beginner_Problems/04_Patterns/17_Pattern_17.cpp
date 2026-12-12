@@ -5,12 +5,33 @@
 #include "../../practice_tests.hpp"
 using namespace std;
 
+
 class Solution {
 public:
     void pattern17(int n) {
-        // TODO: Write your solution here.
+
+        for(int i = 1; i <= n; i++) {
+
+            // Left spaces
+            for(int j = 1; j <= n-i; j++) {
+                cout << " ";
+            }
+
+            // Increasing alphabets
+            for(int j = 0; j < i; j++) {
+                cout << char('A' + j);
+            }
+
+            // Decreasing alphabets
+            for(int j = i-2; j >= 0; j--) {
+                cout << char('A' + j);
+            }
+
+            cout << endl;
+        }
     }
 };
+
 
 int main() {
     practice::Tests tests;

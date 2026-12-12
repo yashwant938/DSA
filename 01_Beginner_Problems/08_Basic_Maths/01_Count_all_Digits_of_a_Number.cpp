@@ -9,6 +9,13 @@ class Solution {
 public:
     int countDigit(int n) {
         // TODO: Write your solution here.
+        int cnt=0;
+        while(n>0){
+            int dig=n%10;
+            cnt++;
+            n/=10;
+        }
+        return cnt;
         throw logic_error("Not implemented");
     }
 };

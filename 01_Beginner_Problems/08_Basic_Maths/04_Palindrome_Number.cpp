@@ -9,6 +9,18 @@ class Solution {
 public:
     bool isPalindrome(int n) {
         // TODO: Write your solution here.
+                int rev=0;
+        int temp=n;
+                while(n>0){
+            int dig=n%10;
+            rev=rev*10+dig;
+            n/=10;
+
+        }
+        // return rev;
+        if(rev==temp) return true;
+        else
+        return false;
         throw logic_error("Not implemented");
     }
 };

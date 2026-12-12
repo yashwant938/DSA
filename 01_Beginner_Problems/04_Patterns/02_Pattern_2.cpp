@@ -9,6 +9,12 @@ class Solution {
 public:
     void pattern2(int n) {
         // TODO: Write your solution here.
+        for(int i=0;i<n;i++){
+            for(int j=0;j<=i;j++){
+                cout<<"*";
+            }
+            cout<<endl;
+        }
     }
 };
 

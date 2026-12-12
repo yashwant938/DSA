@@ -8,6 +8,13 @@ class Solution {
 public:
     int digitProduct(int n) {
         // TODO: Write your solution here.
+            int sum=1;
+        while(n>0){
+          int dig=n%10;
+           sum=sum*dig;
+          n/=10;  
+        }
+        return sum;
         throw logic_error("Not implemented");
     }
 };

@@ -5,10 +5,22 @@
 #include "../../practice_tests.hpp"
 using namespace std;
 
+
 class Solution {
 public:
     void pattern18(int n) {
-        // TODO: Write your solution here.
+
+        for(int i = 1; i <= n; i++) {
+
+            for(int j = 0; j < i; j++) {
+                cout << char('A' + n-i+j);
+
+                if(j < i-1)
+                    cout << " ";
+            }
+
+            cout << endl;
+        }
     }
 };
 

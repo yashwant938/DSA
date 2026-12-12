@@ -8,6 +8,15 @@ class Solution {
 public:
     vector<int> preserveFirstOccurrences(vector<int>& nums) {
         // TODO: Write your solution here.
+         set<int>st;
+        for(auto it:nums){
+            st.insert(it);
+        }
+       vector<int>ans;
+        for(auto it:st){
+            ans.push_back(it);
+        }
+        return ans;
         throw logic_error("Not implemented");
     }
 };

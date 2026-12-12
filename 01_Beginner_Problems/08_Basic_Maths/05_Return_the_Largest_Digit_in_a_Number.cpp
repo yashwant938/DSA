@@ -8,6 +8,18 @@ class Solution {
 public:
     int largestDigit(int n) {
         // TODO: Write your solution here.
+                int rev=0;
+        int temp=INT_MIN;
+                while(n>0){
+            int dig=n%10;
+                    if(temp<dig){
+                        temp=dig;
+                    }
+            // rev=rev*10+dig;
+            n/=10;
+
+        }
+        return temp;
         throw logic_error("Not implemented");
     }
 };

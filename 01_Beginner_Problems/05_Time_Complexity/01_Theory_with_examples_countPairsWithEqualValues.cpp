@@ -5,11 +5,18 @@
 #include "../../practice_tests.hpp"
 using namespace std;
 
+
 class Solution {
 public:
     long long countPairsWithEqualValues(vector<int>& nums) {
-        // TODO: Write your solution here.
-        throw logic_error("Not implemented");
+        unordered_map<int, long long> freq;
+        long long cnt = 0;
+        for (int x : nums) {
+            cnt += freq[x];
+            freq[x]++;
+        }
+
+        return cnt;
     }
 };
 

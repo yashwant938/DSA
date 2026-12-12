@@ -9,9 +9,9 @@ class Solution {
 public:
     bool isLeapYear(int year) {
         // TODO: Write your solution here.
-        if(year%4==0 && year %400==0){
-            return year;
-        }
+           return (year % 400 == 0) ||
+           (year % 4 == 0 && year % 100 != 0);
+        return false;
         throw logic_error("Not implemented");
     }
 };

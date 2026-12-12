@@ -9,6 +9,10 @@ class Solution {
 public:
     int firstNegativeIndex(vector<int>& nums) {
         // TODO: Write your solution here.
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]<0) return i;
+        }
+        return -1;
         throw logic_error("Not implemented");
     }
 };
