@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -21,3 +24,23 @@ public:
         return best;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 1, 2};
+        const int expected = 3;
+        return solution.maxSelectedElements(nums) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 5, 9};
+        const int expected = 1;
+        return solution.maxSelectedElements(nums) == expected;
+    });
+
+    return tests.finish();
+}

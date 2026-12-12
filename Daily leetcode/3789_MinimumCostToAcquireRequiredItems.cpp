@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -18,3 +21,31 @@ public:
         return min({allSingles, mixBundles, allBundles});
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int cost1 = 3;
+        int cost2 = 2;
+        int costBoth = 1;
+        int need1 = 3;
+        int need2 = 2;
+        const long long expected = 3;
+        return solution.minimumCost(cost1, cost2, costBoth, need1, need2) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int cost1 = 2;
+        int cost2 = 3;
+        int costBoth = 9;
+        int need1 = 1;
+        int need2 = 1;
+        const long long expected = 5;
+        return solution.minimumCost(cost1, cost2, costBoth, need1, need2) == expected;
+    });
+
+    return tests.finish();
+}

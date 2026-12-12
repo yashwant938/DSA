@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int smallestUniqueSubarray(vector<int>& nums) {
@@ -22,3 +25,23 @@ public:
         return *ranges::partition_point(views::iota(1, n), not_fn(found));
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 2, 1};
+        const int expected = 1;
+        return solution.smallestUniqueSubarray(nums) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 1};
+        const int expected = 2;
+        return solution.smallestUniqueSubarray(nums) == expected;
+    });
+
+    return tests.finish();
+}

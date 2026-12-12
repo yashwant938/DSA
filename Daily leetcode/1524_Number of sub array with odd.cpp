@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -26,3 +29,23 @@ public:
         return static_cast<int>(ans % MOD);
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> arr = {1, 3, 5};
+        const int expected = 4;
+        return solution.numOfSubarrays(arr) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> arr = {2, 4, 6};
+        const int expected = 0;
+        return solution.numOfSubarrays(arr) == expected;
+    });
+
+    return tests.finish();
+}

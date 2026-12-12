@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
  
  
 class Solution {
@@ -12,3 +15,25 @@ public:
         return a;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int n = 2;
+        vector<int> costs = {1, 1};
+        const int expected = 4;
+        return solution.climbStairs(n, costs) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int n = 1;
+        vector<int> costs = {3};
+        const int expected = 4;
+        return solution.climbStairs(n, costs) == expected;
+    });
+
+    return tests.finish();
+}

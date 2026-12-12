@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
   long long cntUgly(long long mid, int a, int b, int c) {
@@ -45,3 +48,29 @@ public:
         return result;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int n = 3;
+        int a = 2;
+        int b = 3;
+        int c = 5;
+        const int expected = 4;
+        return solution.nthUglyNumber(n, a, b, c) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int n = 4;
+        int a = 2;
+        int b = 3;
+        int c = 4;
+        const int expected = 6;
+        return solution.nthUglyNumber(n, a, b, c) == expected;
+    });
+
+    return tests.finish();
+}

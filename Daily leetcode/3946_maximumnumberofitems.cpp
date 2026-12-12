@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int maximumSaleItems(vector<vector<int>>& items, int budget) {
@@ -21,3 +24,25 @@ public:
         return best[budget];
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> items = {{1, 2}};
+        int budget = 5;
+        const int expected = 2;
+        return solution.maximumSaleItems(items, budget) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> items = {{1, 2}, {2, 3}};
+        int budget = 2;
+        const int expected = 2;
+        return solution.maximumSaleItems(items, budget) == expected;
+    });
+
+    return tests.finish();
+}

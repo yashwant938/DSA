@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
@@ -14,3 +17,25 @@ public:
         return nums;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 2, 3};
+        vector<vector<int>> operations = {{1, 4}, {4, 5}};
+        const vector<int> expected = {5, 2, 3};
+        return solution.arrayChange(nums, operations) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {2};
+        vector<vector<int>> operations = {{2, 1}};
+        const vector<int> expected = {1};
+        return solution.arrayChange(nums, operations) == expected;
+    });
+
+    return tests.finish();
+}

@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 
 class Solution {
 public:
@@ -51,3 +54,25 @@ public:
         return s;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "dcab";
+        vector<vector<int>> pairs = {{0, 3}, {1, 2}};
+        const string expected = "bacd";
+        return solution.smallestStringWithSwaps(s, pairs) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "dcab";
+        vector<vector<int>> pairs = {{0, 3}, {1, 2}, {0, 2}};
+        const string expected = "abcd";
+        return solution.smallestStringWithSwaps(s, pairs) == expected;
+    });
+
+    return tests.finish();
+}

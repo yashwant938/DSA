@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {
@@ -30,3 +33,27 @@ public:
         return result;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int n = 3;
+        vector<vector<int>> restrictions = {{0, 1}};
+        vector<vector<int>> requests = {{0, 2}, {2, 1}};
+        const vector<bool> expected = {true, false};
+        return solution.friendRequests(n, restrictions, requests) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int n = 3;
+        vector<vector<int>> restrictions = {{0, 1}};
+        vector<vector<int>> requests = {{1, 2}, {0, 2}};
+        const vector<bool> expected = {true, false};
+        return solution.friendRequests(n, restrictions, requests) == expected;
+    });
+
+    return tests.finish();
+}

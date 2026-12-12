@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     string digitSum(string s, int k) {
@@ -14,3 +17,25 @@ public:
         return s;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "11111222223";
+        int k = 3;
+        const string expected = "135";
+        return solution.digitSum(s, k) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "00000000";
+        int k = 3;
+        const string expected = "000";
+        return solution.digitSum(s, k) == expected;
+    });
+
+    return tests.finish();
+}

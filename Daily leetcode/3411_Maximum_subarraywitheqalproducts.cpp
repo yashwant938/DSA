@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int maxLength(vector<int>& nums) {
@@ -18,3 +21,23 @@ public:
     return best;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 2, 3};
+        const int expected = 3;
+        return solution.maxLength(nums) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {2, 2, 2};
+        const int expected = 2;
+        return solution.maxLength(nums) == expected;
+    });
+
+    return tests.finish();
+}

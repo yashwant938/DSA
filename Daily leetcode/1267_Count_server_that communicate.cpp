@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int countServers(vector<vector<int>>& grid) {
@@ -23,3 +26,23 @@ public:
         return ans;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> grid = {{1, 0}, {0, 1}};
+        const int expected = 0;
+        return solution.countServers(grid) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> grid = {{1, 0}, {1, 1}};
+        const int expected = 3;
+        return solution.countServers(grid) == expected;
+    });
+
+    return tests.finish();
+}

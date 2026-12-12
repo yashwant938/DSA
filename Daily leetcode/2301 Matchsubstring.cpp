@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
@@ -20,3 +23,27 @@ public:
         return false;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "abc";
+        string sub = "ax";
+        vector<vector<char>> mappings = {{'x', 'b'}};
+        const bool expected = true;
+        return solution.matchReplacement(s, sub, mappings) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "abc";
+        string sub = "az";
+        vector<vector<char>> mappings = {{'x', 'y'}};
+        const bool expected = false;
+        return solution.matchReplacement(s, sub, mappings) == expected;
+    });
+
+    return tests.finish();
+}

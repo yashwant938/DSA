@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -20,3 +23,23 @@ public:
         return res;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "()";
+        const int expected = 1;
+        return solution.scoreOfParentheses(s) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "(()())";
+        const int expected = 4;
+        return solution.scoreOfParentheses(s) == expected;
+    });
+
+    return tests.finish();
+}

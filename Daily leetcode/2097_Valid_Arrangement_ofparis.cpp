@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 // class Solution {
 // public:
   
@@ -70,3 +73,23 @@ private:
         }
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> pairs = {{2, 3}, {1, 2}};
+        const vector<vector<int>> expected = {{1, 2}, {2, 3}};
+        return solution.validArrangement(pairs) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<vector<int>> pairs = {{4, 5}, {3, 4}, {2, 3}};
+        const vector<vector<int>> expected = {{2, 3}, {3, 4}, {4, 5}};
+        return solution.validArrangement(pairs) == expected;
+    });
+
+    return tests.finish();
+}

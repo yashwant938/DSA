@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int minimumBuckets(string hamsters) {
@@ -9,3 +12,23 @@ public:
         return ranges::count(hamsters, 'H') - pairs;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string hamsters = "H.H";
+        const int expected = 1;
+        return solution.minimumBuckets(hamsters) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string hamsters = "HHH";
+        const int expected = -1;
+        return solution.minimumBuckets(hamsters) == expected;
+    });
+
+    return tests.finish();
+}

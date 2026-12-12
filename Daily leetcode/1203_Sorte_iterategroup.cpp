@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     vector<int> topo_sort( vector<vector<int>>& adj, vector<int>& deg, int sz){
@@ -58,3 +61,29 @@ public:
 
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int n = 3;
+        int m = 1;
+        vector<int> group = {0, 0, 0};
+        vector<vector<int>> beforeItems = {{}, {0}, {1}};
+        const vector<int> expected = {0, 1, 2};
+        return solution.sortItems(n, m, group, beforeItems) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int n = 2;
+        int m = 1;
+        vector<int> group = {0, 0};
+        vector<vector<int>> beforeItems = {{1}, {0}};
+        const vector<int> expected = {};
+        return solution.sortItems(n, m, group, beforeItems) == expected;
+    });
+
+    return tests.finish();
+}

@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
     struct Server {
         long long at;  
@@ -30,3 +33,25 @@ public:
         return ans;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> servers = {3, 1};
+        vector<int> tasks = {1, 2, 1};
+        const vector<int> expected = {1, 1, 0};
+        return solution.assignTasks(servers, tasks) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> servers = {2};
+        vector<int> tasks = {3, 1};
+        const vector<int> expected = {0, 0};
+        return solution.assignTasks(servers, tasks) == expected;
+    });
+
+    return tests.finish();
+}

@@ -1,0 +1,33 @@
+// Learn Java - sumEvenValues
+// Lesson exercise | https://takeuforward.org/learning/dsa/learn-java?source=strivers-a2z-dsa-sheet
+
+#include "../../practice_tests.hpp"
+using namespace std;
+
+class Solution {
+public:
+    int sumEvenValues(vector<int>& nums) {
+        // TODO: Write your solution here.
+        throw logic_error("Not implemented");
+    }
+};
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {1, 2, 4};
+        const int expected = 6;
+        return solution.sumEvenValues(nums) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {-2, 3};
+        const int expected = -2;
+        return solution.sumEvenValues(nums) == expected;
+    });
+
+    return tests.finish();
+}

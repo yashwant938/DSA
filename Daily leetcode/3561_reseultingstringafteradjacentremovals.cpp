@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 // the two neighbours of every letter
 const auto near = [] {
     array<string, 128> near;
@@ -18,3 +21,23 @@ public:
         return stack.substr(1);
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "abcd";
+        const string expected = "";
+        return solution.resultingString(s) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "adce";
+        const string expected = "ae";
+        return solution.resultingString(s) == expected;
+    });
+
+    return tests.finish();
+}

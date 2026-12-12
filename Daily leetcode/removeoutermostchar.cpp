@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     string removeOuterParentheses(string S) {
@@ -10,3 +13,23 @@ public:
         return res;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string S = "(()())(())";
+        const string expected = "()()()";
+        return solution.removeOuterParentheses(S) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string S = "()";
+        const string expected = "";
+        return solution.removeOuterParentheses(S) == expected;
+    });
+
+    return tests.finish();
+}

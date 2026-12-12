@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int minimumChanges(string s, int k) {
@@ -30,3 +33,25 @@ public:
         return extend(n);  // the last piece ends at n
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "abcac";
+        int k = 2;
+        const int expected = 1;
+        return solution.minimumChanges(s, k) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "aabb";
+        int k = 2;
+        const int expected = 0;
+        return solution.minimumChanges(s, k) == expected;
+    });
+
+    return tests.finish();
+}

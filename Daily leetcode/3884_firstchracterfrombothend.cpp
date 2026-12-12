@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int firstMatchingIndex(string s) {
@@ -8,3 +11,23 @@ public:
         return -1;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "abba";
+        const int expected = 0;
+        return solution.firstMatchingIndex(s) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "abcd";
+        const int expected = -1;
+        return solution.firstMatchingIndex(s) == expected;
+    });
+
+    return tests.finish();
+}

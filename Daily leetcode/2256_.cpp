@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
@@ -28,3 +31,23 @@ public:
         return best_index;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {2, 5, 3, 9, 5, 3};
+        const int expected = 3;
+        return solution.minimumAverageDifference(nums) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {0};
+        const int expected = 0;
+        return solution.minimumAverageDifference(nums) == expected;
+    });
+
+    return tests.finish();
+}

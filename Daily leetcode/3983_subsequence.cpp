@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
@@ -18,3 +21,25 @@ public:
         return false;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        string s = "abc";
+        string t = "abc";
+        const bool expected = true;
+        return solution.canMakeSubsequence(s, t) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        string s = "abc";
+        string t = "xyz";
+        const bool expected = false;
+        return solution.canMakeSubsequence(s, t) == expected;
+    });
+
+    return tests.finish();
+}

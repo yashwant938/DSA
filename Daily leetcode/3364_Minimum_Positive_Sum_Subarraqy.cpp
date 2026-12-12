@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     int minimumSumSubarray(vector<int>& nums, int l, int r) {
@@ -32,3 +35,27 @@ public:
         return ans==INT_MAX ?-1:ans;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {3, -2, 1, 4};
+        int l = 2;
+        int r = 3;
+        const int expected = 1;
+        return solution.minimumSumSubarray(nums, l, r) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        vector<int> nums = {-2, -1};
+        int l = 1;
+        int r = 2;
+        const int expected = -1;
+        return solution.minimumSumSubarray(nums, l, r) == expected;
+    });
+
+    return tests.finish();
+}

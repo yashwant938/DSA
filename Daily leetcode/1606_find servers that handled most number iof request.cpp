@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
     struct Job {
         int at;  // the time its server frees up
@@ -34,3 +37,27 @@ public:
         return ans;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int k = 2;
+        vector<int> arrival = {1, 2, 3};
+        vector<int> load = {1, 1, 1};
+        const vector<int> expected = {0};
+        return solution.busiestServers(k, arrival, load) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int k = 2;
+        vector<int> arrival = {1, 2};
+        vector<int> load = {3, 3};
+        const vector<int> expected = {0, 1};
+        return solution.busiestServers(k, arrival, load) == expected;
+    });
+
+    return tests.finish();
+}

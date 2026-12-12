@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Cashier {
     int n, discount, customers = 0;
     unordered_map<int, int> price;
@@ -15,3 +18,22 @@ public:
         return bill;
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        vector<int> products = {1, 2}, prices = {10, 20};
+        Cashier shop(2, 25, products, prices);
+        return abs(shop.getBill({1, 2}, {2, 1}) - 40.0) < 1e-6;
+    });
+
+    tests.check([] {
+        vector<int> products = {1, 2}, prices = {10, 20};
+        Cashier shop(2, 25, products, prices);
+        shop.getBill({1}, {1});
+        return abs(shop.getBill({1, 2}, {2, 1}) - 30.0) < 1e-6;
+    });
+
+    return tests.finish();
+}

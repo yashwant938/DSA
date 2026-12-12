@@ -1,3 +1,6 @@
+#include "../practice_tests.hpp"
+using namespace std;
+
 class Solution {
 public:
     bool canAliceWin(int n) {
@@ -12,3 +15,23 @@ public:
         
     }
 };
+
+int main() {
+    practice::Tests tests;
+
+    tests.check([] {
+        Solution solution;
+        int n = 10;
+        const bool expected = true;
+        return solution.canAliceWin(n) == expected;
+    });
+
+    tests.check([] {
+        Solution solution;
+        int n = 9;
+        const bool expected = false;
+        return solution.canAliceWin(n) == expected;
+    });
+
+    return tests.finish();
+}
