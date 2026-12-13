@@ -8,6 +8,14 @@ class Solution {
 public:
     bool palindromeCheck(string& s) {
         // TODO: Write your solution here.
+        string app=s;
+        int n=s.size();
+        for(int i=0;i<n/2;i++){
+            swap(s[i],s[n-i-1]);
+        }
+        if(app==s)  return true;
+        else
+        return false;
         throw logic_error("Not implemented");
     }
 };

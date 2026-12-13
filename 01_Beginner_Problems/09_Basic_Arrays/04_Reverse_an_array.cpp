@@ -9,6 +9,11 @@ class Solution {
 public:
     void reverse(int arr[], int n) {
         // TODO: Write your solution here.
+        // reverse(arr.begin(),arr.end());
+        for(int i=0;i<n/2;i++){
+            swap(arr[i],arr[n-1-i]);
+        }
+        
     }
 };
 

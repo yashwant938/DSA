@@ -8,6 +8,22 @@ class Solution {
 public:
     int sumHighestAndLowestFrequency(vector<int>& nums) {
         // TODO: Write your solution here.
+        unordered_map<int,int>mpp;
+        for(int i=0;i<nums.size();i++){
+            mpp[nums[i]]++;
+
+        }
+        int maxi=INT_MIN;
+        int mini=INT_MAX;
+        for(auto it:mpp){
+            if(maxi<it.second){
+                maxi=it.second;
+            }
+            if(mini>it.second){
+                mini=it.second;
+            }
+        }
+        return maxi+mini;
         throw logic_error("Not implemented");
     }
 };

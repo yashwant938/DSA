@@ -8,6 +8,19 @@ class Solution {
 public:
     int secondMostFrequentElement(vector<int>& nums) {
         // TODO: Write your solution here.
+        int temp1=INT_MIN;
+        int temp2=INT_MIN;
+        for(int i=0;i<nums.size();i++){
+            if(temp1<nums[i]){
+                temp1=nums[i];
+            }
+        }
+        for(int i=0;i<nums.size();i++){
+            if(temp2<nums[i] && nums[i]!=temp1){
+                temp2=nums[i];
+            }
+        }
+        return temp2;
         throw logic_error("Not implemented");
     }
 };

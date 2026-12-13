@@ -4,13 +4,21 @@
 #include "../../practice_tests.hpp"
 using namespace std;
 
+
 class Solution {
 public:
-    int LCM(int n1,int n2) {
-        // TODO: Write your solution here.
-        throw logic_error("Not implemented");
+    int LCM(int n1, int n2) {
+        return (n1 / gcd(n1, n2)) * n2;
+    }
+
+private:
+    int gcd(int a, int b) {
+        if (b == 0)
+            return a;
+        return gcd(b, a % b);
     }
 };
+
 
 int main() {
     practice::Tests tests;

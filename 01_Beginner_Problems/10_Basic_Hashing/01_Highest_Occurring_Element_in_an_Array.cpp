@@ -8,6 +8,20 @@ class Solution {
 public:
     int mostFrequentElement(vector<int>& nums) {
         // TODO: Write your solution here.
+        unordered_map<int,int>mpp;
+        for(int i=0;i<nums.size();i++){
+            mpp[nums[i]]++;
+        }
+        int maxi=INT_MIN;
+        int val=0;
+        for(auto it:mpp){
+            if(it.second > maxi ||
+              (it.second == maxi && it.first < val)) {
+                maxi=it.second;
+                val=it.first;
+            }
+        }
+        return val;
         throw logic_error("Not implemented");
     }
 };

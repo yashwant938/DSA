@@ -8,6 +8,11 @@ class Solution {
 public:
     int sum(int arr[], int n) {
         // TODO: Write your solution here.
+        int sum=0;
+        for(int i=0;i<n;i++){
+            sum+=arr[i];
+        }
+        return sum;
         throw logic_error("Not implemented");
     }
 };

@@ -6,8 +6,21 @@ using namespace std;
 
 class Solution {
 public:
+    bool check(int n){
+        int cnt=0;
+        for(int i=1;i<=n;i++){
+            if(n%i==0) cnt++;
+        }
+        if(cnt==2)  return true;
+        return false;
+    }
     int primeUptoN(int n) {
         // TODO: Write your solution here.
+        int cnt=0;
+        for(int i=2;i<=n;i++){
+            if(check(i)) cnt++;
+        }
+        return cnt;
         throw logic_error("Not implemented");
     }
 };
