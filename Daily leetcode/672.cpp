@@ -1,3 +1,9 @@
+// Approach: The four buttons repeat with period 3 in bulb positions, so only
+// the first few bulbs matter. Enumerating the reachable states gives a
+// fixed count depending only on small n and presses: capped at 8 for
+// n >= 3 and presses >= 3, with smaller special cases for n = 1, 2 or
+// presses = 0, 1, 2.
+// Time: O(1), Space: O(1).
 class Solution {
 public:
     int flipLights(int n, int presses) {
