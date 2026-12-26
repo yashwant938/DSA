@@ -8,3 +8,9 @@ public:
         return ans;
     }
 };
+
+// Explanation: Track each bulb 1..100 in a boolean array and flip its state
+// for every occurrence in bulbs. A bulb ends on exactly when it appears an
+// odd number of times. Scanning 1..100 then collects the on bulbs in
+// ascending order, as required.
+// Time: O(n + 100), Space: O(1) extra (fixed-size array).
