@@ -9,3 +9,8 @@ public:
         return "";
     }
 };
+
+// Explanation: Count frequencies with a hash map, then scan in original order
+// and return the k-th string whose frequency is exactly 1, else empty string.
+// Time O(n * L), Space O(n * L) for distinct strings.
+
